@@ -38,6 +38,10 @@ for (const name of files) {
       bytes
         .toString('utf8')
         .replace('<html lang="en">', '<html lang="en" data-site>')
+        .replace(
+          '<!-- public-site-links -->',
+          '<a href="https://github.com/astrorehan/beat-the-ask">GitHub</a>',
+        )
         .replaceAll('href="Arcade.html', 'href="downloads/Arcade.html'),
     );
   }
