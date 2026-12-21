@@ -1,8 +1,8 @@
 import { openSession } from './session.mjs';
 import { createServer } from 'node:http';
-import { readFileSync, readdirSync } from 'node:fs';
+import { createReadStream, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, extname } from 'node:path';
-import { gzipSync } from 'node:zlib';
+import { pipeline } from 'node:stream/promises';
 import { RuleError, hash } from './codec.mjs';
 import { subscribePrices } from './feeds.mjs';
 import { replayLane } from './replay.mjs';
@@ -44,10 +44,32 @@ const local = new Set(['localhost', '127.0.0.1', '[::1]']);
 const noRoute = () => {
   throw new RuleError('No such resource.', 'Missing', 404);
 };
+
+// Caddy replaces X-Real-IP with the direct client address. Keep burst
+// accounting bounded even if many visitors open the demo at once.
+function publicTraffic() {
+  const buckets = new Map();
+  return (req, path) => {
+    const key = req.headers['x-real-ip'] || req.socket.remoteAddress;
+    const now = performance.now();
+    const bucket = buckets.get(key) ?? { time: now, tokens: 60 };
+    const cost = path.startsWith('/api/replay/') ? 15 : path.startsWith('/api/') ? 2 : 0.25;
+    bucket.tokens = Math.min(60, bucket.tokens + (now - bucket.time) * 0.02);
+    bucket.time = now;
+    if (bucket.tokens < cost) throw new RuleError('Please slow down and try again.', 'Limit', 429);
+    bucket.tokens -= cost;
+    buckets.delete(key);
+    buckets.set(key, bucket);
+    if (buckets.size > 1024) buckets.delete(buckets.keys().next().value);
+  };
+}
+
 function filesAt(root, demo) {
   const map = new Map();
   function collect(dir, prefix) {
-    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const entries = readdirSync(dir, { withFileTypes: true });
+    const files = new Set(entries.filter((e) => e.isFile()).map((e) => e.name));
+    for (const entry of entries) {
       if (entry.name.startsWith('.')) continue;
       const path = join(dir, entry.name),
         url = prefix + '/' + entry.name;
@@ -55,14 +77,26 @@ function filesAt(root, demo) {
       else if (entry.isFile()) {
         const type = MIME[extname(entry.name)];
         if (!type) continue;
-        let bytes = readFileSync(path);
-        if (url === '/index.html' && demo)
-          bytes = Buffer.from(
-            bytes.toString('utf8').replace('<html lang="en">', '<html lang="en" data-demo>'),
+        // Only the optional mounted demo changes the store's small HTML shell.
+        if (url === '/index.html' && demo) {
+          const bytes = Buffer.from(
+            readFileSync(path, 'utf8').replace('<html lang="en">', '<html lang="en" data-demo>'),
           );
-        const packed = bytes.length > 800 && /text|json|svg/.test(type) ? gzipSync(bytes) : null;
-        const etag = 'W/"' + hash(bytes).toString('hex').slice(0, 20) + '"';
-        map.set(url, { type, bytes, etag, packed });
+          map.set(url, {
+            type,
+            bytes,
+            size: bytes.length,
+            etag: 'W/"' + hash(bytes).toString('hex') + '"',
+          });
+          continue;
+        }
+        // The read-only build contains gzip sidecars. Keep metadata in RAM
+        // and stream only files from this index, never a request-supplied path.
+        const { size, mtimeMs } = statSync(path);
+        const packed = files.has(entry.name + '.gz')
+          ? { path: path + '.gz', size: statSync(path + '.gz').size }
+          : null;
+        map.set(url, { type, path, size, packed, etag: `W/"${size}-${mtimeMs}"` });
       }
     }
   }
@@ -125,6 +159,8 @@ export function storefront({
   const state = () =>
     concert ? { ...shop.state(), roomMode: concert.shop.rt.cluster } : shop.state();
   const clients = new Set();
+  const proxyHost = publicOrigin && new URL(publicOrigin).host;
+  const limit = publicOrigin ? publicTraffic() : null;
   const replays = replayLane();
   const staticFiles = filesAt(root, demo);
   const previous = shop.onChange;
@@ -177,7 +213,8 @@ export function storefront({
     shop.feedState = 'offline';
   }
   function stream(req, res) {
-    if (clients.size >= 96) throw new RuleError('This listening room is full.', 'Capacity', 429);
+    if (clients.size >= (publicOrigin ? 32 : 96))
+      throw new RuleError('This listening room is full.', 'Capacity', 429);
     res.writeHead(200, {
       'Content-Type': 'text/event-stream',
       'Cache-Control': 'no-cache, no-transform',
@@ -228,11 +265,14 @@ export function storefront({
       res.end();
       return;
     }
-    const gzip = file.packed && /\bgzip\b/.test(req.headers['accept-encoding'] ?? '');
+    const gzip =
+      file.packed && /(?:^|,)\s*gzip\s*(?:,|$)/i.test(req.headers['accept-encoding'] ?? '');
     if (gzip) res.setHeader('Content-Encoding', 'gzip');
-    const body = gzip ? file.packed : file.bytes;
-    res.writeHead(200, { 'Content-Type': file.type, 'Content-Length': body.length });
-    res.end(req.method === 'HEAD' ? undefined : body);
+    const body = gzip ? file.packed : file;
+    res.writeHead(200, { 'Content-Type': file.type, 'Content-Length': body.size });
+    if (req.method === 'HEAD' || body.bytes)
+      return res.end(req.method === 'HEAD' ? undefined : body.bytes);
+    return pipeline(createReadStream(body.path), res);
   }
   function validateOrigin(req) {
     const { origin, host, 'sec-fetch-site': site } = req.headers;
@@ -240,7 +280,7 @@ export function storefront({
     try {
       target = new URL('http://' + host);
     } catch {}
-    const publicHost = publicOrigin && new URL(publicOrigin).host === host;
+    const publicHost = proxyHost === host;
     const sameSite = publicHost
       ? origin === publicOrigin
       : origin === 'http://' + host || origin === 'https://' + host;
@@ -258,6 +298,7 @@ export function storefront({
     for (const [key, value] of Object.entries(headers)) res.setHeader(key, value);
     validateOrigin(req);
     const path = req.url.split('?')[0];
+    if (limit && req.headers.host === proxyHost) limit(req, path);
     if (path.startsWith('/concert/api/')) {
       if (!guestServer) noRoute();
       if (

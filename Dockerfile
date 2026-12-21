@@ -9,8 +9,8 @@ COPY web ./web
 COPY shared ./shared
 COPY assets ./assets
 COPY audio ./audio
-COPY scripts/build.mjs scripts/portable-kit.mjs scripts/arcade.mjs scripts/music.mjs ./scripts/
-RUN npm run build && npm prune --omit=dev --ignore-scripts --no-audit --no-fund
+COPY scripts/build.mjs scripts/portable-kit.mjs scripts/arcade.mjs scripts/music.mjs scripts/precompress.mjs ./scripts/
+RUN npm run build && node scripts/precompress.mjs && npm prune --omit=dev --ignore-scripts --no-audit --no-fund
 
 FROM ${NODE}
 WORKDIR /app
@@ -26,5 +26,5 @@ COPY server ./server
 USER node
 VOLUME /data
 EXPOSE 4173
-HEALTHCHECK --interval=20s --timeout=4s --start-period=8s --retries=3 CMD ["node","-e","fetch('http://127.0.0.1:'+process.env.PORT+'/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+HEALTHCHECK --interval=60s --start-interval=3s --timeout=5s --start-period=30s --retries=3 CMD ["node","-e","require('node:http').get('http://127.0.0.1:'+process.env.PORT+'/api/health',r=>process.exit(r.statusCode===200?0:1))"]
 CMD ["node","server/index.mjs"]

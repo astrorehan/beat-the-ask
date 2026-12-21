@@ -1,0 +1,56 @@
+name: Multiplayer shop
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/shop.yml'
+      - '.dockerignore'
+      - 'Dockerfile'
+      - 'package*.json'
+      - 'assets/**'
+      - 'program/beat_the_ask.so'
+      - 'audio/**'
+      - 'server/**'
+      - 'shared/**'
+      - 'web/**'
+      - 'scripts/*.mjs'
+      - 'tests/http.test.mjs'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+concurrency:
+  group: shop-production
+  cancel-in-progress: false
+
+jobs:
+  image:
+    if: github.ref == 'refs/heads/main' && github.repository == 'astrorehan/beat-the-ask'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      IMAGE: beat-the-ask:${{ github.sha }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - name: Build the production image
+        run: docker build --label "org.opencontainers.image.revision=$GITHUB_SHA" -t "$IMAGE" .
+      - name: Test the shop under the production limits
+        run: |
+          set -euo pipefail
+          limits=(--cpus=0.5 --memory=300000000 --memory-swap=300000000 --read-only --cap-drop=ALL)
+          docker run --rm "${limits[@]}" --tmpfs /tmp:size=32m -v "$PWD/tests:/app/tests:ro" "$IMAGE" node --test tests/http.test.mjs
+          docker run -d --name shop "${limits[@]}" -p 127.0.0.1:4173:4173 "$IMAGE"
+          trap 'docker logs shop; docker rm -fv shop' EXIT
+          curl -fsS --retry 10 --retry-all-errors --retry-delay 2 http://127.0.0.1:4173/api/health | jq -e '.status == "ok" and .records == 8'
+          curl -fsS --compressed http://127.0.0.1:4173/app.js -o /dev/null
+          docker stats --no-stream shop
+      - name: Publish the tested image for the VPS
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          docker save "$IMAGE" | gzip -1 > shop-amd64.tar.gz
+          gh release view shop-vps >/dev/null 2>&1 || gh release create shop-vps --target "$GITHUB_SHA" --prerelease --title 'Multiplayer shop · Linux amd64' --notes 'Rolling deployment image for the multiplayer demo. The asset label identifies the source commit. The VPS checks the GitHub asset digest before loading the image.'
+          gh release upload shop-vps "shop-amd64.tar.gz#$GITHUB_SHA" --clobber

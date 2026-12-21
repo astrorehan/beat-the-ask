@@ -4,6 +4,7 @@ import { mkdtempSync, writeFileSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { once } from 'node:events';
+import { gzipSync } from 'node:zlib';
 import { request } from 'node:http';
 import { setTimeout as delay } from 'node:timers/promises';
 import { Shop } from '../server/shop.mjs';
@@ -186,6 +187,27 @@ test('server only serves packaged files and rejects foreign or malformed request
   assert.equal((await post('complete', { id: 'bad' }, 409)).code, 'Timeout');
   const state = await (await get('/api/state')).json();
   assert.equal(JSON.stringify(state).includes('secretKey'), false);
+});
+
+test('static assets stream from disk with private gzip sidecars and shared validators', async (t) => {
+  const root = temporary(t);
+  const plain = 'Beat the Ask'.repeat(24000);
+  const packed = gzipSync(plain);
+  writeFileSync(join(root, 'app.js'), plain);
+  writeFileSync(join(root, 'app.js.gz'), packed);
+  const { get } = await listen(t, new Shop({ stock: [] }), { root });
+  const headers = { 'Accept-Encoding': 'gzip' };
+  const response = await get('/app.js', { headers });
+  assert.equal(response.headers.get('content-encoding'), 'gzip');
+  assert.equal(response.headers.get('content-length'), String(packed.length));
+  assert.equal(await response.text(), plain);
+  const head = await get('/app.js', { method: 'HEAD', headers: { 'Accept-Encoding': 'identity' } });
+  assert.equal(head.headers.get('content-length'), String(plain.length));
+  assert.equal(head.headers.get('etag'), response.headers.get('etag'));
+  assert.equal((await get('/app.js.gz')).status, 404);
+  const raw = await get('/app.js', { headers: { 'Accept-Encoding': 'gzip;q=0' } });
+  assert.equal(raw.headers.get('content-encoding'), null);
+  assert.equal(await raw.text(), plain);
 });
 
 test('a reverse proxy must preserve the one configured public host and secure origin', async (t) => {

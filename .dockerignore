@@ -37,6 +37,7 @@
 !web/fonts/*-OFL.txt
 !scripts/
 !scripts/build.mjs
+!scripts/precompress.mjs
 !scripts/arcade.mjs
 !scripts/music.mjs
 !scripts/portable-kit.mjs
