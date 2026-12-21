@@ -1,0 +1,19 @@
+services:
+  shop:
+    build: .
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:size=32M,nosuid,noexec,nodev
+    environment:
+      BTA_OFFLINE: "${BTA_OFFLINE:-0}"
+      BTA_ORIGIN: "${BTA_ORIGIN:-}"
+    ports:
+      - "127.0.0.1:${BTA_PORT:-4173}:4173"
+    volumes:
+      - records:/data
+volumes:
+  records: {}

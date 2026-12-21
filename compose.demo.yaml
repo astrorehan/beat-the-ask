@@ -1,0 +1,13 @@
+# Optional companion for compose.yaml. Only mount the public demo folder.
+# The shop verifies its manifest before serving any file from it.
+services:
+  shop:
+    environment:
+      BTA_DEMO: /demo
+    volumes:
+      - type: bind
+        source: "${BTA_KIT:-./showcase}"
+        target: /demo
+        read_only: true
+        bind:
+          create_host_path: false

@@ -1,0 +1,22 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { FrameBudget, recordTiming, diagnosticPanel } from '../web/performance.js';
+test('adaptive rendering ignores isolated stalls, latches once on sustained pressure and measures only local delays', () => {
+  const b = new FrameBudget();
+  assert.equal(diagnosticPanel(), '');
+  let t = 100;
+  b.frame(t);
+  for (let i = 0; i < 12; i++) assert.equal(b.frame((t += i === 2 ? 108 : 17)), false);
+  assert.equal(b.frame((t += 1800)), false);
+  for (let i = 0; i < 12; i++) assert.equal(b.frame((t += i < 5 ? 45 : 16)), i === 11);
+  assert.equal(b.frame(t + 42), false);
+  b.input(140, 150);
+  b.input(120, 139);
+  b.input(0, 103);
+  b.input(1800, 150);
+  b.drift.push(12.4, 30.8);
+  assert.deepEqual(b.report(), { lite: true, queue: 19, audio: 31 });
+  recordTiming(b);
+  assert.match(diagnosticPanel(), /Light graphics.*19 ms.*31 ms/s);
+  assert.equal(new FrameBudget().lite, false);
+});

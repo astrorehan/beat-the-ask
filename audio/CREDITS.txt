@@ -1,0 +1,49 @@
+Beat the Ask · First Press
+
+Original arrangements, artwork, performance mapping and audio processing by Beat the Ask.
+Keep these credits with copies of the music. Owning the single token does not convey
+exclusive rights to the sounds, samples or compositions.
+
+The instrument bank uses trimmed, tuned, equalized and resampled excerpts of
+Salamander Grand Piano, jRhodes3d, Emilyguitar, Fashionbass, Weresax, drums, body
+percussion, violin and viola sections. The player changes articulation,
+velocity, note length, stereo placement and effects for the chart and the two players.
+
+Salamander Grand Piano V3 · Alexander Holm, SFZ remapping by kinwie
+https://github.com/sfzinstruments/SalamanderGrandPiano
+Piano notes and release sounds adapted under Creative Commons Attribution 3.0.
+https://creativecommons.org/licenses/by/3.0/
+
+jRhodes3d · Jeffrey Learman, 1977 Rhodes Mark I Stage 73
+https://github.com/sfzinstruments/jlearman.jRhodes3d
+Samples adapted under Creative Commons Attribution 4.0.
+https://creativecommons.org/licenses/by/4.0/
+Instrument license at https://github.com/sfzinstruments/jlearman.jRhodes3d/blob/master/LICENSE
+
+Afterglow and Signal Path contain edited vocals from MusicRadar SampleRadar.
+Afterglow also includes funk guitar performances from MusicRadar
+SampleRadar, chopped, pitched and mixed with the band. The source recordings
+are not distributed here. MusicRadar permits use in music and restricts redistribution
+of the samples themselves.
+https://www.musicradar.com/news/tech/free-female-vocal-samples
+https://www.musicradar.com/news/sampleradar-funk-soul-guitar-samples
+
+High Tide uses Weresax by Karoryfer Samples, with the alto shaped into new phrases.
+https://github.com/sfzinstruments/karoryfer.weresax
+
+Instrument libraries with CC0 dedications
+https://creativecommons.org/publicdomain/zero/1.0/
+Karoryfer Samples · guitar and bass by D. Smolken, Meatbass recorded by Ludwik Zamenhof
+https://github.com/sfzinstruments/karoryfer.emilyguitar
+https://github.com/sfzinstruments/karoryfer.fashionbass
+https://github.com/sfzinstruments/karoryfer.meatbass
+https://github.com/sfzinstruments/karoryfer.big-rusty-drums
+https://github.com/sfzinstruments/karoryfer.swirly-drums
+
+Virtuosity Drums · Versilian Studios and Karoryfer Samples, drums by Austin McMahon
+https://github.com/sfzinstruments/virtuosity_drums
+Body Percussion · https://github.com/sfzinstruments/body_percussion
+
+Versilian Studios Chamber Orchestra Community Edition
+Recordings by Sam Gossner and Simon Dalzell, sample editing by Elan Hickler
+of Soundemote. https://github.com/sgossner/VSCO-2-CE

@@ -1,0 +1,53 @@
+/* The same transparent screen picks up the ink of the active jacket.
+   Its aspect ratio is fixed so the perimeter dots stay round. */
+:root {
+  --halftone: url('/art/halftone.webp');
+}
+:is(.hero-art, .copy-art, .studio-art, .empty-stack, .open-empty)::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  left: 54%;
+  top: 46%;
+  width: 158%;
+  aspect-ratio: 8/5;
+  translate: -50% -50%;
+  background: linear-gradient(113deg, var(--color), var(--label) 60%, var(--tint));
+  mask-position: center;
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+  mask-image: var(--halftone), linear-gradient(transparent 6%, #000 26% 75%, transparent 94%);
+  mask-composite: intersect;
+  opacity: 0.79;
+}
+.studio-art::before {
+  width: 181%;
+  left: 50%;
+  top: 50%;
+}
+.empty-stack::before {
+  width: 225%;
+  top: 48%;
+  left: 44%;
+}
+.copy-art::before {
+  left: 47%;
+}
+.open-empty::before {
+  top: 52%;
+  left: 50%;
+  width: min(145%, 1480px);
+}
+@media (max-width: 765px) {
+  .hero-art::before,
+  .copy-art::before {
+    width: 144%;
+    left: 50%;
+  }
+}
+@media (forced-colors: active) {
+  :is(.hero-art, .copy-art, .studio-art, .empty-stack, .open-empty)::before {
+    display: none;
+  }
+}

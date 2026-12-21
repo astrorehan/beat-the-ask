@@ -1,0 +1,355 @@
+/* The two lines use the violet and apricot from the two-player HUD.
+   A dashed rival trace and distinct markers also distinguish ties. */
+[data-race-result]:has(.race-replay) .race-ticket {
+  border-bottom: 0;
+  border-radius: 21px 21px 0 0;
+  box-shadow: inset 0 1px #fff1;
+}
+.race-replay {
+  --you: #d9bfff;
+  --rival: #ffb976;
+  border: 1px solid #ffffff30;
+  border-radius: 0 0 21px 21px;
+  background: linear-gradient(145deg, #231f31, #161521 68%, #201b2a);
+  padding: 14px var(--inset) 16px;
+  box-shadow: 0 6px 18px #0505134b;
+  display: grid;
+  align-items: center;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: clamp(23px, 3vw, 42px);
+}
+.race-clear + .race-replay {
+  border-color: #ffe3a45e;
+  border-top-color: #fee3b221;
+}
+.review-transport,
+.review-hit,
+.review-hit span,
+.review-prices > span {
+  display: flex;
+  align-items: center;
+}
+.review-transport {
+  gap: 16px;
+}
+.review-transport > div {
+  min-width: 103px;
+}
+.review-transport .review-toggle {
+  width: 43px;
+  height: 43px;
+  flex: none;
+  border-radius: 50%;
+  border: 1px solid #fff3;
+  background: linear-gradient(157deg, #474052, #363042);
+  box-shadow:
+    inset 0 1px #fff1,
+    0 2px #100e17;
+}
+.review-toggle .icon-play {
+  transform: translateX(1px);
+}
+.review-transport b {
+  font-size: 18px;
+  line-height: 1.15;
+  font-weight: 670;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.015em;
+}
+.review-transport small {
+  font-size: 15px;
+  color: #c8c1d4;
+  font-weight: 500;
+}
+.review-hit {
+  gap: 8px;
+  font-size: 14px;
+  margin-top: 4px;
+  color: #e2dce8;
+}
+.review-hit span {
+  gap: 3px;
+  color: var(--key);
+  font-weight: 720;
+}
+.review-hit strong {
+  font-weight: 480;
+}
+.offer-plot {
+  position: relative;
+  width: 100%;
+  height: 63px;
+  border-radius: 7px;
+  cursor: ew-resize;
+}
+.offer-plot:has(:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 7px;
+}
+.offer-plot svg,
+.offer-plot input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.offer-plot svg {
+  overflow: visible;
+}
+.offer-plot input[type='range'] {
+  left: 3.125%;
+  width: 96.875%;
+  margin: 0;
+  padding: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  appearance: none;
+  touch-action: pan-y;
+}
+.offer-plot input::-webkit-slider-thumb {
+  width: 1px;
+  appearance: none;
+}
+.offer-plot input::-moz-range-thumb {
+  width: 1px;
+  appearance: none;
+}
+.review-guide {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--marker);
+  width: 1px;
+  background: #fff8;
+  pointer-events: none;
+  box-shadow: 0 0 7px #fff4;
+}
+.review-guide::before,
+.review-guide::after {
+  content: '';
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  background: var(--rival);
+  box-shadow:
+    0 0 0 1.5px #171320,
+    0 0 8px #ffc5846b;
+  transform: translate(-50%, -50%) rotate(45deg);
+  top: var(--their-y);
+  border-radius: 2px;
+}
+.review-guide::after {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  top: var(--your-y);
+  background: var(--you);
+  box-shadow:
+    0 0 0 1.5px #241a35,
+    0 0 6px #b179ffa8;
+}
+.review-prices {
+  display: grid;
+  gap: 8px;
+  min-width: 172px;
+}
+.review-prices > span {
+  font-size: 14.5px;
+  font-weight: 540;
+  gap: 9px;
+  color: #ede9f1;
+}
+.review-prices b {
+  margin-left: auto;
+  color: var(--you);
+  font-size: 16px;
+  font-weight: 665;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+.review-prices > span::before {
+  content: '';
+  width: 20px;
+  border-top: 3px solid var(--you);
+}
+.review-prices > span + span::before {
+  border-top: 2px dashed var(--rival);
+}
+.review-prices > span + span b {
+  color: var(--rival);
+}
+@media (max-width: 910px) {
+  .race-replay {
+    padding-inline: 21px;
+  }
+  .review-transport {
+    gap: 12px;
+  }
+  .review-prices {
+    min-width: 156px;
+  }
+  .offer-plot {
+    height: 57px;
+  }
+}
+@media (max-width: 685px) {
+  .race-replay {
+    grid-template-columns: auto 1fr;
+    gap: 13px 16px;
+  }
+  .offer-plot {
+    grid-column: 1/-1;
+    grid-row: 2;
+    height: 55px;
+  }
+  .review-prices {
+    min-width: 0;
+    justify-self: end;
+    gap: 6px;
+    width: min(165px, 100%);
+  }
+  .review-prices > span {
+    gap: 6px;
+    font-size: 14px;
+  }
+  .review-prices b {
+    font-size: 15px;
+  }
+  .review-transport .review-toggle {
+    width: 41px;
+    height: 41px;
+  }
+}
+@media (max-width: 432px) {
+  [data-race-result]:has(.race-replay) .race-ticket {
+    border-radius: 16px 16px 0 0;
+  }
+  .race-replay {
+    padding: 12px 15px 15px;
+    gap: 11px 9px;
+    border-radius: 0 0 16px 16px;
+  }
+  .review-transport {
+    gap: 9px;
+  }
+  .review-transport > div {
+    min-width: 87px;
+  }
+  .review-transport b {
+    font-size: 16px;
+  }
+  .review-transport small {
+    font-size: 13px;
+  }
+  .review-hit {
+    gap: 5px;
+    font-size: 12.5px;
+  }
+  .review-prices {
+    width: min(141px, 100%);
+  }
+  .review-prices > span {
+    gap: 5px;
+    font-size: 13px;
+  }
+  .review-prices b {
+    font-size: 14px;
+  }
+  .review-prices > span::before {
+    width: 14px;
+  }
+}
+@media (max-width: 364px) {
+  .race-replay {
+    padding-inline: 12px;
+  }
+  .review-transport {
+    gap: 7px;
+  }
+  .review-transport .review-toggle {
+    width: 36px;
+    height: 36px;
+  }
+  .review-prices > span {
+    font-size: 12px;
+  }
+  .review-prices b {
+    font-size: 12.5px;
+  }
+  .review-prices > span::before {
+    width: 10px;
+  }
+}
+
+/* Keep both the big record and the finish visible when presenting on a
+   laptop. A friend's invitation is redundant while Retry races that friend. */
+.copy-body:has(.race-replay):has(.race-ticket [data-do='race-friend']) > .friend-invite {
+  display: none;
+}
+[data-race-result] {
+  scroll-margin-block: 12px;
+}
+@media (min-width: 741px) and (max-height: 985px) {
+  .copy-feature:has(.race-replay) {
+    & .copy-hero {
+      padding-block: clamp(13px, 2.38dvh, 30px);
+    }
+    & .copy-player {
+      gap: 15px;
+    }
+    & .copy-art {
+      padding-block: 5%;
+    }
+    & .race-ticket {
+      padding-block: 18px;
+    }
+  }
+}
+@media (min-width: 741px) and (max-height: 854px) {
+  .copy-feature:has(.race-replay) {
+    & .copy-id {
+      gap: 8px;
+    }
+    & .copy-player {
+      gap: 13px;
+    }
+    & .copy-player h1 {
+      font-size: clamp(27px, min(10.5cqi, 145cqi / var(--letters)), 54px);
+    }
+    & .copy-art .on-deck {
+      width: min(93%, 60svh);
+    }
+    & .copy-art {
+      padding-block: 4%;
+    }
+    & .copy-mixer :is([data-subtitle], [data-play-price]) {
+      min-height: 64px;
+      padding-block: 8px;
+    }
+    & .race-ticket {
+      padding-block: 14px;
+    }
+    & .race-replay {
+      padding-block: 10px 12px;
+    }
+    & .offer-plot {
+      height: 55px;
+    }
+    & .race-ticket .take-medal {
+      width: 84px;
+    }
+  }
+}
+@media (min-width: 741px) and (max-height: 742px) {
+  .copy-feature:has(.race-replay) {
+    & .copy-hero {
+      padding-block: 12px;
+    }
+    & .copy-player {
+      gap: 11px;
+    }
+    & .story-actions .btn {
+      min-height: 46px;
+    }
+  }
+}

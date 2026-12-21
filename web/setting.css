@@ -1,0 +1,41 @@
+/* Color and motion belong to the current record. */
+:root {
+  --scene-0: url('/art/scene-0.webp');
+  --scene-1: url('/art/scene-1.webp');
+  --scene-2: url('/art/scene-2.webp');
+  --scene-3: url('/art/scene-3.webp');
+  --scene-4: url('/art/scene-4.webp');
+  --scene-5: url('/art/scene-5.webp');
+  --scene-6: url('/art/scene-6.webp');
+  --scene-7: url('/art/scene-7.webp');
+}
+@media (max-width: 720px) and (max-resolution: 2dppx), (max-width: 480px) {
+  :root {
+    --scene-0: url('/art/scene-0-sm.webp');
+    --scene-1: url('/art/scene-1-sm.webp');
+    --scene-2: url('/art/scene-2-sm.webp');
+    --scene-3: url('/art/scene-3-sm.webp');
+    --scene-4: url('/art/scene-4-sm.webp');
+    --scene-5: url('/art/scene-5-sm.webp');
+    --scene-6: url('/art/scene-6-sm.webp');
+    --scene-7: url('/art/scene-7-sm.webp');
+  }
+}
+.setting,
+.backplate {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.setting {
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--shadow, #151323);
+  z-index: -1;
+}
+.backplate {
+  background-image: var(--scene);
+  background-position: var(--look, center 48%);
+  background-size: cover;
+  background-repeat: no-repeat;
+}

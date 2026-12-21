@@ -1,0 +1,937 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0a0a0c" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src 'self' file: data: blob:; media-src 'self' file: blob:; font-src data:; style-src 'unsafe-inline'; script-src 'sha256-__SCRIPT_DIGEST__'; worker-src blob:; object-src 'none'; base-uri 'none'"
+    />
+    <meta
+      name="description"
+      content="Play a 16-second market melody to lower a record’s price. Race the buyer or play a duet. No wallet needed."
+    />
+    <title>Beat the Ask · Play the price down</title>
+    <link rel="icon" href="__ICON__" />
+    <style>
+      /*__STYLE__*/
+    </style>
+  </head>
+  <body>
+    <svg
+      width="0"
+      height="0"
+      style="position: absolute"
+      aria-hidden="true"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <symbol id="triangle" viewBox="0 0 24 24">
+        <path
+          d="M6.5 4.6a1 1 0 0 1 1.54-.86l12 7.4a1 1 0 0 1 0 1.72l-12 7.4a1 1 0 0 1-1.54-.86z"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linejoin="round"
+          fill="currentColor"
+        />
+      </symbol>
+      <symbol id="bars" viewBox="0 0 24 24">
+        <path
+          d="M8 5v14M16 5v14"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="4.5"
+          stroke-linecap="round"
+        />
+      </symbol>
+      <symbol id="arrow" viewBox="0 0 24 24">
+        <path
+          d="M4 12h16m-7-7 7 7-7 7"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.4"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </symbol>
+      <symbol id="disc" viewBox="0 0 24 24">
+        <g stroke="currentColor" stroke-width="2" fill="none">
+          <circle cx="12" cy="12" r="9.5" />
+          <circle cx="12" cy="12" r="2.8" />
+          <path d="M12 6a6 6 0 0 0-6 6m6 6a6 6 0 0 0 6-6" stroke-linecap="round" />
+        </g>
+      </symbol>
+    </svg>
+    <a href="#tour" class="skip" data-i="Langsung ke demo">Skip to demo</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="#tour"
+          ><img src="__MEDALLION__" width="37" height="37" alt="" /><span>Beat the Ask</span></a
+        >
+        <nav aria-label="Sections" data-label="Bagian">
+          <a href="#screens" data-i="Galeri">Game screens</a>
+          <a href="#proof" data-i="Bandingkan">Compare takes</a>
+          <a href="#files" data-i="Unduhan">Downloads</a>
+        </nav>
+        <a
+          class="demo-chain"
+          href="record/Afterglow-Devnet.html"
+          aria-label="Devnet proof for Solana and MagicBlock"
+          data-label="Bukti devnet Solana dan MagicBlock"
+          >__SOL__ __MAGIC__ <span>Devnet</span></a
+        >
+        <div class="seg langs" role="group" aria-label="Language" data-label="Bahasa">
+          <button data-lang="en" aria-pressed="true" lang="en" aria-label="English">EN</button>
+          <button data-lang="id" aria-pressed="false" lang="id" aria-label="Bahasa Indonesia">
+            ID
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="tour">
+      <noscript
+        >Open this demo in a browser with JavaScript to play the music and check the
+        receipts.</noscript
+      >
+      <section class="hero wrap" aria-labelledby="headline" style="__SKIN__">
+        <div class="intro">
+          <div class="sampler">
+            <div
+              class="keys"
+              role="group"
+              aria-label="Play the four notes"
+              data-label="Mainkan empat nada"
+            >
+              <button type="button" data-key="0" aria-keyshortcuts="D">__KEY0__D</button>
+              <button type="button" data-key="1" aria-keyshortcuts="F">__KEY1__F</button>
+              <button type="button" data-key="2" aria-keyshortcuts="J">__KEY2__J</button>
+              <button type="button" data-key="3" aria-keyshortcuts="K">__KEY3__K</button>
+            </div>
+            <span id="try-keys" role="status"></span>
+          </div>
+          <h1 id="headline" data-i="Main untuk menawar.">Play the price down.</h1>
+          <p
+            data-i="32 harga SOL jadi melodi 16 detik. Beli piringannya atau tinggalkan harga lebih rendah dan bagian gitar untuk pemain berikutnya."
+          >
+            32 SOL prices make a 16-second melody. Buy the record or leave a lower price and your
+            guitar part for the next player.
+          </p>
+          <div class="actions">
+            <button
+              type="button"
+              id="hear-deal"
+              class="btn primary"
+              aria-haspopup="dialog"
+              aria-controls="deal"
+            >
+              __PLAY__ <span data-i="Dengar 96 → 86 cr">Hear 96 → 86 cr</span>
+            </button>
+            <a id="open-store" class="btn" hidden data-i="Main di toko">Play for less</a>
+            <a
+              class="btn"
+              href="record/Afterglow-Devnet.html#challenge"
+              id="race"
+              data-i="Latihan · 86 cr"
+              >Practice · 86 cr</a
+            >
+          </div>
+          <div class="quick-links">
+            <a href="Arcade.html" id="open-arcade" data-i="Mainkan 8 lagu">Play all 8 records</a>
+            <a href="record/Afterglow-Devnet.html#proof" id="verify-sale"
+              >__SOL__ <span data-i="Verifikasi di Solana">Verify on Solana</span></a
+            >
+          </div>
+          <button type="button" id="try-beat" aria-haspopup="dialog" aria-controls="one-note">
+            <span class="beat-guests" aria-hidden="true">
+              <img width="32" height="32" alt="" data-portrait="pass" />
+              <img width="32" height="32" alt="" data-portrait="b" />
+            </span>
+            <span data-i="Coba satu nada, bantu hemat 0,25 cr"
+              >Play one note to save the buyer 0.25 cr</span
+            >
+            <svg aria-hidden="true"><use href="#arrow" /></svg>
+          </button>
+        </div>
+        <div class="hero-art">
+          __DECK__
+          <div class="deck-pager">
+            <button type="button" class="deck-button preview-pill" id="preview-track">
+              __LISTEN__ <span id="preview-label"></span>
+              <span class="preview-score" aria-hidden="true"></span>
+            </button>
+            <a class="deck-button preview-pill" href="Arcade.html#duet" id="finish-duet">
+              <span class="duo-icon" aria-hidden="true">
+                <img width="24" height="24" alt="" data-portrait="pass" />
+                <img width="24" height="24" alt="" data-portrait="b" />
+              </span>
+              <span data-i="Latihan duet">Practice duet</span>
+            </a>
+          </div>
+        </div>
+      </section>
+      <dialog id="deal" aria-labelledby="deal-title" aria-describedby="deal-story">
+        <div class="deal-inner">
+          <div class="deal-mast">
+            <span
+              >__SOL__ __MAGIC__ <b><span>Solana </span>devnet</b></span
+            >
+            <button type="button" id="deal-isolate" aria-pressed="false" disabled>
+              __PLAYERS__ <span data-i="Pemain saja">Players only</span>
+            </button>
+            <button type="button" class="deck-button" id="deal-sound"></button>
+            <button
+              type="button"
+              class="deck-button"
+              id="deal-close"
+              aria-label="Close"
+              data-label="Tutup"
+            >
+              __CLOSE__
+            </button>
+          </div>
+          <div class="deal-cover">
+            <img src="__ART__" width="98" height="98" alt="" />
+            <div>
+              <span data-i="Afterglow · Duet 16 detik">Afterglow · 16-second duet</span>
+              <h2 id="deal-title" data-i="Dengar bedanya.">Hear the difference.</h2>
+              <p
+                id="deal-story"
+                data-i="Pilih harga untuk mendengar piano yang sama dengan atau tanpa gitar."
+              >
+                Switch prices to hear the same piano with or without the guitar.
+              </p>
+            </div>
+          </div>
+          <div
+            class="deal-choices"
+            role="group"
+            aria-label="Choose who plays"
+            data-label="Pilih pemain"
+          >
+            <button type="button" id="deal-solo" aria-pressed="true" disabled>
+              <span data-i="Jika solo">If solo</span><b></b>
+            </button>
+            <button type="button" id="deal-both" aria-pressed="false" disabled>
+              <span data-i="Harga duet">Duet sale</span><b></b>
+            </button>
+          </div>
+          <div class="deal-session">
+            <div class="deal-part" id="deal-buyer">
+              <img width="41" height="41" alt="" data-portrait="b" />
+              <span><b data-i="Pembeli">Buyer</b><small></small></span>
+              <div aria-hidden="true"></div>
+            </div>
+            <div class="deal-part" id="deal-helper">
+              <img width="41" height="41" alt="" data-portrait="pass" />
+              <span><b data-i="Pemain 1">Helper</b><small></small></span>
+              <div aria-hidden="true"></div>
+            </div>
+            <div class="deal-controls">
+              <button
+                type="button"
+                id="deal-play"
+                class="deck-button white-cap"
+                aria-label="Play"
+                data-label="Putar"
+                disabled
+              >
+                __PLAY__
+              </button>
+              <input
+                type="range"
+                max="16"
+                step="0.05"
+                min="0"
+                value="0"
+                aria-label="Seek in the duet"
+                data-label="Geser posisi duet"
+                id="deal-seek"
+                disabled
+              />
+              <span aria-hidden="true"><span id="deal-clock">0:00</span> / 0:16</span>
+            </div>
+          </div>
+          <p id="deal-status" role="status"></p>
+          <div class="deal-links">
+            <a
+              class="btn primary"
+              id="deal-action"
+              href="record/Afterglow-Devnet.html#challenge"
+              data-i="Latihan · 86 cr"
+              >Practice · 86 cr</a
+            >
+            <a class="btn" href="record/Afterglow-Devnet.html#full"
+              ><span data-i="Lagu lengkap · 2:08">Full song · 2:08</span></a
+            >
+          </div>
+          <a id="deal-proof" href="record/Afterglow-Devnet.html#proof"></a>
+        </div>
+      </dialog>
+      <dialog id="one-note" aria-labelledby="note-title" aria-describedby="note-story">
+        <div class="note-top">
+          <div>
+            <span class="note-kicker" data-i="Afterglow · Ketukan 16">Afterglow · Beat 16</span>
+            <h2 id="note-title" data-i="Ulangi satu nada">Retake one note</h2>
+          </div>
+          <button type="button" class="deck-button" id="note-sound"></button>
+          <button
+            type="button"
+            class="deck-button"
+            id="note-close"
+            aria-label="Close"
+            data-label="Tutup"
+          >
+            __CLOSE__
+          </button>
+        </div>
+        <p
+          id="note-story"
+          data-i="Pemain pertama terlambat menekan K. Perbaiki ketukannya agar pembeli hemat 0,25 cr dengan skor yang sama."
+        >
+          The helper hit K late. Can you save the buyer 0.25 cr without changing the buyer’s score?
+        </p>
+        <div class="note-controls">
+          <div
+            class="note-presets"
+            role="group"
+            aria-label="Recorded timing"
+            data-label="Waktu rekaman"
+          >
+            <button type="button" data-preset="first" aria-pressed="true">
+              <b data-i="Sesi pertama">First take</b><span></span>
+            </button>
+            <button type="button" data-preset="second" aria-pressed="false">
+              <b data-i="Sesi akhir">Final take</b><span></span>
+            </button>
+          </div>
+          <div class="note-timing">
+            <div class="note-legend" aria-hidden="true">
+              <span data-i="Awal">Early</span>
+              <b data-i="Sempurna">Perfect</b>
+              <span data-i="Terlambat">Late</span>
+            </div>
+            <div class="note-range">
+              <div class="note-scale" aria-hidden="true">
+                <i class="note-cursor">__KEY3__K</i>
+              </div>
+              <input
+                type="range"
+                id="note-offset"
+                min="-250"
+                max="250"
+                step="1"
+                value="166"
+                aria-label="Move the helper’s K in milliseconds"
+                data-label="Geser waktu K pemain pertama dalam milidetik"
+              />
+            </div>
+            <div class="note-feedback">
+              <b id="note-grade"></b>
+              <span id="note-when"></span>
+            </div>
+          </div>
+          <button
+            type="button"
+            class="btn primary"
+            id="note-play"
+            aria-keyshortcuts="K"
+            aria-describedby="note-guide"
+            autofocus
+          >
+            <span id="note-prompt"></span>
+            <span class="note-count" aria-hidden="true"><i>1</i><i>2</i><i>3</i><i>K</i></span>
+          </button>
+          <p id="note-guide" data-i="Tekan K di hitungan ke-4 atau geser tombol oranye.">
+            Tap or press K on beat four. You can also drag the key.
+          </p>
+        </div>
+        <div class="note-receipt" role="status" aria-atomic="true">
+          <div class="note-route">
+            <div>
+              <img data-portrait="pass" width="39" height="39" alt="" />
+              <div><span data-i="Usai bantuan">After pass</span><b id="note-pass"></b></div>
+            </div>
+            <svg aria-hidden="true"><use href="#arrow" /></svg>
+            <div>
+              <img data-portrait="b" width="39" height="39" alt="" />
+              <div><span data-i="Pembeli bayar">Buyer pays</span><b id="note-price"></b></div>
+            </div>
+          </div>
+          <div class="note-split"><span id="note-seller"></span><span id="note-helper"></span></div>
+          <div id="note-result"></div>
+        </div>
+        <div class="note-proof">
+          <span data-i="Solana + MagicBlock · Lokal">Solana + MagicBlock · Local</span>
+          <button type="button" id="note-check">
+            <span data-i="Periksa kedua sesi">Verify both takes</span>
+            <svg aria-hidden="true"><use href="#arrow" /></svg>
+          </button>
+        </div>
+      </dialog>
+      <div class="wrap">
+        <section class="listening" id="listen-room" aria-labelledby="listen-heading">
+          <div class="listen-heading">
+            <h2 id="listen-heading" data-i="Dari 128 ke 86 kredit">How 128 became 86</h2>
+            <a id="record" href="record/Afterglow.html">
+              <span data-i="Buka rekaman lokal dan bukti">Open local record and receipts</span>
+              <svg aria-hidden="true"><use href="#arrow" /></svg>
+            </a>
+          </div>
+          <div
+            class="sides"
+            role="group"
+            aria-label="Choose a mix to hear how the sale happened"
+            data-label="Pilih versi untuk mendengar proses penjualan"
+          >
+            <button type="button" data-side="a" aria-pressed="true">
+              <img width="58" height="58" alt="" src="__COIN__" />
+              <span
+                ><span data-i="Pasar · Harga awal">Market · Ask</span><b id="start-price"></b
+              ></span>
+            </button>
+            <button type="button" data-side="pass" aria-pressed="false">
+              <img width="58" height="58" alt="" src="__GUEST1__" />
+              <span><span data-i="Usai pemain 1">After the pass</span><b id="pass-price"></b></span>
+            </button>
+            <button type="button" data-side="buyer" aria-pressed="false">
+              <img width="58" height="58" alt="" data-portrait="b" />
+              <span
+                ><span data-i="Jika pembeli solo">If buyer played solo</span><b id="solo-price"></b
+              ></span>
+            </button>
+            <button type="button" data-side="b" aria-pressed="false">
+              <span class="mix-pair" aria-hidden="true">
+                <img width="42" height="42" alt="" data-portrait="pass" />
+                <img width="42" height="42" alt="" src="__GUEST2__" />
+              </span>
+              <span
+                ><span data-i="Duet · Dibayar">Duet · Buyer paid</span><b id="paid-price"></b
+              ></span>
+            </button>
+          </div>
+          <div class="listen-body">
+            <div class="label">
+              <img src="__ART__" width="60" height="60" alt="" />
+              <div>
+                <h3>Afterglow</h3>
+                <p>__SOL__ SOL/USD <span>·</span> 120 BPM</p>
+              </div>
+            </div>
+            <div class="transport">
+              <button
+                type="button"
+                class="deck-button white-cap"
+                id="listen"
+                aria-label="Play Afterglow"
+              >
+                <svg aria-hidden="true"><use href="#triangle" /></svg>
+              </button>
+              <div class="strip">
+                <div class="pulses" aria-hidden="true"></div>
+                <input
+                  id="position"
+                  type="range"
+                  min="0"
+                  max="16"
+                  step="0.01"
+                  value="0"
+                  aria-label="Seek through the song"
+                  data-label="Posisi pemutaran"
+                />
+              </div>
+              <span class="stamp" aria-hidden="true"><span id="seconds">0:00</span> / 0:16</span>
+              <button type="button" class="deck-button" id="mute" aria-label="Mute sound">
+                __SOUND__
+              </button>
+            </div>
+            <div class="readout"><span id="readout-title"></span><b id="readout-value"></b></div>
+          </div>
+          <p id="cue" role="status"></p>
+          <audio id="sample-a" preload="none" data-clip="record/Afterglow-Side-A.wav"></audio>
+          <audio id="sample-pass" preload="none" data-clip="record/Afterglow-Pass.wav"></audio>
+          <audio id="sample-buyer" preload="none" data-clip="record/Afterglow-Buyer.wav"></audio>
+          <audio id="sample-b" preload="none" data-clip="record/Afterglow-Side-B.wav"></audio>
+          <p id="audio-alert" role="alert"></p>
+        </section>
+        <section id="devnet" aria-labelledby="devnet-title">
+          <div class="chain-marks" aria-hidden="true">__MAGIC__ __SOL__</div>
+          <div>
+            <h2 id="devnet-title" data-i="Dua penjualan di Solana devnet">
+              Two sales on Solana devnet
+            </h2>
+            <p
+              data-i="64 ketukan bertanda tangan dari dua pemain otomatis, tanpa biaya jaringan untuk ketukan di rollup. Solana mencatat penjualan awal 86 kredit uji dan penjualan kembali 120 kredit."
+            >
+              MagicBlock graded 64 signed taps from two scripted guests with no network fees on those
+              taps. Solana recorded both the 86-credit sale and the 120-credit resale.
+            </p>
+          </div>
+          <a id="public-record" href="record/Afterglow-Devnet.html" class="btn">
+            <span data-i="Putar ulang · 86 cr">Replay · 86 cr</span>
+            <svg aria-hidden="true"><use href="#arrow" /></svg>
+          </a>
+          <a id="tap-trail" href="record/Afterglow-Devnet.html#slowest">
+            <span
+              ><small id="tap-who"></small><b id="tap-grade"></b>
+              <small data-i="Waktu tekan setelah koreksi">Adjusted input timing</small></span
+            >
+            <span
+              ><small>MagicBlock Asia</small><b id="tap-rollup"></b>
+              <small data-i="Dari tanda tangan operator ke konfirmasi rollup"
+                >Operator signing to rollup confirmation</small
+              ></span
+            >
+            <span
+              ><small>Solana devnet</small><b id="tap-split"></b>
+              <small data-i="Seluruh penjualan · Penjual + pemain pertama"
+                >Whole sale · Seller + helper</small
+              ></span
+            >
+            <strong data-i="Periksa ketukan ↗">Inspect tap ↗</strong>
+          </a>
+        </section>
+        <section id="screens" class="screens" aria-labelledby="gallery-title">
+          <div class="screens-heading">
+            <h2 id="gallery-title" data-i="Di dalam permainan">Inside the game</h2>
+            <button type="button" data-view="0" aria-haspopup="dialog">
+              __EXPAND__ <span data-i="Buka galeri">Open gallery</span>
+            </button>
+          </div>
+          <div class="screens-list">__STILLS__</div>
+          <dialog
+            id="screens-dialog"
+            aria-labelledby="screen-title"
+            aria-describedby="screen-caption"
+          >
+            <div class="viewer-head">
+              <div>
+                <span id="screen-position"></span>
+                <h2 id="screen-title" aria-live="polite"></h2>
+              </div>
+              <button id="screen-close" aria-label="Close gallery" data-label="Tutup galeri">
+                __CLOSE__
+              </button>
+            </div>
+            <div class="viewer-picture">
+              <img id="screen-image" alt="" width="1440" height="900" draggable="false" />
+            </div>
+            <div class="viewer-controls">
+              <button id="screen-prev" aria-label="Previous screen" data-label="Layar sebelumnya">
+                __LEFT__
+              </button>
+              <p id="screen-caption" aria-live="polite"></p>
+              <button id="screen-next" aria-label="Next screen" data-label="Layar selanjutnya">
+                __RIGHT__
+              </button>
+            </div>
+          </dialog>
+        </section>
+        <section id="ownership" aria-labelledby="own-title">
+          <div class="own-heading">
+            <span class="own-tag" data-i="Solana devnet · Satu token SPL"
+              >Solana devnet · One SPL token</span
+            >
+            <h2 id="own-title" data-i="Dua pemain menyimpan lagu. Siapa pemilik piringannya?">
+              Both keep the song. Who owns the record?
+            </h2>
+            <p
+              data-i="Pemain pertama menerima 1 kredit dari duet. Kemudian ia menerima tokennya dan menjualnya kembali seharga 120 kredit uji. Ikuti enam tahapnya di Explorer."
+            >
+              The helper earned one credit from the duet. Later they received the token and sold it
+              back for 120 test credits. Follow all six steps on Explorer.
+            </p>
+            <div class="own-actions">
+              <a class="btn" id="resold-record" href="record/Afterglow-Devnet.html?take=resale"
+                >__LISTEN_AGAIN__
+                <span data-i="Dengar setelah dijual lagi">Listen after resale</span></a
+              >
+              <a href="record/devnet-ownership.json" download data-i="8 bukti · JSON"
+                >8 receipts · JSON</a
+              >
+            </div>
+          </div>
+          <div class="own-board">
+            <div class="own-slots" aria-hidden="true">
+              <div data-holder="buyer">
+                <img data-portrait="b" width="28" height="28" alt="" /><span data-i="Pembeli"
+                  >Buyer</span
+                ><b>0</b>
+              </div>
+              <div data-holder="escrow">__VAULT__<span data-i="Escrow">Escrow</span><b>1</b></div>
+              <div data-holder="helper">
+                <img data-portrait="pass" width="28" height="28" alt="" /><span data-i="Gitaris"
+                  >Helper</span
+                ><b>0</b>
+              </div>
+              <div class="one-copy"><img src="__ART__" alt="" width="70" height="70" /></div>
+            </div>
+            <div
+              class="own-steps"
+              role="group"
+              aria-label="Follow the token"
+              data-label="Ikuti token"
+            >
+              <button type="button" data-hop="0"><span>1</span><b data-i="Beli">Buy</b></button>
+              <button type="button" data-hop="1"><span>2</span><b data-i="Tarik">Withdraw</b></button>
+              <button type="button" data-hop="2"><span>3</span><b data-i="Kirim">Send</b></button>
+              <button type="button" data-hop="3"><span>4</span><b data-i="Setor">Return</b></button>
+              <button type="button" data-hop="4"><span>5</span><b data-i="Tawarkan">List</b></button>
+              <button type="button" data-hop="5">
+                <span>6</span><b data-i="Jual lagi">Resell</b>
+              </button>
+            </div>
+            <div class="own-state" role="status" aria-atomic="true">
+              <p id="own-story"></p>
+              <div class="own-base">
+                <span id="own-slot"></span
+                ><a
+                  id="own-explorer"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  data-i="Buka di Explorer ↗"
+                  >View on Explorer ↗</a
+                >
+              </div>
+            </div>
+            <details class="own-proof">
+              <summary data-i="Periksa tahap ini">Check this step</summary>
+              <dl>
+                <dt data-i="Mint piringan">Record mint</dt>
+                <dd id="own-mint"></dd>
+                <dt id="own-account"></dt>
+                <dd id="own-key"></dd>
+                <dt id="own-layer"></dt>
+                <dd id="own-tx"></dd>
+                <dt data-i="Transaksi di Solana devnet">Solana devnet transaction</dt>
+                <dd id="own-base-tx"></dd>
+                <dt data-i="Sidik MIDI Sisi B · SHA-256">Side B MIDI · SHA-256</dt>
+                <dd id="own-digest"></dd>
+              </dl>
+              <p>
+                <span data-i="Periksa riwayat ini dari kode sumber dengan"
+                  >Replay the recorded transactions from source with</span
+                >
+                <code>npm run devnet:verify</code>.
+              </p>
+            </details>
+          </div>
+        </section>
+        <section id="proof" class="comparison" aria-labelledby="compare-title">
+          <div class="explain">
+            <h2 id="compare-title" data-i="Berapa harga satu ketukan?">
+              What did one late hit cost?
+            </h2>
+            <p
+              data-i="Dua sesi lokal memakai data pasar dan urutan 64 tombol yang sama. Nilai yang berubah hanya ketukan ke-16 saat pemain pertama menekan K. Skor pembeli tetap 32."
+            >
+              Both local sales used the same prices and the same 64 key presses. Only the helper’s K
+              on beat 16 changed grade. The buyer scored 32 points both times.
+            </p>
+            <div
+              class="takes"
+              role="group"
+              aria-label="Choose a signed take"
+              data-label="Pilih rekaman bertanda tangan"
+            >
+              <button data-take="first" aria-pressed="false">
+                <span
+                  ><strong data-i="Sesi pertama">First take</strong><span class="dot"></span
+                ></span>
+                <span data-offset="first"></span>
+              </button>
+              <button data-take="second" aria-pressed="true">
+                <span><strong data-i="Sesi akhir">Final take</strong><span class="dot"></span></span>
+                <span data-offset="second"></span>
+              </button>
+            </div>
+            <p class="effect" data-i="Satu poin tambahan menghemat 0,25 kredit untuk pembeli.">
+              One extra point saved the buyer 0.25 credits.
+            </p>
+          </div>
+          <div class="ticket">
+            <div aria-live="polite" aria-atomic="true">
+              <div class="ticket-top">
+                <h3 id="take-title">Afterglow</h3>
+                <span class="count">1 / 1</span>
+              </div>
+              <dl>
+                <div>
+                  <dt data-i="Harga awal">Seller’s ask</dt>
+                  <dd id="ask"></dd>
+                </div>
+                <div>
+                  <dt data-i="Skor pemain pertama">Helper score</dt>
+                  <dd id="helper-score"></dd>
+                </div>
+                <div>
+                  <dt data-i="Harga setelah bantuan">After the pass</dt>
+                  <dd id="shared"></dd>
+                </div>
+              </dl>
+              <div class="paid">
+                <span data-i="Pembeli membayar">Buyer paid</span><strong id="total"></strong>
+              </div>
+              <div class="below"><span id="payout"></span><span id="reward"></span></div>
+            </div>
+            <a id="replay" href="record/Afterglow.html"
+              ><span data-i="Buka rekaman dan bukti">Open take and receipts</span
+              ><svg aria-hidden="true"><use href="#arrow" /></svg
+            ></a>
+          </div>
+        </section>
+
+        <section class="inspect" id="inspector" aria-labelledby="inspect-title">
+          <div class="inspect-head">
+            <div>
+              <h2 id="inspect-title" data-i="Telusuri tiap ketukan">Trace every beat</h2>
+              <p role="status" id="inspect-summary"></p>
+            </div>
+            <button
+              id="verify-takes"
+              class="btn"
+              aria-controls="trace"
+              aria-expanded="false"
+            ></button>
+          </div>
+          <div id="trace" hidden>
+            <div class="trace-bar">
+              <div
+                class="seg"
+                role="group"
+                aria-label="Compare performances"
+                data-label="Bandingkan permainan"
+              >
+                <button data-role="finish" aria-pressed="true" data-i="Pemain 1">Helper</button>
+                <button data-role="buy" aria-pressed="false" data-i="Pembeli">Buyer</button>
+              </div>
+              <button id="jump-note" data-i="Lompat ke perbedaan">Jump to the change</button>
+            </div>
+            <div class="trace-control">
+              <div class="trace-info">
+                <label id="beat-label" for="compare-beat"></label>
+                <span id="beat-key"></span>
+              </div>
+              <div class="index-track">
+                <div id="beat-marks" aria-hidden="true"></div>
+                <input id="compare-beat" type="range" min="1" max="32" step="1" value="16" />
+              </div>
+            </div>
+            <div aria-live="polite" aria-atomic="true">
+              <div class="trace-table">
+                <div class="trace-head">
+                  <span data-i="Sesi">Take</span><span data-i="Waktu">Timing</span>
+                  <span data-i="Nilai">Grade</span><span data-i="Tawaran">Offer</span>
+                </div>
+                <div id="row-first">
+                  <b data-i="Pertama">First</b><span></span><span></span><b></b>
+                </div>
+                <div id="row-second">
+                  <b data-i="Akhir">Final</b><span></span><span></span><b></b>
+                </div>
+              </div>
+              <p id="trace-hint"></p>
+            </div>
+            <div id="timing-demo" hidden>
+              <div>
+                <button type="button" class="btn" id="hear-timing" aria-describedby="timing-guide">
+                  <svg aria-hidden="true"><use href="#triangle" /></svg>
+                  <span id="timing-label"></span>
+                </button>
+                <span id="timing-now" role="status"></span>
+              </div>
+              <p
+                id="timing-guide"
+                data-i="Tiga klik untuk setiap sesi. Ketukan rendah menandai waktu tombol ditekan relatif terhadap klik ketiga, setelah koreksi latensi."
+              >
+                Three clicks per take. A low knock marks the key press against the third click, after
+                latency adjustment.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section id="daybreak" aria-labelledby="fresh-title">
+          <div class="fresh-caption">
+            <span
+              >__SOL__ <b>DAYBREAK</b><i></i> <span data-i="Cetakan lokal">Local pressing</span></span
+            >
+            <h2 id="fresh-title" data-i="Harga SOL bergerak kurang dari satu sen.">
+              SOL moved less than a cent.
+            </h2>
+            <p
+              data-i="Kami sengaja memutus koneksi harga dan toko menolak mencetak. Setelah tersambung, kami merekam 32 harga SOL baru dari MagicBlock Asia. Dengar nada dari tiap harga atau mainkan bagianmu."
+            >
+              We disconnected the price feed to test the shop. It blocked the press, then recorded 32
+              fresh SOL prices from MagicBlock Asia after reconnecting. Hear each note or play your
+              own part.
+            </p>
+            <div class="fresh-actions">
+              <a class="btn" id="open-fresh" href="record/Daybreak.html#prices"
+                ><span data-i="Telusuri 32 nada">Explore 32 notes</span>
+                <svg aria-hidden="true"><use href="#arrow" /></svg
+              ></a>
+              <a href="record/Daybreak.html#full" data-i="Lagu lengkap · 2:08">Full song · 2:08</a>
+            </div>
+          </div>
+          <figure aria-label="Daybreak SOL/USD" class="fresh-tape">
+            <figcaption><b>SOL/USD</b> <span>__FRESH_PRICE__</span></figcaption>
+            __FRESH_CHART__
+            <span>__FRESH_TIME__</span>
+          </figure>
+        </section>
+        <section id="files" aria-labelledby="download-title">
+          <div class="heading">
+            <h2 id="download-title" data-i="Bawa pulang musiknya">Take the music home</h2>
+            <a href="SHA256SUMS" download data-i="Sidik berkas">File checksums</a>
+          </div>
+          <div class="resources">
+            <div>
+              <h3 data-i="Berkas yang bisa dimainkan">Playable files</h3>
+              <p
+                data-i="Buka PNG asli di pemutar Afterglow. Untuk tantangan QR, pilih My takes → Open code → Read QR image di arkade."
+              >
+                Open an original PNG in the Afterglow player. To race the QR card, choose My takes →
+                Open code → Read QR image in the arcade.
+              </p>
+              <a href="Arcade.html" download="Beat-the-Ask-Arcade.html"
+                ><span data-i="Arkade offline · 8 lagu">Offline arcade · 8 songs</span
+                ><small>HTML</small></a
+              >
+              <a href="record/Afterglow.html" download
+                ><span data-i="Pemutar offline · Sesi lokal dan penjualan kembali"
+                  >Offline player · Local takes and resale</span
+                ><small>HTML</small></a
+              >
+              <a href="record/Daybreak.html" download
+                ><span data-i="Daybreak · Harga SOL langsung">Daybreak · Captured SOL prices</span
+                ><small>HTML</small></a
+              >
+              <a href="record/Afterglow-Devnet-Card.png" download
+                ><span data-i="Kartu QR · Tantang harga 86 cr">Playable QR card · Beat 86 cr</span>
+                <small>PNG</small></a
+              >
+              <a href="record/Afterglow.png" download
+                ><span data-i="Sampul piringan">Record sleeve</span><small>PNG</small></a
+              >
+              <a href="record/Afterglow-Challenge.png" download
+                ><span data-i="Tantangan latihan · 75 cr">Practice challenge · 75 cr</span
+                ><small>PNG</small></a
+              >
+            </div>
+            <div>
+              <h3 data-i="Suara dan partitur">Audio and score</h3>
+              <p
+                data-i="WAV memuat suara stereo. MIDI memuat not yang bisa kamu sunting dan panduan iringan untuk instrumenmu."
+              >
+                WAV keeps the stereo sound. MIDI gives you editable notes and a backing guide for your
+                own instruments.
+              </p>
+              <a href="record/Afterglow-Side-A.wav" download
+                ><span data-i="Sisi A · Pasar">Side A · Market</span><small>WAV</small></a
+              >
+              <a href="record/Afterglow-Pass.wav" download
+                ><span data-i="Pemain 1">First player</span><small>WAV</small></a
+              >
+              <a href="record/Afterglow-Buyer.wav" download
+                ><span data-i="Pembeli tanpa bantuan">Buyer without helper</span><small>WAV</small></a
+              >
+              <a href="record/Afterglow-Side-B.wav" download
+                ><span data-i="Sisi B · Duet">Side B · Duet</span><small>WAV</small></a
+              >
+              <a href="record/Afterglow-Side-A.mid" download
+                ><span data-i="Sisi A · Pasar">Side A · Market</span><small>MIDI</small></a
+              >
+              <a href="record/Afterglow-Pass.mid" download
+                ><span data-i="Pemain 1">First player</span><small>MIDI</small></a
+              >
+              <a href="record/Afterglow-Buyer.mid" download
+                ><span data-i="Pembeli tanpa bantuan">Buyer without helper</span
+                ><small>MIDI</small></a
+              >
+              <a href="record/Afterglow-Side-B.mid" download
+                ><span data-i="Sisi B · Duet">Side B · Duet</span><small>MIDI</small></a
+              >
+            </div>
+            <div>
+              <h3 data-i="Bukti penjualan lokal">Local sale receipts</h3>
+              <p
+                data-i="Tiga transaksi dari sesi 86 kredit. Pilih Periksa kedua sesi untuk memeriksa semua tanda tangan di perangkat ini."
+              >
+                Three receipts from the 86-credit sale. Choose Verify both takes above to check the
+                signatures on this device.
+              </p>
+              <a href="record/01-press.json" download
+                ><span data-i="01 · Pencetakan">01 · Pressing</span><small>JSON</small></a
+              >
+              <a href="record/02-pass.json" download
+                ><span data-i="02 · Diskon bersama">02 · Pass</span><small>JSON</small></a
+              >
+              <a href="record/03-sale.json" download
+                ><span data-i="03 · Pembelian">03 · Purchase</span><small>JSON</small></a
+              >
+              <a href="record/Afterglow-Devnet.html" download
+                ><span data-i="Pemutar devnet · 86 cr">Devnet player · 86 cr</span
+                ><small>HTML</small></a
+              >
+              <a href="record/devnet-proof.json" download>
+                <span data-i="Penjualan terpisah di devnet">Separate devnet sale</span
+                ><small>JSON</small>
+              </a>
+            </div>
+          </div>
+        </section>
+        <section class="note" aria-labelledby="check-title">
+          <h2 id="check-title" data-i="Cara memeriksa transaksi">How to check the sales</h2>
+          <p>
+            <span data-i="Di folder sumber, jalankan">In the source folder, run</span>
+            <code>npm run evidence</code>
+            <span
+              data-i="untuk memeriksa 384 ketukan dalam enam duet otomatis. Satu direkam di devnet, lima di validator lokal. Dua penjualan kembali dan cetakan Daybreak diperiksa terpisah."
+              >to verify 384 taps across six scripted duets. One ran on devnet and five on local
+              validators. Two resales and the Daybreak pressing are checked separately.</span
+            >
+          </p>
+          <p
+            data-i="Dua sesi pembanding memakai validator lokal, kredit uji, dan token terpisah. Pemutar memeriksa tanda tangan di perangkatmu. Operator mencatat waktu tiap ketukan."
+          >
+            The two comparison takes used local validators, test credits and a separate mint each. The
+            players verify signatures on your device. The operator supplied the tap times.
+          </p>
+          <p>
+            <span data-i="Dari paket kode, gunakan">In the source package, use</span>
+            <code>npm run compare</code>
+            <span
+              data-i="untuk memeriksa 316 tanda tangan dan memutar ulang enam bukti melalui program Solana."
+              >to verify 316 signatures and replay six receipts through the Solana program.</span
+            >
+          </p>
+          <p>
+            <span data-i="Untuk penjualan di devnet, buka tautan Explorer pada rekaman atau jalankan"
+              >For the devnet sale, open the record’s Explorer links or run</span
+            >
+            <code>npm run devnet:verify</code>
+            <span data-i="untuk membandingkan bukti dengan data publik di Solana."
+              >to compare the receipts with public Solana accounts.</span
+            >
+          </p>
+        </section>
+      </div>
+    </main>
+    <footer class="wrap">
+      <div><b>Beat the Ask</b> <span>·</span> Solana Blitz v11</div>
+      <a href="notices.txt" data-i="Lisensi">Licenses</a>
+      <a href="#tour" data-i="Kembali ke atas">Back to top</a>
+    </footer>
+    <script type="application/json" id="info">
+      __SAMPLES__
+    </script>
+    <script type="application/json" id="arrangements">
+      { "afterglow": "__BAND__" }
+    </script>
+    <script>
+      /*__SCRIPT__*/
+    </script>
+  </body>
+</html>

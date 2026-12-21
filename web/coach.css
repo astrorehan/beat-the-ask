@@ -1,0 +1,397 @@
+.beat-lesson {
+  container-type: inline-size;
+  min-width: 0;
+  width: 100%;
+  grid-column: 1/-1;
+  color: var(--secondary);
+  font-size: 13px;
+  line-height: 1.35;
+}
+.beat-lesson.flawless,
+.beat-context,
+.beat-compare,
+.beat-number,
+.beat-audio {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.beat-lesson.flawless {
+  color: var(--gold-light);
+}
+.beat-context {
+  gap: 3px 8px;
+  margin-bottom: 6px;
+  font-size: clamp(12px, 3.6cqi, 14px);
+}
+.beat-context > b {
+  color: var(--paper);
+  font-weight: 610;
+}
+.beat-history {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+.beat-history b {
+  font-weight: 540;
+  color: var(--gold-light);
+}
+.beat-compare {
+  display: grid;
+  position: relative;
+  width: 100%;
+  gap: 4px 8px;
+  min-height: 44px;
+  background: #0d0d16a3;
+  color: var(--paper);
+  border: 1px solid #ffffff26;
+  border-radius: 11px;
+  padding: 8px 12px;
+  text-align: left;
+  grid-template-columns: auto 1fr auto;
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(12px, 3.5cqi, 14px);
+}
+.beat-compare:hover {
+  background: #ffffff10;
+}
+.beat-compare[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: #25304d;
+}
+.beat-compare[data-hear='perfect'] {
+  border-color: var(--ok);
+  background: #152f29;
+}
+.beat-number {
+  font-weight: 640;
+  gap: 6px;
+}
+.beat-number .note-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--key);
+}
+.beat-number > span:last-child {
+  font-weight: 450;
+  color: var(--secondary);
+}
+.beat-impact {
+  text-align: center;
+  font-size: inherit;
+  color: var(--secondary);
+}
+.beat-impact b {
+  color: var(--ok);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.beat-audio {
+  color: var(--accent);
+  gap: 5px;
+  flex-wrap: nowrap;
+  font-weight: 600;
+  justify-self: end;
+  white-space: nowrap;
+}
+.beat-audio .loader {
+  width: 14px;
+  height: 14px;
+}
+.beat-compare[data-hear='perfect'] .beat-audio {
+  color: var(--ok);
+}
+[data-race-result] .beat-lesson {
+  margin-top: 16px;
+  padding-inline: 4px;
+  max-width: 570px;
+}
+@container (max-width:430px) {
+  .beat-compare {
+    grid-template-columns: 1fr auto;
+    gap: 2px 8px;
+    padding: 6px 10px;
+    font-size: 13px;
+  }
+  .beat-audio {
+    grid-area: 1/2/3/3;
+  }
+  .beat-impact {
+    grid-area: 2/1;
+    text-align: left;
+  }
+}
+@container (max-width:320px) {
+  .beat-compare {
+    padding: 5px 7px;
+    gap: 2px 5px;
+  }
+  .beat-impact {
+    font-size: 12px;
+  }
+  .beat-context {
+    font-size: 12px;
+  }
+  .beat-compare .beat-audio {
+    font-size: 12px;
+  }
+}
+@media (min-width: 794px) {
+  .result-layout:has(.beat-lesson) .take-panel {
+    gap: clamp(15px, 3.1dvh, 32px);
+  }
+  .result-layout:has(.beat-lesson) .take-deck {
+    width: min(86%, 42dvh);
+  }
+  .result-layout:has(.beat-lesson) .take-main {
+    gap: clamp(11px, 1.8dvh, 20px);
+  }
+}
+@media (min-width: 794px) and (max-height: 730px) {
+  .result-layout:has(.beat-lesson) .take-deck {
+    width: min(78%, 35dvh);
+    margin-top: 8px;
+  }
+  .result-layout:has(.beat-lesson) .take-main {
+    gap: 10px;
+  }
+}
+.beat-number .note-key {
+  height: 22px;
+  min-width: 36px;
+  padding: 2px 5px;
+  font-size: 13px;
+}
+@container (min-width:310px) and (max-width:430px) {
+  .beat-compare {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    padding: 6px 8px;
+    gap: 5px;
+  }
+  .beat-audio,
+  .beat-impact {
+    grid-area: auto;
+  }
+  .beat-number {
+    gap: 4px;
+  }
+  .beat-impact {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1px 4px;
+    line-height: 1.2;
+    text-align: center;
+    font-size: 12px;
+  }
+}
+@media (max-width: 793px) and (min-height: 560px) and (max-height: 910px) {
+  .result-layout:has(.beat-lesson) {
+    padding-block: 8px max(9px, env(safe-area-inset-bottom));
+    gap: 11px;
+  }
+  .result-layout:has(.beat-lesson) .take-panel {
+    gap: 8px 5%;
+    padding-block: 10px;
+  }
+  .result-layout:has(.beat-lesson) .ticket-column {
+    gap: 10px;
+    padding-block: 10px 6px;
+  }
+  .result-layout:has(.beat-lesson) .ticket-actions {
+    gap: 8px;
+  }
+}
+@media (max-width: 600px) and (min-height: 560px) and (max-height: 792px) {
+  .result-layout:has(.beat-lesson) {
+    gap: 8px;
+  }
+  .result-layout:has(.beat-lesson) .ticket-top {
+    display: none;
+  }
+  .result-layout:has(.beat-lesson) .ticket-paper {
+    padding-block: 10px;
+    mask: none;
+  }
+  .result-layout:has(.beat-lesson) .ticket-breakdown {
+    margin-top: 0;
+  }
+  .result-layout:has(.beat-lesson) .take-deck {
+    width: min(90%, 80px);
+  }
+  .result-layout:has(.beat-lesson) .ticket-exits {
+    min-height: 26px;
+  }
+}
+@media (max-width: 600px) and (min-height: 560px) and (max-height: 715px) {
+  .result-layout:has(.beat-lesson) {
+    gap: 6px;
+    padding-block: 5px max(6px, env(safe-area-inset-bottom));
+  }
+  .result-layout:has(.beat-lesson) .take-panel {
+    gap: 6px 4%;
+    padding-block: 7px;
+  }
+  .result-layout:has(.beat-lesson) .ticket-column {
+    gap: 7px;
+    padding-block: 6px 4px;
+  }
+  .result-layout:has(.beat-lesson) .ticket-rule {
+    margin-block: 5px;
+  }
+  .result-layout:has(.beat-lesson) .offer-buttons:has(.btn + .btn):not(:has(.shortfall)) {
+    display: flex;
+    gap: 7px;
+  }
+  .result-layout:has(.beat-lesson) .offer-buttons .btn:not(:only-child) {
+    padding: 5px;
+    min-height: 42px;
+    line-height: 1.18;
+    font-size: 14px;
+    flex: 1;
+  }
+  .result-layout:has(.beat-lesson) .offer-buttons .btn:not(:only-child) .icon {
+    display: none;
+  }
+}
+@media (min-width: 459px) and (max-height: 559px),
+  (min-width: 601px) and (max-width: 793px) and (max-height: 649px) {
+  .take-screen .result-layout:has(.beat-lesson) {
+    display: grid;
+    grid-template-rows: auto;
+    grid-template-areas: 'take details';
+    align-items: center;
+    row-gap: 6px;
+  }
+  .result-layout:has(.beat-lesson) .ticket-column {
+    display: flex;
+    grid-area: details;
+    gap: 8px;
+    background: transparent;
+    box-shadow: none;
+    border: none;
+    padding: 0;
+    align-self: center;
+  }
+  .result-layout:has(.beat-lesson) .ticket-actions {
+    display: contents;
+  }
+  .result-layout:has(.beat-lesson) .ticket-actions .pass-info {
+    order: 4;
+    font-size: 13px;
+    line-height: 1.25;
+  }
+  .result-layout:has(.beat-lesson) .offer-buttons,
+  .result-layout:has(.beat-lesson) .offer-clock {
+    width: 100%;
+    gap: 6px;
+  }
+  .result-layout:has(.beat-lesson) .take-panel {
+    padding: 9px 10px;
+    gap: 8px 5%;
+  }
+  .result-layout:has(.beat-lesson) .ticket-exits {
+    margin: 0;
+    gap: 11px;
+    min-height: 0;
+  }
+  .result-layout:has(.beat-lesson) .take-main {
+    row-gap: 7px;
+  }
+  .result-layout:has(.beat-lesson) .take-deck {
+    width: min(88%, 85px);
+    margin: 2px 3px;
+  }
+  .result-layout:has(.beat-lesson) .ticket-paper {
+    padding: 11px 15px;
+  }
+}
+@media (min-width: 459px) and (max-height: 416px) {
+  .result-layout:has(.beat-lesson) .ticket-column {
+    gap: 6px;
+  }
+  .result-layout:has(.beat-lesson) .ticket-paper {
+    padding: 8px 12px;
+  }
+  .result-layout:has(.beat-lesson) .ticket-rule {
+    margin-block: 5px;
+  }
+  .result-layout:has(.beat-lesson) .ticket-credit {
+    margin-top: 5px;
+  }
+  .result-layout:has(.beat-lesson) .ticket-actions .pass-info {
+    font-size: 12px;
+  }
+  .result-layout:has(.beat-lesson) .offer-buttons:has(.btn + .btn):not(:has(.shortfall)) {
+    display: flex;
+  }
+  .result-layout:has(.beat-lesson) .offer-buttons .btn:not(:only-child) {
+    padding-inline: 4px;
+    flex: 1;
+    min-height: 41px;
+    font-size: 13px;
+    line-height: 1.2;
+  }
+  .result-layout:has(.beat-lesson) .offer-buttons .btn:not(:only-child) .icon {
+    display: none;
+  }
+  .result-layout:has(.beat-lesson) .take-panel {
+    gap: 6px 5%;
+    padding: 7px 9px;
+  }
+}
+@media (min-width: 459px) and (max-height: 559px),
+  (min-width: 601px) and (max-width: 793px) and (max-height: 649px) {
+  .result-layout:has(.beat-lesson) .ticket-exits {
+    align-self: center;
+    order: 5;
+    justify-content: center;
+    min-width: 0;
+    flex-wrap: wrap;
+  }
+  .result-layout:has(.beat-lesson) .ticket-exits .text-action {
+    white-space: nowrap;
+  }
+}
+@media (min-width: 459px) and (max-height: 349px) {
+  .result-layout:has(.beat-lesson) .ticket-column {
+    gap: 4px;
+  }
+  .result-layout:has(.beat-lesson) .ticket-paper {
+    padding-block: 6px;
+  }
+  .result-layout:has(.beat-lesson) .ticket-rule {
+    margin-block: 4px;
+  }
+  .result-layout:has(.beat-lesson) .ticket-exits {
+    gap: 4px 8px;
+    flex-wrap: nowrap;
+  }
+  .result-layout:has(.beat-lesson) .ticket-actions .btn {
+    min-height: 34px;
+  }
+  .result-layout:has(.beat-lesson) .ticket-actions .pass-info {
+    line-height: 1.2;
+  }
+  .result-layout:has(.beat-lesson) .ticket-exits .song-link {
+    font-size: 12px;
+  }
+}
+@media (min-width: 459px) and (max-width: 660px) and (max-height: 450px) {
+  .result-layout:has(.beat-lesson) .ticket-exits .song-link {
+    font-size: 12px;
+    padding-inline: 6px;
+  }
+  .result-layout:has(.beat-lesson) .ticket-exits .song-link b {
+    display: none;
+  }
+  .result-layout:has(.beat-lesson) .ticket-exits {
+    gap: 6px;
+    font-size: 12px;
+  }
+  .result-layout:has(.beat-lesson) .ticket-column {
+    gap: 4px;
+  }
+}

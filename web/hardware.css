@@ -1,0 +1,120 @@
+@import './record-art.css';
+
+/* Vinyl, sleeve and brass tokens are shared by the store, workshop and stage. */
+:root {
+  --credit-still: url('/art/credit-still.webp');
+  --silver-mark: url('/art/credit-silver.webp');
+  --record-platter: url('/art/vinyl.webp');
+  --record-medal: url('/art/rosette.webp');
+  --credit-flip: url('/art/credit-spin.webp');
+}
+.lights,
+.lights::before,
+.lights::after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.lights {
+  z-index: -1;
+  overflow: hidden;
+  border-radius: inherit;
+  background:
+    radial-gradient(ellipse 57% 132% at 17% 42%, var(--color) 0%, var(--shadow) 83%, transparent),
+    linear-gradient(100deg, var(--shadow) 0%, #1d1a1b 80%);
+}
+.lights::after {
+  content: '';
+  background-image: url('/art/grain.webp');
+  opacity: 0.19;
+  mix-blend-mode: overlay;
+  box-shadow: inset 0 0 0 2px #ffffff75;
+}
+.lights::before {
+  content: '';
+  background: repeating-radial-gradient(
+    circle at 24% 53%,
+    transparent 0 26px,
+    #fffbfb10 26.5px,
+    #fffcfc10 27px,
+    transparent 27.5px
+  );
+  mask-image: linear-gradient(90deg, #000 10%, #0002 52%, transparent 63%);
+}
+.market-pair {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+/* A single glint stays visible even in price tables with tiny values. */
+.credit-token {
+  display: inline-block;
+  position: relative;
+  flex: none;
+  width: var(--token, 19px);
+  aspect-ratio: 1;
+  vertical-align: middle;
+  background: var(--credit-still) center / contain no-repeat;
+  filter: drop-shadow(0 1px 1px #130b006b);
+}
+.avatar {
+  border-radius: 50%;
+  box-shadow: 0 1px 3px #11071140;
+}
+span.avatar {
+  width: var(--diameter);
+  height: var(--diameter);
+  position: relative;
+  overflow: hidden;
+  background: #0d0c16;
+}
+.guest-face {
+  display: block;
+  aspect-ratio: 1;
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+.guest-face.guest-1 {
+  background-image: url('/art/guest-1.webp');
+}
+.guest-face.guest-2 {
+  background-image: url('/art/guest-2.webp');
+}
+.avatar .guest-face {
+  position: absolute;
+  inset: -3px;
+  transform: rotate(-12deg);
+}
+.avatar .guest-2 {
+  transform: rotate(9deg);
+}
+.wordmark-graphic {
+  color: transparent;
+  width: 36px;
+  height: 36px;
+  background: var(--silver-mark) center / contain no-repeat;
+  filter: drop-shadow(0 1px 2px #0008);
+}
+.wordmark-graphic > * {
+  visibility: hidden;
+}
+.brand,
+.stage-brand {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  color: var(--paper);
+  white-space: nowrap;
+  user-select: none;
+}
+.brand > span,
+.stage-brand > span {
+  font: 750 clamp(19px, 1.58vw, 25px)/1.11 var(--display);
+  letter-spacing: -0.045em;
+  transform: skewX(-5deg);
+}
+:is(.brand, .stage-brand) em {
+  font-style: normal;
+}

@@ -1,0 +1,162 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { screenReview } from './screen.mjs';
+import { openStore, click, dialogClick, closeDialog, modal, title } from './browser.mjs';
+import { sampleReply } from './reply.mjs';
+
+test('automated accessibility checks across store, studio, game, commerce and proof', async (t) => {
+  const { page: p } = await openStore(t, { timeout: 14000 });
+  const { check, finish } = screenReview(p, t);
+  await p.evaluate(() => document.fonts.ready);
+  await check('store');
+  await p.keyboard.press('Tab');
+  assert.equal(await p.evaluate(() => document.activeElement.className), 'skip-link');
+  await p.keyboard.press('Enter');
+  assert.equal(await p.evaluate(() => document.activeElement.id), 'main');
+  await p.setViewportSize({ width: 375, height: 680 });
+  await check('small store');
+  for (const cmd of ['how', 'profile', 'settings', 'history', 'proof']) {
+    await click(p, cmd);
+    await modal(p).waitFor();
+    await check(cmd);
+    await p.keyboard.press('Escape');
+    await modal(p).waitFor({ state: 'hidden' });
+  }
+  await click(p, 'info');
+  await check('info');
+  await modal(p).locator('.price-notes summary').click();
+  await modal(p).locator('[data-beat-key]').first().click();
+  await check('pitch and ranked market observations');
+  await modal(p).locator('.price-notes summary').click();
+  await dialogClick(p, 'share');
+  await check('share');
+  await dialogClick(p, 'previous');
+  await dialogClick(p, 'receipt');
+  await modal(p).getByText('Signatures verified').waitFor();
+  await check('receipt');
+  await dialogClick(p, 'previous');
+  await dialogClick(p, 'export');
+  await check('download');
+  assert.equal(await modal(p).locator('[data-do=save-png]').count(), 1);
+  await closeDialog(p);
+  await click(p, 'listen');
+  await p.locator('.small-player').waitFor();
+  await check('player');
+  await click(p, 'preview-prices');
+  await p.locator('.price-tape .current').waitFor();
+  await check('price chart and note');
+  await click(p, 'stop-music');
+  await click(p, 'press');
+  await check('press');
+  await p.setViewportSize({ width: 1280, height: 720 });
+  await click(p, 'preview-draft');
+  await p.locator('.studio-preview #player').waitFor();
+  await check('studio preview');
+  await click(p, 'stop-music');
+  await p.setViewportSize({ width: 375, height: 680 });
+  await click(p, 'collection');
+  await check('collection');
+  await click(p, 'store');
+  await click(p, 'start');
+  await check('ready');
+  await click(p, 'practice');
+  await p.locator('[data-state=practice]').waitFor();
+  await check('practice');
+  await p.keyboard.press('Escape');
+  await click(p, 'buy');
+  await check('buy');
+  await dialogClick(p, 'confirm-buy');
+  await title(p, 'It’s yours!');
+  await check('success');
+  await dialogClick(p, 'manage');
+  await check('manage');
+  await dialogClick(p, 'list');
+  await check('list');
+  await closeDialog(p);
+  await click(p, 'profile');
+  await dialogClick(p, 'bank');
+  await check('bank');
+  await closeDialog(p);
+  await p.goto(new URL('/example.html', p.url()).href);
+  await p.locator('.sale-story').waitFor();
+  await check('sample duet');
+  await p.locator('[data-stem=reply]').click();
+  await p.getByRole('button', { name: 'Pause Helper', exact: true }).waitFor();
+  await check('solo helper');
+  await click(p, 'full-mix');
+  await p.locator('.copy-toggle[aria-label=Pause]').waitFor();
+  await click(p, 'toggle');
+  await click(p, 'challenge');
+  await p.locator('.ready-card').waitFor();
+  await check('offline challenge');
+  await click(p, 'practice');
+  await p.locator('[data-state=practice]').waitFor();
+  await check('challenge practice');
+  await p
+    .locator('.ready-card')
+    .getByText(/of 8 hits in practice/)
+    .waitFor({ timeout: 9200 });
+  await check('practice advice');
+  await click(p, 'leave');
+  await p.locator('.sale-story').waitFor();
+  await p.locator('[data-side=pass]').click();
+  await check('passed take');
+  await p.locator('#evidence summary').click();
+  await check('offline receipts');
+  await p.locator('#open-sleeve').setInputFiles((await sampleReply(p)).valid);
+  await p.locator('.friend-invite').waitFor();
+  await p
+    .locator('#toast')
+    .getByText(/Opened Afterglow/)
+    .waitFor();
+  await check('incoming challenge');
+  await p.setViewportSize({ width: 320, height: 660 });
+  await check('small incoming challenge');
+  await click(p, 'race-friend');
+  await p.locator('.ready-card').waitFor();
+  assert.ok(await p.locator('#toast').isHidden(), 'Clear file confirmation before playing');
+  await check('race a friend');
+  await p.setViewportSize({ width: 812, height: 375 });
+  await check('landscape challenge');
+  await p.setViewportSize({ width: 360, height: 740 });
+  await p.goto(new URL('/devnet.html', p.url()).href);
+  await p.locator('.sale-story').waitFor();
+  await p.locator('#seek').fill('0.75');
+  await p.locator('.replay-key.down').waitFor();
+  const inspectButton = p.locator('.proof-cue');
+  const target = await inspectButton.getAttribute('aria-controls');
+  assert.equal(await p.locator('dialog#' + target).count(), 1);
+  await check('signed devnet keys and offers');
+  await inspectButton.focus();
+  await p.keyboard.press('Enter');
+  const dialog = p.locator('dialog#' + target + '[open]');
+  await dialog.locator('input:focus').waitFor();
+  await check('the focused signed tap');
+  await dialog.locator('.tap-bytes summary').click();
+  await check('signed tap bytes and transaction');
+  await p.keyboard.press('Escape');
+  assert.ok(await inspectButton.evaluate((n) => n === document.activeElement));
+  await click(p, 'see-proof');
+  await p.locator('#evidence[open] .devnet-links').waitFor();
+  await check('devnet receipts and Explorer links');
+  await click(p, 'full-record');
+  const song = p.locator('.album-sheet[open]');
+  await song.locator('[data-lp=toggle] .icon-pause').waitFor();
+  await song.locator('[data-cue="96"]').click();
+  await song.locator('[data-musician=backing]').click();
+  await song.getByText(/Would pay 96 cr/).waitFor();
+  await check('verified solo listening at the duet cue');
+  await song.locator('[data-musician=backing]').click();
+  await song.getByText(/Paid 86 cr/).waitFor();
+  await check('verified full duet');
+  await p.setViewportSize({ width: 820, height: 380 });
+  await check('landscape full song');
+  await p.keyboard.press('Escape');
+  assert.ok(
+    await p
+      .locator('[data-do=full-record]')
+      .first()
+      .evaluate((n) => n === document.activeElement),
+  );
+  finish();
+});

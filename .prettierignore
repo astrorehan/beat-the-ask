@@ -1,0 +1,14 @@
+archive
+.local
+node_modules
+program/target
+dist
+assets/recordings.json
+shared/archives.js
+assets/afterglow.json
+assets/devnet-proof.json
+assets/duet-verifikasi.json
+tests/fixtures/rpc-clock.json
+assets/late-note.json
+showcase
+web/turntable.html

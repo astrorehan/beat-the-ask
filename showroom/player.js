@@ -1,0 +1,127 @@
+import { ownership } from './ownership.js';
+import { inspector } from './inspector.js';
+import { listeningRoom } from './listen.js';
+import { timingPlayer } from './timing.js';
+import { gallery } from './screens.js';
+import { oneNote } from './beat.js';
+import { Deck } from '../audio/playback.js';
+import { hearDuet } from './duet.js';
+import { loadPackedArt } from '../web/packed-art.js';
+
+(() => {
+  'use strict';
+  const $ = (q) => document.querySelector(q);
+  const all = (q) => [...document.querySelectorAll(q)];
+  loadPackedArt($('style'));
+  const data = JSON.parse($('#info').textContent);
+  if (document.documentElement.hasAttribute('data-shop')) {
+    const visit = $('#open-store');
+    // Only the mounted demo can open a real shop offer. The ZIP keeps
+    // its self-contained challenge in the same slot instead.
+    const deal = $('#deal-action');
+    visit.href = deal.href = '/#play-for-less';
+    deal.textContent = visit.textContent;
+    deal.dataset.i = visit.dataset.i;
+    visit.hidden = false;
+    const race = $('#race');
+    race.classList.remove('btn');
+    $('#open-arcade').hidden = true;
+    $('#open-arcade').after(race);
+  }
+  if (document.documentElement.hasAttribute('data-site')) {
+    $('#open-arcade').href = '/arcade.html';
+  }
+  if (document.documentElement.matches('[data-shop], [data-site]')) {
+    // The hosted routes load only the requested recording. Explicit
+    // downloads and the unmodified ZIP keep their self-contained files.
+    $('#finish-duet').href = '/arcade.html#duet';
+    for (const link of all('a[href^="record/Afterglow-Devnet.html"]:not([download])')) {
+      link.href = '/devnet.html' + link.search + link.hash;
+    }
+  }
+  let take = 'second',
+    language = 'en';
+  const en = (english, ind) => (language === 'id' ? ind : english);
+  const text = (q, value) => {
+    $(q).textContent = value;
+  };
+  const mark = (group, choice) =>
+    all('[data-' + group + ']').forEach((el) =>
+      el.setAttribute('aria-pressed', String(el.dataset[group] === choice)),
+    );
+  const say = (node, string) => node.setAttribute('aria-label', string);
+  function price(n) {
+    return (
+      (n / 100).toLocaleString(en('en-US', 'id-ID'), {
+        minimumFractionDigits: n % 100 ? 2 : 0,
+        maximumFractionDigits: 2,
+      }) + ' cr'
+    );
+  }
+  function receipt() {
+    const { beat, lane, offset, points, rpcMs, seller, helper } = data.tap;
+    text('#tap-who', en('Helper · Beat ', 'Pemain pertama · Ketukan ') + beat + ' · ' + lane);
+    text('#tap-grade', (offset > 0 ? '+' : '') + offset + ' ms · ' + points + '/2');
+    text(
+      '#tap-rollup',
+      rpcMs.toFixed(2).replace('.', en('.', ',')) + en(' ms · Slowest', ' ms · Terlama'),
+    );
+    text('#tap-split', price(seller) + ' + ' + price(helper));
+    mark('take', take);
+    const row = data[take];
+    const first = take === 'first';
+    const label = first ? en('First take', 'Sesi pertama') : en('Final take', 'Sesi akhir');
+    text('#take-title', label);
+    text('#ask', price(row.ask));
+    text('#helper-score', row.score + ' / 64');
+    text('#shared', price(row.offer));
+    text('#total', price(row.total));
+    text('#payout', en('Seller ', 'Penjual ') + price(row.seller));
+    text('#reward', en('Helper ', 'Pemain 1 ') + price(row.helper));
+    const to = $('#replay');
+    to.href = first ? 'record/Afterglow.html?take=first' : 'record/Afterglow.html';
+    say(to, en('Open take and receipts for ', 'Buka rekaman dan bukti untuk ') + label);
+    for (const button of all('[data-offset]')) {
+      const offset = data[button.dataset.offset].offset;
+      button.textContent =
+        Math.abs(offset) +
+        ' ms ' +
+        (offset > 0 ? en('late', 'terlambat') : en('early', 'lebih awal'));
+    }
+  }
+  for (const el of all('[data-take]'))
+    el.addEventListener('click', () => {
+      take = el.dataset.take;
+      receipt();
+    });
+  const deck = new Deck({ volume: 80, silent: false });
+  const timing = timingPlayer({ $, en, deck, pauseMedia: () => room.pause() });
+  const room = listeningRoom({ deck, data, $, all, text, en, mark, price, stopTiming: timing.stop });
+  hearDuet({ $, deck, en, room, price, edition: data.publicTake });
+  gallery({ $, all, en, pause: room.pause });
+  const token = ownership({ $, all, text, en, price, report: data.custody });
+  const trace = inspector({ data, $, all, text, en, mark, price, timing });
+  const note = oneNote({ data, $, all, text, en, mark, price, room, deck, trace });
+  const labels = all('[data-i]').map((el) => [el, el.textContent, el.dataset.i]);
+  const attributes = all('[data-label]').map((el) => [
+    el,
+    el.getAttribute('aria-label'),
+    el.dataset.label,
+  ]);
+  function show(lang) {
+    language = lang === 'id' ? 'id' : 'en';
+    document.documentElement.lang = language;
+    document.title = en('Beat the Ask · Play the price down', 'Beat the Ask · Main untuk menawar');
+    for (const [el, english, ind] of labels) el.textContent = en(english, ind);
+    for (const [el, english, ind] of attributes) say(el, en(english, ind));
+    mark('lang', language);
+    receipt();
+    room.translate();
+    trace.refresh();
+    token.refresh();
+  }
+  for (const el of all('[data-lang]')) el.addEventListener('click', () => show(el.dataset.lang));
+  const wanted = new URLSearchParams(location.search).get('lang');
+  show(['en', 'id'].includes(wanted) ? wanted : navigator.language.split('-')[0]);
+  note.followLink();
+})();

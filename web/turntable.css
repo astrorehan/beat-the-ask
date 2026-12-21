@@ -1,0 +1,578 @@
+/* A 7.6-unit orthographic frame. Keep the projected spindle and pivot
+   aligned with the layers exported by design/source/plinth.py. */
+.hero-art {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.53;
+  justify-self: center;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  isolation: isolate;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.hero-art .on-deck {
+  position: absolute;
+  width: 100%;
+  aspect-ratio: auto;
+  inset: 0;
+  transition: translate 0.4s var(--lift);
+}
+.hero-art .on-deck::before {
+  inset: auto 4% 8% 6%;
+  height: 17%;
+  background: #000;
+  filter: blur(19px);
+}
+.phono {
+  container-type: inline-size;
+  --projection: 0.75471;
+  --print-width: 51.5789%;
+  position: absolute;
+  width: 81%;
+  aspect-ratio: 7/5;
+  top: -3.1%;
+  right: -2.4%;
+  transform: perspective(1250px) rotateX(var(--turn-x)) rotateY(var(--turn-y));
+  transform-origin: 48% 48%;
+  background: url('/art/phono-deck.webp') center/100% 100% no-repeat;
+  filter: drop-shadow(0 13px 12px #0009);
+  cursor: pointer;
+  transition: translate 0.6s var(--lift);
+}
+.phono .pressing {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  left: 41.7679%;
+  top: 40.7133%;
+  width: var(--print-width);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%) scaleY(var(--projection)) rotate(12deg);
+  border-radius: 50%;
+  isolation: isolate;
+}
+.phono .pressing::before,
+.phono .pressing::after {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+.phono .pressing::before {
+  background:
+    repeating-radial-gradient(
+      circle closest-side,
+      #0000 0 2px,
+      #ffffff1c 2.3px 2.7px,
+      #15151947 2.8px 3.6px
+    ),
+    conic-gradient(
+      from 8deg,
+      #fff0 0deg,
+      #fff2 28deg,
+      #fff0 42deg 135deg,
+      #fff2 172deg,
+      #fff0 191deg 312deg,
+      #fff2 334deg,
+      #fff0
+    );
+  z-index: -1;
+  opacity: 0.78;
+  transform: rotate(var(--turn-y));
+}
+.phono .pressing::after {
+  width: 3.4%;
+  height: 3.4%;
+  margin: auto;
+  background: conic-gradient(#7d838d, #eee 14%, #333 42%, #5c5652 53%, #fff8d5, #bdb392, #7d838d);
+  box-shadow:
+    0 1px 0 #060604,
+    1px 2px 3px #0009;
+}
+.phono .disc-ink {
+  width: 35.8%;
+  transform: rotate(-23deg);
+  color: #121012;
+  border: 1px solid #100e1177;
+  box-shadow:
+    inset 0 0 0 1px #fff4,
+    0 1px 3px #000b;
+}
+.hero-art.is-cued .disc-ink {
+  animation: platter-spin 1.8s linear infinite;
+  animation-play-state: paused;
+}
+.hero-art.is-playing .disc-ink {
+  animation-play-state: running;
+}
+.hero-art.is-cued .pressing {
+  cursor: ew-resize;
+}
+.hero-art.scratching .disc-ink {
+  animation-play-state: paused;
+}
+.phono .pickup {
+  --bearing: -17deg;
+  position: absolute;
+  inset: 0;
+  background: url('/art/phono-arm.webp') center/100% 100% no-repeat;
+  opacity: 1;
+  pointer-events: none;
+  transform: scaleY(var(--projection)) rotate(var(--bearing)) scaleY(calc(1 / var(--projection)));
+  transform-origin: 80.8608% 32.6534%;
+  transition: transform 0.63s cubic-bezier(0.36, 0.09, 0.14, 1);
+  filter: drop-shadow(0.7px 3px 1.6px #000a);
+}
+.is-playing .mini-deck .phono .pickup,
+.hero-art.is-cued .phono .pickup {
+  --bearing: var(--tracking, 0deg);
+  transition: transform 0.49s linear;
+}
+.hero-art.scratching .phono .pickup {
+  transition-duration: 0.085s;
+}
+.phono [data-drive],
+.phono-meter,
+.phono-light {
+  position: absolute;
+  display: block;
+  transform: translate(-50%, -50%) rotate(9deg);
+}
+.phono-meter {
+  left: 32.24%;
+  top: 73.19%;
+  width: 9.44%;
+  height: 2.97%;
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 19%;
+  border: 1px solid #0c0c0c;
+  background: #101213;
+}
+.phono-meter i {
+  display: block;
+  background: #222528;
+  mask: repeating-linear-gradient(to right, #000 0 5.4%, transparent 5.45% 8.333%);
+}
+.is-playing .phono-meter i {
+  background: linear-gradient(90deg, #bfffd4 0 60%, #ffbc60 61% 85%, #ff6330 86%);
+  transform-origin: left;
+  transition: transform 0.059s linear;
+}
+.phono-time {
+  opacity: 0;
+  position: absolute;
+  left: 41.76%;
+  top: 40.71%;
+  translate: -50% -50%;
+  padding: 6px 13px;
+  font-size: 15px;
+  line-height: 1;
+  font-weight: 620;
+  border: 1px solid #3d3d40;
+  border-radius: 25px;
+  background: #0e0e10ed;
+  color: white;
+  pointer-events: none;
+  z-index: 4;
+  transition: opacity 0.15s;
+}
+.scratching .phono-time {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .is-playing .phono-meter i {
+    transform: scaleX(0.7) !important;
+  }
+}
+.reduce-motion .is-playing .phono-meter i {
+  transform: scaleX(0.7) !important;
+}
+.phono-light {
+  left: 70.5369%;
+  top: 24.9069%;
+  width: 1.24%;
+  aspect-ratio: 1.2;
+  border-radius: 50%;
+  background: #ffa22b;
+  box-shadow: 0 0 5px #ff592795;
+}
+.is-playing .phono-light {
+  background: #a5ffbd;
+  box-shadow: 0 0 6px 2px #00c657;
+}
+/* Adjacent touch areas meet between the black keys. Keep the painted
+   press and pause indicators centered on the original hardware. */
+.phono [data-drive] {
+  --key-width: clamp(5.2cqi, 25px, 10cqi);
+  --split: clamp(54.5cqi, 66.2cqi - 36px, 55.74cqi);
+  --play-start: max(62.16cqi, var(--split) + var(--key-width));
+  --start: var(--split);
+  cursor: pointer;
+  z-index: 3;
+  left: var(--start);
+  width: max(var(--width), var(--key-width));
+  height: max(var(--height), 26px);
+  transform: translateY(-50%);
+}
+.phono [data-drive='previous-record'] {
+  --x: 53.04cqi;
+  --width: 5.15cqi;
+  --height: 5.21cqi;
+  --start: calc(var(--split) - var(--key-width));
+  top: 75.55%;
+}
+.phono [data-drive='next-record'] {
+  --x: 58.43cqi;
+  --width: 5.2cqi;
+  --height: 5.21cqi;
+  top: 76.61%;
+}
+.phono [data-drive='listen'] {
+  --x: 66.56cqi;
+  --width: 8.8cqi;
+  --height: 5.5cqi;
+  --start: var(--play-start);
+  top: 78.4%;
+}
+.phono [data-drive='sound'] {
+  --x: 77.4cqi;
+  --width: 8.3cqi;
+  --height: 7.71cqi;
+  --start: max(73.25cqi, var(--play-start) + max(8.8cqi, var(--key-width)));
+  top: 77.4%;
+}
+.phono [data-drive]::before,
+.hero-art.is-playing .phono-button::after {
+  content: '';
+  position: absolute;
+  left: calc(var(--x) - var(--start));
+  top: 50%;
+  width: var(--width);
+  height: var(--height);
+  transform: translate(-50%, -50%) rotate(9deg);
+  border-radius: 19%;
+  pointer-events: none;
+}
+.phono [data-drive='sound']::before {
+  border-radius: 50%;
+}
+.hero-art.is-playing .phono-button::after {
+  width: 3.7cqi;
+  height: 3.3cqi;
+  border-radius: 0;
+  background:
+    linear-gradient(90deg, #fff0 16%, #fff 16% 40%, #fff0 40% 60%, #fff 60% 84%, #fff0 84%),
+    linear-gradient(#2864fb, #1958ee);
+}
+.hero-art[data-press='listen'] .phono-button::before,
+.phono [data-drive]:active::before {
+  background: #0003;
+  box-shadow: inset 0 2px 2px #0004;
+}
+.hero-art .sleeve {
+  --sleeve-angle: -8deg;
+  width: 40%;
+  height: auto;
+  top: 16%;
+  left: 1.5%;
+  cursor: pointer;
+  border-radius: clamp(4px, 0.45vw, 8px);
+  box-shadow:
+    1px -0.5px #fff5da,
+    2px 1px #382e23,
+    3px 2px 0 #78685b,
+    4px 3px #1a1516,
+    5px 4px #130f0e,
+    0 17px 17px #0007,
+    13px 23px 30px #050403a6;
+  transition:
+    translate 0.65s var(--lift),
+    scale 0.65s var(--lift);
+}
+.hero-art .sleeve::after {
+  opacity: 0.86;
+}
+.hero-art.is-cued .sleeve {
+  translate: -8% -2%;
+  scale: 0.93;
+}
+.hero-art.is-cued .phono {
+  translate: 1% -1.5%;
+}
+.deck-pager {
+  position: absolute;
+  z-index: 4;
+  left: 51%;
+  translate: -50% 0;
+  bottom: 0;
+  width: max-content;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  padding: 2px;
+  border-radius: 60px;
+}
+.deck-pager .tool,
+.hero-art .preview-pill {
+  height: clamp(40px, 3.08vw, 47px);
+  border-radius: 50px;
+  flex: none;
+}
+.deck-pager .tool {
+  width: auto;
+  aspect-ratio: 1;
+}
+.hero-art .preview-pill {
+  gap: clamp(10px, 1.3vw, 20px);
+  padding: 0 17px;
+  font-weight: 610;
+  font-size: 15px;
+  letter-spacing: -0.025em;
+}
+.preview-mode {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.preview-score {
+  display: flex;
+  align-items: center;
+  gap: 1.05px;
+  width: 83px;
+  height: 21px;
+}
+.preview-score i {
+  border-radius: 2px;
+  flex: 1 1 0;
+  background: currentColor;
+  transition:
+    color 0.14s,
+    opacity 0.16s;
+}
+@media (hover: hover) {
+  .hero-art:hover .on-deck {
+    translate: 0 -3px;
+  }
+  .phono [data-drive]:hover::before {
+    background: #ffffff26;
+  }
+  .phono-button:hover::before {
+    box-shadow: 0 0 12px #123fffaa;
+  }
+}
+.changed-record .sleeve {
+  animation: pull-jacket 0.38s var(--lift);
+}
+.changed-record .hero-art:not(.is-cued) .disc-ink {
+  animation-name: insert-label;
+  animation-duration: 0.3s;
+  animation-iteration-count: 1;
+}
+@keyframes pull-jacket {
+  from {
+    opacity: 0;
+    translate: -9% -4%;
+    scale: 0.9;
+  }
+}
+@keyframes insert-label {
+  from {
+    opacity: 0;
+    scale: 0.72;
+  }
+}
+@media (max-width: 1190px) {
+  .hero-art {
+    aspect-ratio: 1.54;
+  }
+  .preview-score {
+    width: 66px;
+  }
+  .deck-pager {
+    padding: 5px;
+    gap: 6px;
+  }
+  .hero-art .preview-pill {
+    font-size: 14px;
+    padding-inline: 14px;
+  }
+}
+@media (max-width: 960px) {
+  .hero-art {
+    aspect-ratio: 1.44;
+  }
+  .hero-art .sleeve {
+    top: 14%;
+  }
+  .deck-pager .tool,
+  .hero-art .preview-pill {
+    height: 37px;
+  }
+  .preview-score {
+    width: 62px;
+  }
+}
+@media (max-width: 765px) {
+  .hero-art {
+    width: min(100%, 416px, 48svh);
+    grid-row: 1;
+    aspect-ratio: 1.54;
+  }
+  .hero-art .sleeve {
+    top: 12%;
+    left: 2%;
+  }
+  .deck-pager .tool,
+  .hero-art .preview-pill {
+    height: 38px;
+  }
+  .hero-art .preview-pill {
+    gap: 11px;
+  }
+  .preview-mode {
+    gap: 7px;
+  }
+  .deck-pager {
+    left: 50%;
+    padding: 4px;
+    gap: 5px;
+  }
+}
+@media (max-width: 359px), (max-width: 765px) and (max-height: 721px) {
+  .hero-art {
+    width: min(100%, 45svh, 341px);
+    aspect-ratio: 1.59;
+  }
+  .deck-pager .tool,
+  .hero-art .preview-pill {
+    height: 35px;
+  }
+  .hero-art .preview-pill {
+    font-size: 13px;
+    padding-inline: 12px;
+  }
+  .preview-score {
+    width: 53px;
+  }
+}
+
+/* The slider travels along the same axis as the machined slot.
+   The camera projects its 1.832 unit throw to 18.49% of the deck. */
+.fader {
+  position: absolute;
+  width: 18.49%;
+  height: 11.2%;
+  left: 85.695%;
+  top: 54.44%;
+  transform: translate(-50%, -50%) rotate(-74.27deg);
+  z-index: 4;
+  cursor: ns-resize;
+}
+.fader input {
+  display: block;
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ns-resize;
+  border: 0;
+  padding: 0;
+  touch-action: none;
+}
+.fader input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 1px;
+  width: 1px;
+}
+.fader input::-moz-range-thumb {
+  height: 1px;
+  width: 1px;
+  border: 0;
+}
+.fader span {
+  position: absolute;
+  z-index: 1;
+  left: calc(var(--level, 0.8) * 100%);
+  top: 50%;
+  width: 40.18%;
+  aspect-ratio: 1.04;
+  background: url('/art/phono-fader.webp') center / contain no-repeat;
+  transform: translate(-50%, -50%) rotate(74.27deg);
+  filter: drop-shadow(-0.8px 2px 1.5px #0b0b0cb3);
+  pointer-events: none;
+}
+.fader:has(input:focus-visible) {
+  outline: 2px solid #1955ff;
+  outline-offset: 2px;
+  border-radius: 12px;
+}
+.fader span::before {
+  position: absolute;
+  content: attr(data-value);
+  right: 98%;
+  top: 50%;
+  translate: 0 -50%;
+  opacity: 0;
+  font: 630 14px/1 var(--face);
+  letter-spacing: -0.025em;
+  text-align: center;
+  padding: 6px 9px;
+  color: white;
+  border: 1px solid #64646c;
+  border-radius: 24px;
+  background: #121214f5;
+  box-shadow: 0 2px 5px #0005;
+  transition: opacity 0.14s;
+}
+.fader.adjusting span::before,
+.fader input:is(:active, :focus-visible) + span::before {
+  opacity: 1;
+}
+@media (hover: hover) {
+  .fader:hover span::before {
+    opacity: 1;
+  }
+}
+.deck-silent .phono-light {
+  background: #ff6848;
+  box-shadow: 0 0 3px 1px #e52200;
+}
+.deck-silent .phono-meter i {
+  visibility: hidden;
+}
+
+/* The small deck on the stage never intercepts a play gesture. */
+.mini-deck {
+  pointer-events: none;
+}
+.mini-deck .phono {
+  width: 88%;
+  right: -3.5%;
+  top: 2%;
+  filter: drop-shadow(1px 9px 7px #0007);
+}
+.mini-deck .sleeve {
+  width: 43%;
+  height: auto;
+  top: 22%;
+  left: -2.5%;
+  transform: rotate(-8deg);
+  box-shadow:
+    1px 1px #f7ebcd7c,
+    2px 2px #302127,
+    0 14px 21px #0008,
+    7px 4px 15px #05050880;
+}
+.mini-deck .phono .pickup {
+  filter: drop-shadow(0 2px 1.2px #000a);
+}
+.mini-deck .pressing::before {
+  opacity: 0.46;
+}

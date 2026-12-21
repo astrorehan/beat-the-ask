@@ -1,0 +1,264 @@
+.life-summary,
+.life-actions,
+.life-play,
+.life-link,
+.life-mint,
+.assist-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.life-link,
+.life-play {
+  min-height: 38px;
+  font-size: 14px;
+  font-weight: 590;
+  line-height: 1.25;
+  justify-content: center;
+  padding-inline: 8px;
+  color: var(--accent);
+}
+.life-play {
+  background: #233c32;
+  color: #a0f6cf;
+  border: 1px solid #35624d;
+  padding-inline: 13px;
+  border-radius: 100px;
+}
+.life-play:hover {
+  background: #2f5244;
+}
+.life-link:hover {
+  color: #fff;
+}
+.life-summary {
+  margin-block: 14px 5px;
+  justify-content: space-between;
+  font-size: 14px;
+  color: var(--secondary);
+  gap: 14px;
+}
+.life-summary b {
+  color: var(--paper);
+}
+.life-mint {
+  color: var(--secondary);
+  font-size: 14px;
+}
+.life-mint .life-link {
+  margin-left: auto;
+}
+.life-list {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 0;
+}
+.life-entry {
+  position: relative;
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  gap: 14px;
+  padding-bottom: 20px;
+}
+.life-icon {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: 1px solid var(--rim);
+  color: var(--secondary);
+  border-radius: 50%;
+  background: var(--glass);
+}
+.life-entry[data-kind='buy'] .life-icon {
+  color: var(--gold-light);
+  background: #403122;
+}
+.life-entry:is([data-kind='pass'], [data-kind='cut']) .life-icon {
+  color: var(--ok);
+  background: #233b31;
+}
+.life-entry:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: 18px;
+  top: 38px;
+  bottom: 0;
+  width: 1px;
+  background: var(--rim);
+}
+.life-entry time {
+  font: 12px var(--mono);
+  color: var(--secondary);
+}
+.living .life-entry h3 {
+  margin: 4px 0;
+  font-size: 17px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.living .life-entry p {
+  color: var(--secondary);
+  font-size: 14px;
+  line-height: 1.55;
+  margin: 0;
+}
+.life-actions {
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+.life-actions .life-link:only-child {
+  padding-left: 0;
+  min-height: 30px;
+}
+.assist-news > div[role='status'] {
+  margin-right: auto;
+}
+.assist-news strong {
+  display: block;
+}
+.assist-links {
+  gap: 13px;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+.assist-news .life-play {
+  background: #b7f2ce;
+  color: #102c20;
+}
+.assist-news .life-play:hover {
+  background: #d2fded;
+}
+.in-pass .assist-news {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 14px;
+  font-size: 15px;
+  gap: 10px;
+}
+.in-pass .assist-news > .icon {
+  display: none;
+}
+.in-pass .assist-news .assist-links {
+  grid-column: 1/-1;
+}
+@media (max-width: 900px) {
+  .assist-news {
+    gap: 10px;
+    padding-inline: 12px;
+  }
+  .assist-links {
+    gap: 6px 14px;
+  }
+  .assist-news .text-action {
+    margin-left: 0;
+    font-size: 14px;
+  }
+  .assist-news > .icon {
+    display: none;
+  }
+}
+@media (max-width: 660px) {
+  .assist-news .assist-links {
+    grid-column: 1/-1;
+    padding-bottom: 7px;
+  }
+}
+@media (max-width: 480px) {
+  .life-summary {
+    font-size: 13px;
+    gap: 8px;
+  }
+  .life-summary b {
+    display: block;
+    font-size: 18px;
+  }
+  .life-entry {
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 10px;
+  }
+  .life-icon {
+    width: 32px;
+    height: 32px;
+  }
+  .life-entry:not(:last-child)::before {
+    left: 15px;
+    top: 32px;
+  }
+  .life-actions {
+    gap: 2px 5px;
+  }
+  .life-link,
+  .life-play {
+    font-size: 13px;
+    padding-inline: 8px;
+    gap: 4px;
+  }
+}
+.sale-curve {
+  padding: 16px;
+  background: linear-gradient(135deg, #1b2c2c, #15181d);
+  border: 1px solid #30403f;
+  border-radius: 16px;
+}
+.sale-curve > div {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px;
+  color: var(--secondary);
+  font-size: 14px;
+}
+.sale-curve > div b {
+  font: 650 21px var(--face);
+}
+.sale-curve svg,
+.sale-curve .delta {
+  color: #a0f6cf;
+}
+.sale-curve > svg {
+  margin-top: 12px;
+  width: 100%;
+}
+.sale-curve ol {
+  list-style: none;
+  max-height: 205px;
+  overflow: auto;
+  padding: 0;
+  margin-block: 6px;
+}
+.sale-curve .session-row {
+  padding-inline: 0;
+  font-size: 13px;
+  gap: 6px;
+}
+.sale-curve .session-row span {
+  margin: 0;
+}
+.sale-curve .session-row b {
+  margin-left: auto;
+}
+.sale-curve time {
+  font-size: 11px;
+  color: var(--secondary);
+}
+.sale-curve .session-row:hover {
+  background: #ffffff0a;
+}
+.value-panel .musicians p {
+  margin-block: 10px;
+  overflow-wrap: anywhere;
+}
+.value-panel .musicians button {
+  margin-top: 10px;
+}
+.owned-details .price-history {
+  padding: 0;
+  justify-content: start;
+  color: var(--ok);
+}
+@media (max-width: 440px) {
+  .sale-curve time {
+    display: none;
+  }
+}

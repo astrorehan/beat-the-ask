@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0a0a0c" />
+    <meta
+      name="description"
+      content="Play a 16-second record made from real market prices. Your timing sets your price and your performance becomes Side B. A local Solana rhythm game."
+    />
+    <title>Beat the Ask • Record store</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <div id="shop">
+      <a class="skip-link" href="#main">Skip to records</a>
+      <header id="top"></header>
+      <main id="main" tabindex="-1">
+        <div class="boot">
+          <img src="/favicon.svg" width="60" height="60" alt="" /><strong>Beat the Ask</strong
+          ><span role="status">Opening the record store…</span>
+          <a href="/arcade.html#play" class="text-action">Practice in the arcade</a>
+        </div>
+      </main>
+      <footer id="footer"></footer>
+    </div>
+    <aside id="player" aria-label="Now playing" hidden></aside>
+    <div id="stage" hidden></div>
+    <div id="drop-hint" role="status" hidden></div>
+    <dialog id="record-drop" aria-label="PNG record player"></dialog>
+    <dialog id="modal" aria-labelledby="dialog-title"></dialog>
+    <div id="toast" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+    <noscript>This record store needs JavaScript to play music and sign your guest actions.</noscript>
+  </body>
+</html>

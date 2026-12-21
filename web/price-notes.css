@@ -1,0 +1,113 @@
+.price-notes {
+  margin: 13px 0 2px;
+  padding: 0;
+  border-top: 1px solid #ffffff22;
+  color: #f6f4fb;
+  font-variant-numeric: tabular-nums;
+  container: price-origin / inline-size;
+}
+.price-notes summary {
+  cursor: pointer;
+  padding: 11px 0 6px;
+  font-size: 0.88rem;
+  line-height: 1.4;
+  color: #fff;
+  font-weight: 650;
+}
+.price-notes summary::marker {
+  color: #aeacc0;
+}
+.price-notes summary span {
+  float: right;
+  color: #f9ca7a;
+  font-family: var(--mono);
+}
+.price-notes .rank-header {
+  margin-top: 10px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #bfbdcf;
+}
+.price-notes .rank-header b {
+  color: #dfdcea;
+  font-weight: 560;
+}
+.rank-keys {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 3px;
+  margin: 7px 0;
+}
+.rank-keys button,
+.rank-controls button {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: #ffffff09;
+  border: 1px solid #ffffff22;
+  color: #e7e6ee;
+  border-radius: 8px;
+  padding: 6px 0;
+  gap: 6px;
+  min-height: 36px;
+  min-width: 0;
+}
+.rank-keys small {
+  font-size: 12px;
+  color: #d5d4df;
+}
+.rank-keys button[aria-pressed='true'] {
+  border-color: #ffe4a2;
+  background: #ffe0981f;
+}
+.rank-keys button:hover,
+.rank-controls button:hover {
+  background: #ffffff1f;
+}
+.rank-keys button > span {
+  gap: 2px;
+  padding: 0;
+  background: none;
+  border: none;
+  min-width: 0;
+  font-size: 13px;
+}
+.rank-keys button > span svg {
+  width: 12px;
+  height: 12px;
+}
+.price-notes [data-explain-key] {
+  color: #dcd9ea;
+  margin: 10px 0 13px;
+  min-height: 3em;
+  line-height: 1.47;
+  font-size: 0.83rem;
+}
+.rank-controls {
+  display: grid;
+  grid-template-columns: 42px 1fr 42px;
+  gap: 7px;
+  margin-bottom: 6px;
+}
+.rank-controls button {
+  flex-direction: row;
+  font-size: 14px;
+  font-weight: 620;
+}
+.rank-controls [data-near='0'] {
+  color: #ffe6aa;
+}
+@container price-origin (max-width:320px) {
+  .rank-keys {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .rank-keys button {
+    flex-direction: row;
+  }
+  .rank-keys small {
+    font-size: 11px;
+  }
+}

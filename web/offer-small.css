@@ -1,0 +1,1145 @@
+/* Results on narrow screens have a small record, both listening buttons
+   and the same itemised offer. No price or sale condition is abbreviated. */
+@media (max-width: 793px) and (min-height: 560px), (max-width: 569px) {
+  .take-screen .stage-setting::after {
+    background:
+      linear-gradient(180deg, #0a0a16d6, #0f0c1c46 28%, #13102196 59%, #110e19c2),
+      linear-gradient(90deg, #0a081652, #0e0c1938);
+  }
+  .result-layout {
+    width: min(100% - 2 * var(--stage-gutter), 480px);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 18px 0 max(18px, env(safe-area-inset-bottom));
+  }
+  .take-panel {
+    display: grid;
+    grid-template-columns: 35% minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto;
+    align-items: center;
+    gap: 13px 6%;
+    padding: 14px 17px 16px;
+    max-width: none;
+    background: linear-gradient(142deg, #2b25358f, #151422e3);
+    border: 1px solid var(--rim);
+    border-radius: 20px;
+    box-shadow: var(--frame);
+  }
+  .take-deck {
+    grid-area: 1/1/3/2;
+    width: 96%;
+    margin: 4px auto;
+    transform-origin: left;
+  }
+  .take-deck .take-medal {
+    width: 58%;
+    bottom: -12%;
+    right: -7%;
+  }
+  .take-deck .track-art {
+    width: 100%;
+    transform: translateX(-5%);
+  }
+  .take-main {
+    display: contents;
+  }
+  .take-count,
+  .take-main [data-hearing] {
+    display: none;
+  }
+  .summary-heading {
+    grid-area: 1/2;
+    align-self: end;
+  }
+  .summary-heading h2 {
+    font-size: clamp(20px, 5.66vw, 25px);
+    text-wrap: balance;
+  }
+  .take-plot {
+    grid-area: 2/2;
+    align-self: start;
+  }
+  .take-plot .grade-strip {
+    height: 24px;
+    gap: 2px;
+  }
+  .take-plot .grade-strip > i {
+    border-radius: 1.6px;
+  }
+  .final-stats {
+    grid-column: 1/-1;
+    margin-top: 3px;
+  }
+  .final-stats > div {
+    gap: 2px;
+    padding-right: 0;
+  }
+  .final-stats > div:last-child {
+    text-align: right;
+  }
+  .final-stats b {
+    font-size: clamp(18px, 5vw, 24px);
+  }
+  .final-stats span {
+    font-size: clamp(12px, 3.3vw, 14px);
+  }
+  .auditions {
+    grid-column: 1/-1;
+    gap: 9px;
+  }
+  .auditions .btn {
+    padding-inline: 6px;
+    font-size: 14px;
+    min-height: 42px;
+    gap: 7px;
+    border-radius: 10px;
+  }
+  .auditions .btn .icon {
+    width: 15px;
+    height: 15px;
+  }
+  .ticket-column {
+    max-width: none;
+    padding: 15px 15px 11px;
+    gap: 13px;
+    border-radius: 20px;
+  }
+  .offer-clock {
+    font-size: 13px;
+    padding-inline: 2px;
+  }
+  .offer-clock > span:first-child {
+    font-size: 15.5px;
+  }
+  .ticket-paper {
+    --perf: 40px;
+    --edge: clamp(16px, 5.77cqi, 24px);
+    padding-bottom: 15px;
+  }
+  .ticket-top {
+    font-size: 12.5px;
+  }
+  .ticket-top .ticket-groove {
+    height: 15px;
+  }
+  .ticket-rule {
+    margin-block: 12px;
+  }
+  .ticket-row {
+    font-size: 15px;
+  }
+  .ticket-price {
+    font-size: clamp(27px, 10.54cqi, 39px);
+  }
+  .ticket-sum strong {
+    font-size: clamp(14px, 4.65cqi, 17px);
+  }
+  .ticket-sum > div small {
+    font-size: 13.5px;
+    margin-top: 4px;
+  }
+  .ticket-breakdown {
+    gap: 6px;
+    margin-top: 12px;
+  }
+  .ticket-credit {
+    margin-top: 9px;
+    font-size: 13px;
+    gap: 7px;
+  }
+  .ticket-actions {
+    gap: 10px;
+  }
+  .ticket-actions .btn,
+  .ticket-actions .primary {
+    min-height: 46px;
+    font-size: 15.5px;
+  }
+  .ticket-actions .btn.primary {
+    min-height: 49px;
+    font-size: 16px;
+  }
+  .ticket-actions .pass-info,
+  .ticket-actions .shortfall {
+    font-size: 14px;
+    line-height: 1.31;
+    margin: 0;
+  }
+  .ticket-exits {
+    gap: 24px;
+    padding: 0;
+  }
+  .ticket-exits .text-action {
+    font-size: 14px;
+    min-height: 34px;
+  }
+  .waiting-player {
+    gap: 11px;
+  }
+  .waiting-player h2 {
+    font-size: 18px;
+    margin-top: 4px;
+  }
+  .waiting-player p {
+    font-size: 14px;
+  }
+  .waiting-player .btn {
+    font-size: 15px;
+    min-height: 44px;
+  }
+  .next-round {
+    max-width: 421px;
+  }
+  .next-round .track-art {
+    width: min(80%, 40dvh);
+  }
+  .handoff-body {
+    padding: 22px;
+  }
+}
+@media (max-width: 793px) and (min-height: 559px) and (max-height: 822px),
+  (max-width: 569px) and (max-height: 822px) {
+  .result-layout {
+    width: min(100% - 2 * var(--stage-gutter), 445px);
+    gap: 11px;
+    padding-block: 12px max(11px, env(safe-area-inset-bottom));
+  }
+  .take-panel {
+    gap: 10px 5%;
+    padding: 10px 15px 12px;
+    grid-template-columns: 30% minmax(0, 1fr);
+  }
+  .take-deck {
+    width: min(93%, 111px);
+    margin: 4px 0 5px 4px;
+  }
+  .take-deck .take-medal {
+    width: 61%;
+    right: -14%;
+  }
+  .summary-heading h2 {
+    font-size: clamp(19px, 5.22vw, 23px);
+  }
+  .take-plot .grade-strip {
+    height: 21px;
+  }
+  .final-stats {
+    margin-top: 1px;
+  }
+  .final-stats b {
+    font-size: 18px;
+  }
+  .final-stats span {
+    font-size: 12px;
+  }
+  .auditions .btn {
+    min-height: 39px;
+  }
+  .ticket-column {
+    padding: 12px 13px 7px;
+    gap: 10px;
+  }
+  .ticket-top .ticket-groove {
+    height: 14px;
+  }
+  .ticket-paper {
+    --perf: 36px;
+    padding-bottom: 12px;
+  }
+  .ticket-row {
+    font-size: 14px;
+    line-height: 1.22;
+  }
+  .ticket-rule {
+    margin-block: 9px;
+  }
+  .ticket-breakdown {
+    gap: 5px;
+    margin-top: 11px;
+  }
+  .ticket-sum > div small {
+    font-size: 13px;
+    margin-top: 3px;
+  }
+  .ticket-price {
+    font-size: clamp(26px, 9.78cqi, 34px);
+  }
+  .ticket-actions {
+    gap: 9px;
+  }
+  .ticket-actions .btn,
+  .ticket-actions .btn.primary {
+    min-height: 43px;
+    font-size: 15px;
+  }
+  .ticket-actions .pass-info,
+  .ticket-actions .shortfall {
+    font-size: 13.5px;
+    line-height: 1.29;
+  }
+  .ticket-exits .text-action {
+    min-height: 32px;
+  }
+}
+@media (max-height: 706px) and (max-width: 793px) {
+  .result-layout {
+    gap: 9px;
+    padding-block: 9px max(9px, env(safe-area-inset-bottom));
+  }
+  .take-panel,
+  .ticket-column {
+    border-radius: 16px;
+  }
+  .take-panel {
+    gap: 8px 6%;
+    padding: 9px 13px 11px;
+    grid-template-columns: 26% minmax(0, 1fr);
+  }
+  .take-deck {
+    width: 92%;
+    margin: 4px;
+  }
+  .take-deck .take-medal {
+    width: 72%;
+    right: -13%;
+    bottom: -10%;
+  }
+  .take-plot .grade-strip {
+    height: 17px;
+  }
+  .final-stats {
+    display: grid;
+    grid-template-columns: auto auto auto auto;
+    gap: 4px;
+  }
+  .final-stats > div {
+    display: flex;
+    align-items: baseline;
+    gap: 3px;
+  }
+  .final-stats b {
+    font-size: 15px;
+  }
+  .final-stats span {
+    font-size: 11.8px;
+  }
+  .auditions .btn {
+    min-height: 36px;
+    font-size: 13.5px;
+    gap: 6px;
+  }
+  .ticket-column {
+    padding: 10px 11px 6px;
+    gap: 9px;
+  }
+  .ticket-paper {
+    --perf: 33px;
+    padding-bottom: 10px;
+  }
+  .ticket-top {
+    font-size: 11.6px;
+  }
+  .ticket-top .icon {
+    width: 14px;
+    height: 14px;
+  }
+  .ticket-rule {
+    margin-block: 8px;
+  }
+  .ticket-row {
+    font-size: 14px;
+  }
+  .ticket-breakdown {
+    gap: 4px;
+    margin-top: 9px;
+  }
+  .ticket-credit {
+    font-size: 12.5px;
+    gap: 6px;
+    margin-top: 7px;
+  }
+  .offer-clock {
+    gap: 10px;
+  }
+  .offer-clock > span:first-child {
+    font-size: 14px;
+  }
+  .ticket-actions {
+    gap: 8px;
+  }
+  .ticket-actions .btn,
+  .ticket-actions .btn.primary {
+    min-height: 41px;
+  }
+  .ticket-actions .pass-info,
+  .ticket-actions .shortfall {
+    font-size: 13px;
+  }
+  .ticket-exits .text-action {
+    min-height: 27px;
+  }
+  .waiting-player {
+    gap: 9px;
+  }
+  .waiting-player p {
+    font-size: 13.5px;
+  }
+  .next-round .track-art {
+    width: min(79%, 38dvh);
+  }
+  .handoff-body {
+    padding: 18px;
+  }
+  .next-actions .btn {
+    min-height: 45px;
+  }
+}
+@media (max-width: 360px) {
+  .ticket-column,
+  .take-panel {
+    padding-inline: 10px;
+  }
+  .final-stats {
+    gap: 4px;
+  }
+  .final-stats > div {
+    gap: 3px;
+  }
+  .final-stats span {
+    font-size: 11.5px;
+  }
+  .final-stats b {
+    font-size: 14.5px;
+  }
+  .ticket-paper {
+    --edge: 15px;
+  }
+  .ticket-top {
+    gap: 9px;
+  }
+  .ticket-top .ticket-groove {
+    gap: 1.35px;
+  }
+  .ticket-row {
+    font-size: 13px;
+  }
+  .ticket-sum strong {
+    font-size: 13.2px;
+  }
+  .ticket-credit {
+    font-size: 12px;
+  }
+  .ticket-actions .btn,
+  .ticket-actions .btn.primary {
+    font-size: 14.5px;
+  }
+  .ticket-actions .btn .icon {
+    width: 17px;
+  }
+  .ticket-exits .text-action {
+    font-size: 13px;
+  }
+  .summary-heading h2 {
+    font-size: 18px;
+  }
+  .final-stats .best-word {
+    display: none;
+  }
+}
+
+@media (max-height: 770px) and (max-width: 793px) {
+  .take-panel {
+    grid-template-columns: min(29%, 97px) minmax(0, 1fr);
+    gap: 9px 6%;
+    padding-block: 10px;
+  }
+  .ticket-paper {
+    --perf: 33px;
+  }
+  .ticket-column {
+    gap: 9px;
+  }
+  .ticket-actions .btn {
+    min-height: 43px;
+  }
+  .ticket-exits .text-action {
+    min-height: 30px;
+  }
+}
+@media (max-height: 715px) and (max-width: 793px) {
+  .ticket-paper {
+    mask: none;
+    padding-block: 11px;
+  }
+  .ticket-top {
+    display: none;
+  }
+  .ticket-breakdown,
+  .ticket-paper h2 {
+    margin-top: 0;
+  }
+  .ticket-row {
+    font-size: 14.5px;
+  }
+  .ticket-paper h2 {
+    font-size: 20px;
+  }
+  .ticket-paper p {
+    font-size: 14.5px;
+  }
+  .ticket-column {
+    gap: 10px;
+  }
+}
+@media (max-height: 649px) and (max-width: 793px) {
+  .ticket-column {
+    padding: 9px 11px 6px;
+    gap: 8px;
+  }
+  .take-panel {
+    grid-template-columns: 25% minmax(0, 1fr);
+    gap: 7px 6%;
+    padding-block: 8px 10px;
+  }
+  .take-deck {
+    width: min(100%, 81px);
+    margin: 2px 3px;
+  }
+  .ticket-actions .btn,
+  .ticket-actions .btn.primary {
+    min-height: 39px;
+  }
+  .ticket-rule {
+    margin-block: 7px;
+  }
+  .ticket-row {
+    font-size: 13.5px;
+  }
+  .ticket-breakdown {
+    gap: 4px;
+  }
+  .ticket-paper {
+    padding-block: 10px;
+  }
+  .ticket-sum > div small {
+    font-size: 12.5px;
+  }
+  .ticket-actions .pass-info,
+  .ticket-actions .shortfall {
+    font-size: 12.7px;
+  }
+  .ticket-exits .text-action {
+    min-height: 27px;
+  }
+}
+@media (max-height: 586px) and (max-width: 793px) {
+  .ticket-column {
+    padding-block: 7px 5px;
+    gap: 7px;
+  }
+  .ticket-actions {
+    gap: 7px;
+  }
+  .ticket-exits .text-action {
+    min-height: 25px;
+  }
+  .result-layout {
+    padding-block: 6px max(7px, env(safe-area-inset-bottom));
+    gap: 7px;
+  }
+  .ticket-actions .btn,
+  .ticket-actions .btn.primary {
+    min-height: 37px;
+  }
+  .ticket-row {
+    font-size: 13px;
+  }
+  .ticket-rule {
+    margin-block: 6px;
+  }
+  .offer-clock > span:first-child {
+    font-size: 13px;
+  }
+  .ticket-price {
+    font-size: 25px;
+  }
+  .ticket-credit {
+    margin-top: 6px;
+  }
+  .auditions .btn {
+    min-height: 33px;
+  }
+}
+
+/* Keep the long side of a landscape phone usable. Let the decision span
+   both columns so Leave and Try again can sit below the previews. */
+@media (max-height: 559px) and (min-width: 459px),
+  (max-height: 649px) and (min-width: 601px) and (max-width: 793px) {
+  .result-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 48%;
+    grid-template-rows: auto auto auto auto;
+    grid-template-areas: 'take clock' 'take paper' 'explain act' 'leave act';
+    align-items: center;
+    justify-items: stretch;
+    gap: 11px clamp(13px, 3.5vw, 43px);
+    width: min(100% - 2 * var(--stage-gutter), 905px);
+    max-width: none;
+    padding: 10px env(safe-area-inset-right) max(11px, env(safe-area-inset-bottom))
+      env(safe-area-inset-left);
+  }
+  .take-screen .stage-setting::after {
+    background: linear-gradient(#151323bf, #110e1c94 38%, #151321ee 78%, #0e0c1afa);
+  }
+  .take-panel {
+    grid-area: take;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 32% minmax(0, 1fr);
+    align-items: center;
+    gap: 12px 6%;
+    background: var(--warm-glass);
+    box-shadow: var(--frame);
+    padding: 14px 16px;
+    border: 1px solid var(--rim);
+    border-radius: 18px;
+  }
+  .take-panel .take-main {
+    display: contents;
+  }
+  .take-deck {
+    margin: 0;
+    width: min(93%, 125px);
+    grid-area: 1/1/3/2;
+  }
+  .take-deck .take-medal {
+    width: 59%;
+    bottom: -8%;
+    right: -13%;
+  }
+  .take-deck .track-art {
+    transform: none;
+  }
+  .take-plot {
+    grid-area: 2/2;
+    align-self: start;
+  }
+  .summary-heading {
+    grid-area: 1/2;
+    align-self: end;
+  }
+  .summary-heading h2 {
+    font-size: clamp(18px, 2.7vw, 24px);
+  }
+  .summary-heading .take-count,
+  .summary-heading [data-hearing] {
+    display: none;
+  }
+  .take-plot .grade-strip {
+    gap: 2px;
+    height: 19px;
+  }
+  .final-stats,
+  .auditions {
+    grid-column: 1/-1;
+  }
+  .final-stats {
+    display: flex;
+  }
+  .final-stats > div {
+    display: grid;
+    text-align: left;
+    gap: 3px;
+  }
+  .final-stats > div:last-child {
+    text-align: right;
+  }
+  .final-stats b {
+    font-size: 19px;
+  }
+  .final-stats span {
+    font-size: 12.5px;
+  }
+  .auditions {
+    gap: 8px;
+  }
+  .auditions .btn {
+    padding-inline: 7px;
+    gap: 6px;
+    font-size: 14px;
+    min-height: 38px;
+  }
+  .auditions .btn .icon {
+    width: 16px;
+  }
+  .ticket-column,
+  .ticket-actions {
+    display: contents;
+  }
+  .offer-clock {
+    grid-area: clock;
+    font-size: 13px;
+    gap: 9px;
+  }
+  .offer-clock > span:first-child {
+    font-size: 15px;
+    gap: 7px;
+  }
+  .paper-sleeve {
+    grid-area: paper;
+  }
+  .ticket-paper {
+    padding: 14px 18px;
+    mask: none;
+    border-radius: 12px;
+  }
+  .ticket-top {
+    display: none;
+  }
+  .ticket-breakdown {
+    margin: 0;
+    gap: 5px;
+  }
+  .ticket-rule {
+    margin: 9px 0;
+  }
+  .ticket-row {
+    font-size: 14px;
+  }
+  .ticket-credit {
+    margin-top: 9px;
+    font-size: 13px;
+  }
+  .ticket-price {
+    font-size: clamp(26px, 9.5cqi, 39px);
+  }
+  .ticket-sum strong {
+    font-size: clamp(14px, 4.2cqi, 17px);
+  }
+  .ticket-sum > div small {
+    font-size: 13px;
+    margin-top: 3px;
+  }
+  .ticket-paper h2 {
+    margin-top: 0;
+  }
+  .ticket-paper p {
+    font-size: 14.5px;
+  }
+  .offer-buttons,
+  .waiting-player {
+    grid-area: act;
+    display: grid;
+    gap: 11px;
+  }
+  .ticket-actions .btn,
+  .ticket-actions .btn.primary,
+  .waiting-player .btn {
+    padding-inline: 7px;
+    font-size: 15px;
+    gap: 7px;
+    min-height: 42px;
+  }
+  .ticket-actions .btn .icon {
+    width: 16px;
+  }
+  .ticket-actions .pass-info {
+    grid-area: explain;
+    font-size: 14px;
+    align-self: center;
+    margin: 0;
+    line-height: 1.36;
+  }
+  .ticket-actions .shortfall,
+  .waiting-player p {
+    font-size: 13px;
+  }
+  .waiting-player h2 {
+    font-size: 17px;
+  }
+  .ticket-exits {
+    grid-area: leave;
+    align-self: start;
+    gap: 17px;
+    padding: 0;
+  }
+  .ticket-exits .text-action {
+    font-size: 14px;
+    min-height: 30px;
+  }
+  .next-round {
+    display: grid;
+    grid-template-columns: 36% minmax(0, 1fr);
+    width: min(92%, 820px);
+    max-width: none;
+    padding-block: 11px;
+    gap: clamp(25px, 5vw, 52px);
+  }
+  .next-round .track-art {
+    width: 100%;
+  }
+  .handoff-body {
+    padding: 17px 19px;
+    gap: 9px;
+  }
+  .handoff-body p {
+    font-size: 14px;
+  }
+  .next-round h2 {
+    font-size: 22px;
+  }
+  .next-actions {
+    gap: 9px;
+  }
+  .next-actions .btn {
+    min-height: 40px;
+    font-size: 14px;
+  }
+}
+@media (max-height: 449px) and (min-width: 459px) {
+  .result-layout {
+    gap: 9px 3.2vw;
+    width: min(100% - 2 * var(--stage-gutter), 849px);
+    padding-block: 8px max(10px, env(safe-area-inset-bottom));
+  }
+  .offer-buttons,
+  .waiting-player {
+    gap: 9px;
+  }
+  .offer-clock > span:first-child {
+    font-size: 14px;
+  }
+  .ticket-actions .btn,
+  .ticket-actions .btn.primary,
+  .waiting-player .btn {
+    min-height: 38px;
+    font-size: 14px;
+  }
+  .take-panel {
+    gap: 9px 6%;
+    padding: 12px;
+  }
+  .take-deck {
+    width: min(92%, 100px);
+    margin-left: 5px;
+  }
+  .summary-heading h2 {
+    font-size: clamp(16px, 2.65vw, 21px);
+  }
+  .ticket-price {
+    font-size: clamp(23px, 8.9cqi, 34px);
+  }
+  .ticket-paper {
+    padding: 11px 15px;
+  }
+  .ticket-row {
+    font-size: 13.5px;
+  }
+  .ticket-actions .pass-info {
+    font-size: 13px;
+  }
+  .ticket-rule {
+    margin-block: 7px;
+  }
+  .ticket-credit {
+    margin-top: 7px;
+    font-size: 12px;
+  }
+  .auditions .btn {
+    min-height: 36px;
+  }
+  .final-stats b {
+    font-size: 17px;
+  }
+  .final-stats span {
+    font-size: 12px;
+  }
+  .pass-info strong {
+    white-space: normal;
+  }
+}
+@media (min-width: 459px) and (max-height: 367px),
+  (min-width: 459px) and (max-width: 648px) and (max-height: 559px) {
+  .result-layout {
+    gap: 7px 2.1vw;
+    padding-block: 6px max(7px, env(safe-area-inset-bottom));
+  }
+  .take-panel {
+    padding: 9px 10px;
+    gap: 8px;
+  }
+  .take-deck {
+    display: none;
+  }
+  .take-panel .take-main {
+    display: grid;
+    gap: 9px;
+    grid-column: 1/-1;
+    width: 100%;
+    padding: 0;
+    background: none;
+    border: none;
+    box-shadow: none;
+  }
+  .summary-heading {
+    grid-area: auto;
+    align-self: stretch;
+  }
+  .summary-heading .take-count {
+    display: flex;
+    gap: 4px;
+    font-size: 11px;
+  }
+  .take-count b {
+    font-size: 17px;
+  }
+  .summary-heading h2 {
+    font-size: 15px;
+  }
+  .take-plot {
+    grid-area: auto;
+  }
+  .take-plot .grade-strip {
+    height: 16px;
+    gap: 1.4px;
+  }
+  .final-stats b {
+    font-size: 15px;
+  }
+  .final-stats span {
+    font-size: 11px;
+  }
+  .best-word {
+    display: none;
+  }
+  .auditions .btn {
+    font-size: 13px;
+    min-height: 33px;
+    padding-inline: 4px;
+    gap: 4px;
+  }
+  .auditions .btn .icon {
+    width: 13px;
+  }
+  .ticket-paper {
+    padding: 8px 12px;
+  }
+  .ticket-row {
+    font-size: 12.5px;
+  }
+  .ticket-breakdown {
+    gap: 4px;
+  }
+  .ticket-rule {
+    margin-block: 5px;
+  }
+  .ticket-sum strong {
+    font-size: 13px;
+  }
+  .ticket-sum > div small {
+    font-size: 12px;
+  }
+  .ticket-price {
+    font-size: clamp(20px, 8.34cqi, 30px);
+  }
+  .ticket-credit {
+    font-size: 12px;
+    margin-top: 5px;
+    gap: 5px;
+  }
+  .ticket-credit .icon {
+    width: 13px;
+    height: 13px;
+  }
+  .ticket-actions .btn,
+  .ticket-actions .btn.primary,
+  .waiting-player .btn {
+    min-height: 33px;
+    font-size: 13px;
+    border-radius: 8px;
+  }
+  .ticket-actions .btn > .icon {
+    width: 14px;
+    height: 14px;
+  }
+  .offer-buttons,
+  .waiting-player {
+    gap: 7px;
+  }
+  .ticket-actions .pass-info,
+  .ticket-actions .shortfall,
+  .waiting-player p {
+    font-size: 12px;
+    line-height: 1.24;
+  }
+  .ticket-exits .text-action {
+    min-height: 26px;
+    font-size: 12.5px;
+  }
+  .ticket-exits {
+    gap: 13px;
+  }
+  .offer-clock,
+  .offer-clock > span:first-child {
+    font-size: 12px;
+  }
+  .offer-clock .icon {
+    width: 14px;
+    height: 14px;
+  }
+  .waiting-player h2 {
+    font-size: 15px;
+  }
+  .handoff-body {
+    padding: 12px;
+    gap: 7px;
+  }
+  .next-round p {
+    font-size: 13px;
+  }
+  .next-round h2 {
+    font-size: 18px;
+  }
+  .next-actions .btn {
+    min-height: 34px;
+  }
+}
+
+@media (max-width: 793px) and (max-height: 862px) {
+  .result-layout {
+    padding-block: 12px max(12px, env(safe-area-inset-bottom));
+  }
+  .ticket-column {
+    padding-top: 12px;
+  }
+}
+@media (max-width: 793px) and (min-height: 560px) {
+  [data-points='0'] .summary-heading h2 {
+    font-size: clamp(17px, 5.05vw, 22px);
+    padding-right: 6px;
+  }
+}
+@media (max-height: 628px) {
+  .next-round {
+    gap: 23px;
+    padding-block: 18px max(18px, env(safe-area-inset-bottom));
+  }
+  .next-round .track-art {
+    width: min(33dvh, 78%);
+  }
+  .handoff-body {
+    padding: 17px 22px;
+    gap: 11px;
+  }
+  .handoff-body p {
+    font-size: 15px;
+  }
+  .handoff-body .next-actions {
+    gap: 10px;
+    margin-top: 3px;
+  }
+  .next-actions .btn {
+    min-height: 43px;
+  }
+}
+@media (max-height: 559px) and (min-width: 459px) {
+  .result-layout {
+    padding-block: 6px max(7px, env(safe-area-inset-bottom));
+  }
+  .next-round {
+    padding-block: 8px;
+  }
+  .next-round .track-art {
+    width: 100%;
+  }
+  .handoff-body {
+    padding: 12px 16px;
+    gap: 7px;
+  }
+  .handoff-body p {
+    font-size: 13px;
+  }
+  .next-actions .btn {
+    min-height: 35px;
+  }
+  [data-points='0'] .summary-heading h2 {
+    font-size: 16px;
+  }
+}
+@media (max-width: 615px) and (min-width: 459px) and (max-height: 370px) {
+  .waiting-player {
+    gap: 3px;
+  }
+  .waiting-player h2 {
+    font-size: 13px;
+    margin-top: 0;
+  }
+  .waiting-player .btn {
+    margin-top: 0;
+    min-height: 30px;
+  }
+  .waiting-player p {
+    font-size: 11.5px;
+  }
+  .summary-heading {
+    gap: 4px;
+  }
+  [data-points='0'] .summary-heading h2 {
+    font-size: 14px;
+  }
+}
+/* Leave room for the extra line on a shared discount, even when the
+   browser toolbar is open in landscape. Keep the buttons full height. */
+@media (min-width: 459px) and (max-height: 324px) {
+  .result-layout {
+    row-gap: 5px;
+    padding-top: 4px;
+  }
+  .take-panel {
+    padding-block: 6px;
+  }
+  .take-panel .take-main {
+    row-gap: 7px;
+  }
+  .ticket-paper {
+    padding-block: 6px;
+  }
+  .ticket-credit {
+    margin-top: 3px;
+  }
+  .ticket-rule {
+    margin-block: 4px;
+  }
+}
+@media (max-width: 793px) and (max-height: 650px) and (min-height: 560px) {
+  .result-layout {
+    padding-block: 6px max(7px, env(safe-area-inset-bottom));
+  }
+  .ticket-column {
+    padding-top: 7px;
+  }
+}
+
+.auditions:has([data-mix='buyer'], [data-mix='pass']) {
+  gap: 8px;
+}
+.auditions:has([data-mix='buyer'], [data-mix='pass']) .btn {
+  gap: 5px;
+  padding-inline: 5px;
+  font-size: 14px;
+}
+@media (max-width: 1050px) {
+  .auditions:has([data-mix='buyer'], [data-mix='pass']) .btn {
+    font-size: 13px;
+    padding-inline: 4px;
+  }
+  .auditions:has([data-mix='buyer'], [data-mix='pass']) .btn .icon {
+    width: 14px;
+  }
+}
+@media (max-width: 390px), (max-height: 490px) and (max-width: 840px) {
+  .auditions:has([data-mix='buyer'], [data-mix='pass']) .btn .icon {
+    display: none;
+  }
+}

@@ -1,0 +1,138 @@
+.foil-rain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 4;
+  border-radius: inherit;
+}
+.foil-rain i {
+  position: absolute;
+  left: var(--x);
+  top: -20px;
+  width: 7px;
+  height: 12px;
+  background: var(--foil);
+  border-radius: 1px;
+  animation: foil-flight var(--life) var(--wait) cubic-bezier(0.24, 0.41, 0.67, 0.93) both;
+}
+.foil-rain .foil-strip {
+  width: 4px;
+  height: 19px;
+  background: linear-gradient(155deg, var(--foil), white, var(--foil) 60%);
+}
+.foil-rain .foil-star {
+  width: 17px;
+  height: 17px;
+  clip-path: polygon(50% 0, 65% 35%, 100% 50%, 65% 65%, 50% 100%, 35% 65%, 0% 50%, 35% 35%);
+}
+@keyframes foil-flight {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(0);
+  }
+  15% {
+    opacity: 0.86;
+  }
+  43% {
+    opacity: 0.9;
+    transform: translate(var(--travel), 36dvh) rotate(var(--spin)) rotateX(265deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(var(--travel) * 0.28), 95dvh) rotate(calc(1.8 * var(--spin)))
+      rotateX(525deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .foil-rain {
+    display: none;
+  }
+}
+.reduce-motion .foil-rain {
+  display: none;
+}
+@media (max-width: 700px) {
+  .foil-rain i:nth-child(3n) {
+    display: none;
+  }
+  .foil-rain i {
+    height: 8px;
+    width: 5px;
+  }
+  .foil-rain .foil-strip {
+    height: 13px;
+    width: 3px;
+  }
+  .foil-rain .foil-star {
+    width: 12px;
+    height: 12px;
+  }
+}
+.take-medal {
+  flex: none;
+  aspect-ratio: 1;
+  container-type: inline-size;
+  position: relative;
+  filter: drop-shadow(1px 5px 5px #07050c92);
+  background: var(--record-medal) center/contain no-repeat;
+  color: var(--paper);
+  transform: rotate(6deg);
+}
+.take-medal > span {
+  position: absolute;
+  inset: 27% 9% 21%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+.take-medal b {
+  font: 810 31cqi/0.93 var(--display);
+  letter-spacing: -0.062em;
+  padding-right: 2cqi;
+  color: #ffe7a3;
+  text-shadow:
+    0 1.5cqi #a95521,
+    0 3cqi 4cqi #06041377;
+}
+.take-medal small {
+  font: 630 11cqi/1.07 var(--display);
+  letter-spacing: -0.028em;
+  margin-top: 1.7cqi;
+  color: #fff5d8;
+}
+
+.take-medal::after {
+  content: '';
+  position: absolute;
+  inset: 3%;
+  border-radius: 50%;
+  background: linear-gradient(
+    112deg,
+    transparent 33%,
+    #ffffdf4a 43%,
+    #fff2 47%,
+    transparent 48% 51%,
+    #ffffec30 52%,
+    transparent 60%
+  );
+  background-size: 300% 100%;
+  background-position: -35% center;
+  opacity: 0;
+  animation: medal-shine 0.86s 0.39s var(--lift) both;
+}
+@keyframes medal-shine {
+  0% {
+    opacity: 0;
+    background-position: 126% center;
+  }
+  45% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    background-position: -36% center;
+  }
+}

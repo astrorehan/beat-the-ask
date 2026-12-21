@@ -1,0 +1,609 @@
+/* Use the same cream stock and punched edges as the in-store receipt. */
+.copy-receipt {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(22px, 2.6vw, 44px);
+  padding: 24px var(--inset);
+  color: #201b20;
+  background: linear-gradient(118deg, #fffbf0, #fcf4de 67%, #fff7e5);
+  border: 1px solid #fff7da;
+  border-radius: 18px;
+  mask:
+    radial-gradient(circle at 0 50%, transparent 0 9.5px, black 10px) left/51% 100% no-repeat,
+    radial-gradient(circle at 100% 50%, transparent 0 9.5px, black 10px) right/51% 100% no-repeat;
+}
+.copy-receipt::after {
+  content: '';
+  background: url('/art/grain.webp');
+  opacity: 0.17;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+}
+.story-intro {
+  display: grid;
+  gap: 7px;
+  flex: 0 1 294px;
+}
+.story-intro h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 730;
+  letter-spacing: -0.041em;
+  font-size: 19px;
+  line-height: 1.25;
+}
+.story-intro small {
+  font-size: 14px;
+  line-height: 1.35;
+  color: #58515a;
+  text-wrap: pretty;
+}
+.story-stamps {
+  display: flex;
+  flex: 1;
+  justify-content: space-around;
+  min-width: 0;
+  align-items: center;
+  gap: 17px;
+}
+.story-stamp {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+.story-stamp .guest-face {
+  width: 44px;
+  flex: none;
+  filter: drop-shadow(0 2px 2px #37193c29);
+  transform: rotate(-10deg);
+}
+.story-stamp .guest-2 {
+  transform: rotate(8deg);
+}
+.story-stamp > div {
+  display: grid;
+  justify-items: start;
+  gap: 5px;
+  white-space: nowrap;
+}
+.story-stamp small,
+.story-split small {
+  font-size: 14.5px;
+  font-weight: 570;
+}
+.story-stamp strong {
+  position: relative;
+  font: 760 clamp(22px, 1.9vw, 28px)/1.2 var(--display);
+  letter-spacing: -0.055em;
+}
+.story-stamp strong .unit,
+.story-split .unit {
+  font: 610 0.64em/1 var(--face);
+  opacity: 1;
+  color: inherit;
+  letter-spacing: 0;
+}
+.story-stamp > div > span {
+  color: #534953;
+  font-size: 13.5px;
+  font-weight: 470;
+}
+.story-paid strong {
+  color: #07563f;
+}
+.story-paid strong::before,
+.story-shared strong::before {
+  position: absolute;
+  content: '';
+  inset: 1px -6px;
+  background: #9deac2;
+  z-index: -1;
+  opacity: 0.66;
+  border-radius: 6px;
+  transform: rotate(-2.5deg);
+  transition: opacity 0.15s;
+}
+.story-shared strong::before {
+  background: #ffcb5c;
+  opacity: 0;
+}
+[data-hearing='pass'] .story-shared strong::before {
+  opacity: 0.68;
+}
+[data-hearing='pass'] .story-paid strong::before {
+  opacity: 0;
+}
+.story-split {
+  display: grid;
+  gap: 8px;
+  min-width: 160px;
+  padding-block: 9px;
+  padding-left: clamp(21px, 2.4vw, 35px);
+  border-left: 1px dashed #55493d82;
+}
+.story-split > span {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+.story-split b {
+  font: 690 16px/1.2 var(--display);
+  letter-spacing: -0.037em;
+}
+
+.race-ticket,
+.friend-invite {
+  display: flex;
+  align-items: center;
+  padding: 23px var(--inset);
+  gap: clamp(19px, 2.3vw, 34px);
+  border: 1px solid #fff3;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #393148, #23202f 34%, #1e1c28);
+  box-shadow:
+    var(--surface-shadow),
+    0 8px 22px #08071278;
+}
+.friend-invite {
+  margin-top: var(--space);
+  padding-block: 18px;
+  color: #faf4ff;
+  isolation: isolate;
+  z-index: 2;
+  background: linear-gradient(147deg, #57344b, #2c2435 45%, #211f30);
+  border-color: #ffe29c4d;
+}
+.friend-invite .guest-face {
+  width: 56px;
+  flex: none;
+  transform: rotate(9deg);
+  filter: drop-shadow(0 4px 4px #09071285);
+}
+.friend-invite h2 {
+  font-size: clamp(17px, 1.8vw, 24px);
+  font-weight: 720;
+  letter-spacing: -0.046em;
+}
+.friend-invite p {
+  font-size: 15px;
+  line-height: 1.4;
+  color: #e5dfee;
+  margin-top: 6px;
+}
+.friend-invite .btn {
+  margin-left: auto;
+  flex: none;
+}
+[data-race-result] {
+  position: relative;
+  isolation: isolate;
+  margin: 0 0 var(--space);
+}
+.race-ticket {
+  position: relative;
+}
+.race-ticket.race-clear {
+  border-color: #ffe3a45e;
+  background: linear-gradient(125deg, #594029, #332633 30%, #271f31);
+}
+.race-ticket .take-medal {
+  width: clamp(80px, 8vw, 112px);
+  animation: award-seal 0.5s var(--lift) both;
+}
+.race-message {
+  display: grid;
+  gap: 8px;
+}
+.race-message > h2 {
+  font: 780 clamp(19px, 1.78vw, 25px)/1.22 var(--display);
+  letter-spacing: -0.043em;
+  transform: skew(-5deg);
+  text-wrap: balance;
+}
+.race-message small,
+.race-prices {
+  display: flex;
+  align-items: center;
+  font-size: 15px;
+  gap: 7px;
+  color: #d6d0e2;
+}
+.race-message small {
+  color: var(--gold-light);
+}
+.race-prices strong {
+  font-weight: 650;
+  color: var(--paper);
+}
+.race-prices i {
+  margin: 0 4px;
+}
+.race-clear .race-prices strong:first-child {
+  color: var(--ok);
+}
+.race-share {
+  margin-left: auto;
+  display: grid;
+  gap: 10px;
+  width: min(40%, 387px);
+}
+.race-share small {
+  color: #d6d1e4;
+  font-size: 14px;
+  text-align: center;
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+.race-actions {
+  display: flex;
+  justify-content: stretch;
+  gap: 10px;
+}
+.race-actions .btn {
+  flex: 1;
+  padding-inline: 13px;
+  min-height: 46px;
+  font-size: 15px;
+}
+
+@media (max-width: 1210px) {
+  .copy-receipt {
+    gap: 20px;
+    padding-block: 21px;
+  }
+  .story-intro {
+    flex-basis: 232px;
+  }
+  .story-intro h2 {
+    font-size: 18px;
+    gap: 7px;
+  }
+  .story-intro small {
+    font-size: 13.5px;
+  }
+  .story-stamp {
+    gap: 8px;
+  }
+  .story-stamp .guest-face {
+    width: 33px;
+  }
+  .story-split {
+    padding-left: 21px;
+    min-width: 140px;
+  }
+  .story-split b {
+    font-size: 14px;
+  }
+  .story-stamp small,
+  .story-split small {
+    font-size: 14px;
+  }
+  .story-stamp > div > span {
+    font-size: 13px;
+  }
+  .race-share {
+    min-width: 339px;
+  }
+}
+@media (max-width: 1050px) {
+  .story-intro {
+    flex-basis: 194px;
+  }
+  .story-stamp .guest-face {
+    display: none;
+  }
+  .story-intro h2 > .icon {
+    display: none;
+  }
+  .story-stamp strong {
+    font-size: 21px;
+  }
+}
+@media (max-width: 910px) {
+  .copy-receipt {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 17px 23px;
+    padding: 20px 27px;
+  }
+  .story-intro {
+    grid-column: 1/-1;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 5px 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px dashed #40332257;
+  }
+  .story-intro h2 {
+    font-size: 17px;
+  }
+  .story-stamps {
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .story-intro h2 > .icon {
+    display: block;
+    width: 18px;
+    height: 18px;
+  }
+  .story-stamp .guest-face {
+    display: block;
+    width: 34px;
+  }
+  .story-stamp strong {
+    font-size: 20px;
+  }
+  .story-split {
+    padding-left: 18px;
+    min-width: 132px;
+  }
+  .race-ticket {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    padding: 18px 21px;
+    gap: 16px;
+  }
+  .race-ticket .take-medal {
+    width: 80px;
+  }
+  .race-share {
+    grid-column: 1/-1;
+    min-width: 0;
+    width: 100%;
+    align-items: center;
+  }
+  .race-actions .btn {
+    min-height: 44px;
+  }
+  .race-message > h2 {
+    font-size: 18px;
+  }
+  .race-share small {
+    font-size: 13.5px;
+  }
+  .race-message small,
+  .race-prices {
+    font-size: 14px;
+  }
+}
+@media (max-width: 774px) {
+  .story-stamp .guest-face {
+    display: none;
+  }
+  .story-stamp > div > span {
+    font-size: 12.5px;
+  }
+  .story-stamps {
+    gap: 9px;
+  }
+  .story-split {
+    min-width: 125px;
+  }
+  .story-split > span {
+    gap: 9px;
+  }
+  .friend-invite {
+    padding-block: 16px;
+  }
+  .friend-invite .guest-face {
+    width: 48px;
+  }
+  .friend-invite h2 {
+    font-size: 16.5px;
+  }
+  .friend-invite p {
+    font-size: 14px;
+  }
+}
+@media (max-width: 654px) {
+  .copy-receipt {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    padding: 19px 22px;
+  }
+  .story-intro {
+    gap: 5px;
+    padding-bottom: 13px;
+  }
+  .story-split {
+    flex-wrap: wrap;
+    gap: 9px 21px;
+    display: flex;
+    justify-content: space-around;
+    border-left: none;
+    border-top: 1px dashed #40332257;
+    padding: 14px 0 0;
+  }
+  .story-split > span {
+    gap: 8px;
+  }
+  .story-stamp small,
+  .story-split small {
+    font-size: 13.5px;
+  }
+  .story-stamp > div > span {
+    font-size: 12px;
+  }
+  .story-stamp strong {
+    font-size: clamp(17px, 3.8vw, 21px);
+  }
+  .friend-invite {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 14px;
+    padding: 16px;
+  }
+  .friend-invite .btn {
+    width: 100%;
+    min-height: 43px;
+    grid-column: 1/-1;
+  }
+  .friend-invite h2 {
+    font-size: 16px;
+  }
+  .friend-invite p {
+    font-size: 13px;
+  }
+}
+@media (max-width: 464px) {
+  .copy-receipt {
+    gap: 13px;
+    padding: 17px 20px;
+    border-radius: 15px;
+  }
+  .story-intro h2 {
+    font-size: 16px;
+  }
+  .story-stamps {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 11px;
+  }
+  .story-stamp .guest-face {
+    display: block;
+    width: 33px;
+  }
+  .story-ask::before {
+    content: '';
+    width: 33px;
+  }
+  .story-stamp > div {
+    flex: 1;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2px;
+    align-items: baseline;
+  }
+  .story-stamp small {
+    font-size: 14px;
+  }
+  .story-stamp > div > span {
+    font-size: 12.5px;
+    white-space: normal;
+  }
+  .story-stamp strong {
+    grid-column: 2;
+    grid-row: 1/3;
+    align-self: center;
+    font-size: 19px;
+  }
+  .story-stamp.story-paid:not(:has(.guest-face))::before {
+    content: '';
+    width: 33px;
+  }
+  .story-split {
+    justify-content: space-between;
+    gap: 9px 14px;
+  }
+  .story-split b {
+    font-size: 14px;
+  }
+  .story-split small {
+    font-size: 13px;
+  }
+  .race-ticket {
+    gap: 14px 11px;
+    padding: 15px;
+    border-radius: 16px;
+  }
+  .race-ticket .take-medal {
+    width: 61px;
+  }
+  .race-message {
+    gap: 6px;
+  }
+  .race-message > h2 {
+    font-size: 16px;
+  }
+  .race-message small,
+  .race-prices {
+    font-size: 13px;
+    gap: 5px;
+  }
+  .race-prices i {
+    margin: 0 2px;
+    width: 3px;
+    height: 3px;
+  }
+  .race-share {
+    gap: 8px;
+  }
+  .race-share small {
+    font-size: 12.5px;
+  }
+  .race-actions {
+    gap: 7px;
+  }
+  .race-actions .btn {
+    min-height: 43px;
+    gap: 6px;
+    padding-inline: 11px;
+    font-size: 14px;
+  }
+  .race-actions .btn .icon {
+    width: 17px;
+    height: 17px;
+  }
+}
+@media (max-width: 365px) {
+  .story-intro h2 {
+    font-size: 14px;
+  }
+  .story-intro small {
+    font-size: 12.5px;
+  }
+  .race-ticket {
+    padding: 14px 12px;
+  }
+  .race-ticket .take-medal {
+    width: 55px;
+  }
+  .race-message > h2 {
+    font-size: 15px;
+  }
+  .race-prices {
+    font-size: 12.5px;
+    gap: 4px;
+  }
+  .race-actions .btn {
+    font-size: 13px;
+    padding-inline: 7px;
+  }
+  .friend-invite {
+    gap: 11px;
+  }
+  .friend-invite h2 {
+    font-size: 14px;
+  }
+  .friend-invite .guest-face {
+    width: 38px;
+  }
+}
+
+.race-share .practice-share {
+  grid-template-columns: 1fr;
+  padding: 12px 0 0;
+  border-bottom: 0;
+}
+.race-share .practice-share h3 {
+  font-size: 16px;
+}
+.race-share .practice-share p {
+  font-size: 14px;
+}
+.race-share .practice-share .hint {
+  font-size: 13px;
+  color: #cbc7db;
+}
