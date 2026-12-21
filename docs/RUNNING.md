@@ -2,6 +2,14 @@
 
 The main game, the public-price reader and the optional validator rehearsal have separate lifecycles. Run the commands from the project root. The store is for test assets only.
 
+## Public demo on Vercel
+
+Open the [demo](https://beat-the-ask.vercel.app/), [practice arcade](https://beat-the-ask.vercel.app/arcade.html) or [devnet replay](https://beat-the-ask.vercel.app/devnet.html). The public site serves static files. Practice rounds do not submit transactions. The multiplayer shop needs a persistent server and a private data directory.
+
+Vercel listens for pushes to `main` on [GitHub](https://github.com/astrorehan/beat-the-ask). Each push runs `npm ci --include=dev` and `npm run build:site`. The build regenerates the signed examples, audio files, demo and arcade. Vercel publishes only `dist/site`. Check the production deployment against the Git commit before sharing the site.
+
+To reproduce the site on Linux x86-64, run `npm ci`, `npx playwright install --with-deps chromium`, then `npm run build:site`. Serve `dist/site` at the root of the domain. The Vercel build uses bundled Chromium.
+
 ## Standard shop
 
 Use Node.js 22.18+ and npm. Linux x86-64 with Node 22.23.5 was used for verification. MagicSVM ships native packages for Linux and macOS. On a Windows machine use WSL2 or a Linux container.

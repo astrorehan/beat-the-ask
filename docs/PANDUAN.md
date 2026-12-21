@@ -4,7 +4,7 @@
 
 ## Coba dalam satu menit
 
-1. Ekstrak seluruh **Beat-the-Ask.zip**. Buka **index.html** di peramban desktop dan pilih **ID**. Tekan **Dengar 96 → 86 cr**. Dengarkan piano pembeli selama empat detik, lalu gitar pemain pertama. Pilih **Pemain saja** untuk mematikan musik pengiring. Ganti antara **Jika solo** dan **Harga duet** tanpa mengubah ketukannya.
+1. Buka [demo bahasa Indonesia](https://beat-the-ask.vercel.app/?lang=id). Untuk bermain tanpa internet, ekstrak **Beat-the-Ask.zip**, buka **index.html**, lalu pilih **ID**. Tekan **Dengar 96 → 86 cr**. Dengarkan piano pembeli selama empat detik, lalu gitar pemain pertama. Pilih **Pemain saja** untuk mematikan musik pengiring. Ganti antara **Jika solo** dan **Harga duet** tanpa mengubah ketukannya.
 2. Tekan **Lagu lengkap · 2:08**. Di pemutar, lompat ke **1:36 Duet**. Matikan baris **Guitar** untuk mendengar pembeli bermain sendiri. Aktifkan lagi dan simpan dengan **Save WAV**. Harga solo 96 kredit adalah simulasi. Pembayaran sebenarnya 86 kredit.
 3. Di ZIP pilih **Latihan · 86 cr** untuk melawan pembeli. Di demo yang terhubung ke toko, pilih **Main di toko** untuk membuka tawaran yang tersedia lalu tekan **Start · 16 sec**. Tekan D, F, J, K atau ketuk bentuknya saat mencapai garis putih. Hasil latihan tidak mengubah transaksi.
 
@@ -108,6 +108,6 @@ Program Solana sudah dijalankan di MagicSVM dan diuji dengan dua validator lokal
 
 **Proyek belum dikirim ke lomba.** [Programnya](https://explorer.solana.com/address/5Smyi5zdYYnWKL6aP8NH49vu4jgrKkHSjCVP1gdQMrfP?cluster=devnet) sudah aktif di Solana devnet. Gunakan [transaksi delegasi](https://explorer.solana.com/tx/g3WhM2Q6ivFeaxDkwj7XZWogMig3r4KVqgm2eEidZjGWgGaTj4FByo2gu9cddAYTUznKSeRPDHC3bparxadVLNY?cluster=devnet) sebagai bukti integrasi dan [transaksi penyelesaian](https://explorer.solana.com/tx/XyaboTqzVv4CkaE45B2o1YrZhMBvHEHRQfTeP5j3Zn7nXgn1kquaxhzqSSF1yJhxdaSBWhqMkc1DuiHzyMqpx5J?cluster=devnet) untuk menunjukkan hasil penjualan. Jalankan `npm run devnet:verify` untuk membandingkan bukti dengan data jaringan atau `npm run inspect -- assets/devnet-proof.json` untuk memeriksa rekaman tanpa internet. Keduanya dapat dijalankan tanpa kunci pribadi setelah `npm ci`.
 
-[Formulir resmi](https://build.magicblock.app/?stage=blitz#submit) juga meminta tautan aplikasi, repositori dan pitch/demo yang bisa diakses juri. Situs dan repositori masih perlu diterbitkan. Hanya SOL uji yang dipakai di devnet. Jangan unggah direktori `.local` atau berkas kunci. [Daftar transaksi](DEVNET.md) · [Panduan teknis](RUNNING.md).
+[Formulir resmi](https://build.magicblock.app/?stage=blitz#submit) juga meminta tautan aplikasi, repositori dan pitch/demo yang bisa diakses juri. [Demo](https://beat-the-ask.vercel.app/), [arcade](https://beat-the-ask.vercel.app/arcade.html), dan [kode sumber](https://github.com/astrorehan/beat-the-ask) sudah tersedia untuk umum. Toko multipemain berjalan di server lokal. Hanya SOL uji yang dipakai di devnet. Jangan unggah direktori `.local` atau berkas kunci. [Daftar transaksi](DEVNET.md) · [Panduan teknis](RUNNING.md).
 
 [Alasan pemilihan ide dan perbandingan dengan peserta sebelumnya](RISET.md) · [Materi presentasi berbahasa Inggris](PITCH.md) · [Draf formulir lomba](SUBMISSION.md) · [Cara kerja dan batas kepercayaan](PROTOCOL.md)

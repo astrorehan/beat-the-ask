@@ -1,5 +1,7 @@
 # Beat the Ask
 
+**[Play the demo](https://beat-the-ask.vercel.app/)** · [Play all eight records](https://beat-the-ask.vercel.app/arcade.html) · [Replay the devnet sale](https://beat-the-ask.vercel.app/devnet.html) · [Bahasa Indonesia](https://beat-the-ask.vercel.app/?lang=id)
+
 **Walk away from the shop and you can still end up on the record.**
 
 Beat the Ask turns 32 market prices into a 16-second rhythm game. Hit the notes to lower a record's price. Buy it, or leave the next player a lower starting price. Only the strongest pass stays. If they buy with your help, you can earn part of the savings. Their piano and your guitar become a duet. Both players can keep the song. One can sell the record.
@@ -10,7 +12,7 @@ Built for [Solana Blitz v11](https://luma.com/9psgd8hp). **[Deployed on Solana d
 
 ## Hear what ten credits sound like
 
-Extract **Beat-the-Ask.zip** and open **index.html** on desktop. The demo works offline in English and Indonesian. No account, installation or wallet is needed.
+Open the [interactive demo](https://beat-the-ask.vercel.app/) in your browser. For offline play, extract **Beat-the-Ask.zip** and open **index.html** on desktop. The demo works offline in English and Indonesian. No account, installation or wallet is needed.
 
 1. **Select Hear 96 → 86 cr.** The piano is the buyer's signed performance. Four seconds in, the first player's guitar joins. Choose **Players only** to cut the band. Switch between the two prices to hear the same piano with and without the guitar. The buyer would have paid **96** alone. The duet sold for **86**. The seller received **85** and the helper **1**.
 2. **Take the buyer's seat.** Choose **Practice · 86 cr**. Hit D, F, J and K when the matching shapes cross the white line, or tap the pads on a phone. A lower offer wins. This practice race leaves the purchase intact.
@@ -31,7 +33,7 @@ Choose **Inspect tap** under **Two sales on Solana devnet** in the demo to go st
 | ---: | ---: | ---: | ---: | ---: |
 | 64 | 36.93 ms | 99.16 ms | 308.78 ms | 64/64 |
 
-These are operator measurements from signing to the confirmed rollup response. They exclude player network delay and Solana finality. The two guests were scripted. The operator supplies tap times. The [delegation and settlement](docs/DEVNET.md#what-landed-on-solana) are public. The shop and arcade run locally.
+These are operator measurements from signing to the confirmed rollup response. They exclude player network delay and Solana finality. The two guests were scripted. The operator supplies tap times. The [delegation and settlement](docs/DEVNET.md#what-landed-on-solana) are public. The public arcade runs in your browser. The multiplayer shop runs on a separate local server.
 
 With Node.js 22.18+ and npm in the extracted source directory, run
 
