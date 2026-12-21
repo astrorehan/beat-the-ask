@@ -5,6 +5,7 @@ import { build } from 'esbuild';
 import { copyRecordings, instruments } from './music.mjs';
 import { portableKit, notices } from './portable-kit.mjs';
 import { openEdition } from '../web/edition.js';
+import { saleAudit } from '../web/sale-audit.js';
 import { artSource } from '../web/ui.js';
 import { devnetEdition } from '../shared/samples.js';
 import { arcadeBundle, houseCatalog } from './arcade.mjs';
@@ -37,13 +38,22 @@ export async function packageWeb() {
     portableKit(project, opts, define),
     arcadeBundle({ hosted: true }),
   ]);
+  // Give the shop a small summary from the same verified sale as the player.
+  // The full receipt bundle is only loaded when someone opens the replay.
+  const asset = (name) => JSON.parse(readFileSync(join(project, 'assets', name), 'utf8'));
+  const devnet = devnetEdition(asset('devnet-proof.json'));
+  const checked = await openEdition(devnet);
+  const { timings, confirmedWithinBeat, feesLamports } = saleAudit(checked, devnet.links);
   const result = await build({
     ...opts,
     entryPoints: [join(web, 'app.js'), join(web, 'live.js'), join(web, 'style.css')],
     format: 'esm',
     outdir: output,
     write: false,
-    define,
+    define: {
+      ...define,
+      __DEVNET_REPORT__: JSON.stringify({ timings, confirmedWithinBeat, feesLamports }),
+    },
     legalComments: 'eof',
   });
   const page = readFileSync(join(web, 'index.html'));
@@ -67,12 +77,11 @@ export async function packageWeb() {
     join(output, 'turntable.html'),
     player.replace('<!--notices-->', () => JSON.stringify(kit.credits).replaceAll('<', '\\u003c')),
   );
-  const asset = (name) => JSON.parse(readFileSync(join(project, 'assets', name), 'utf8'));
   for (const [name, edition] of [
     ['example.html', asset('afterglow.json')],
-    ['devnet.html', devnetEdition(asset('devnet-proof.json'))],
+    ['devnet.html', devnet],
   ]) {
-    const { r } = await openEdition(edition);
+    const { r } = edition === devnet ? checked : await openEdition(edition);
     const cover = readFileSync(join(web, artSource(r, edition.source.operator))).toString('base64');
     const data = { edition, cover, credits: kit.credits };
     if (name === 'devnet.html') {

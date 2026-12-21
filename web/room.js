@@ -97,8 +97,6 @@ export class Room extends EventTarget {
       throw Error('Wrong store or Solana program.');
     if (this.state?.operator === state.operator && state.eventId < this.newest) return;
     if (state.operator !== this.state?.operator) this.newest = 0;
-    if (this.concert && state.records[0]?.revision !== this.state?.records[0]?.revision)
-      this.lastMs = null;
     this.state = state;
     this.newest = Math.max(this.newest, state.eventId);
     this.watchFeed(state.now);
@@ -184,7 +182,6 @@ export class Room extends EventTarget {
       run.attempted === r.run.attempted
     )
       return;
-    if (this.concert) this.lastMs = tx?.rpcMs;
     r.run = run;
     r.tapCount = run.attempted.toString(2).replaceAll('0', '').length;
     this.state.latest = tx;

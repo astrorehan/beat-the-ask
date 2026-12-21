@@ -689,11 +689,25 @@ class Player {
         return proof.select(proof.turn, proof.beat + (d.do === 'tap-prev' ? -1 : 1));
       case 'close':
         return proof.dialog.close();
-      case 'hear-tap':
+      case 'hear-tap': {
         proof.dialog.close();
         this.offset = (proof.beat - 1) * 0.5;
         await this.switch(proof.turn);
+        // A tap opened from the ledger can be several screens below the
+        // transport. Bring the signed key and its price back into view.
+        const player = $('.copy-player');
+        const box = player.getBoundingClientRect();
+        if (box.top < 0 || box.bottom > innerHeight) {
+          if (scrollY + box.bottom <= innerHeight) window.scrollTo({ top: 0, behavior: 'instant' });
+          else
+            player.scrollIntoView({
+              block: box.height > innerHeight ? 'end' : 'start',
+              behavior: 'instant',
+            });
+        }
+        $('.copy-toggle').focus({ preventScroll: true });
         return this.play();
+      }
       case 'try-note': {
         if (this.jam.active) return;
         if (!deck.volume) report('Sound is off. Unmute the record to hear the notes.', false);

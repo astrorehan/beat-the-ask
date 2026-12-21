@@ -1,5 +1,17 @@
 import { LENGTH, price, pointsOf, credits } from '../shared/rules.js';
-import { action, esc, excerpt, icon, isActive, nameFor, ownerOf, quote, skin, sleeve } from './ui.js';
+import {
+  action,
+  esc,
+  excerpt,
+  icon,
+  isActive,
+  magicIcon,
+  nameFor,
+  ownerOf,
+  quote,
+  skin,
+  sleeve,
+} from './ui.js';
 import { attr, dataID, panel, shareLink, otherGuest } from './pieces.js';
 
 const cr = (n) => credits(n) + ' cr';
@@ -54,9 +66,13 @@ function headline(room, facts) {
 
 export function marketStrip(room, featured) {
   const facts = marketFacts(room);
+  const mode = room.state.roomMode;
+  const roomLink = mode
+    ? icon('bolt', 15) + (mode === 'local-rpc' ? 'ER rehearsal' : 'Live Devnet')
+    : `${magicIcon(17)}Devnet proof<span> · ${__DEVNET_REPORT__.timings.median.toFixed(2)} ms median confirmation</span>`;
   return `<div class="market-strip wrap">
     ${action('market-floor', icon('pulse', 19) + '<b>Market floor</b><span class="floor-status">' + headline(room, facts) + '</span>' + icon('right', 16), 'floor-toggle')}
-    <a href="/live.html" class="stage-link" title="Instant Play and MagicBlock rooms">${icon('bolt', 15)}${room.state.roomMode === 'local-rpc' ? 'ER rehearsal' : room.state.roomMode === 'devnet' ? 'Live Devnet' : 'Devnet room'}</a>
+    <a href="/live.html" class="stage-link" title="${mode ? 'Open the MagicBlock room' : 'MagicBlock Asia · Recorded operator confirmations on devnet'}">${roomLink}</a>
     ${featured ? action('record-story', icon('time', 16) + 'Record story', 'story-toggle', dataID(featured) + ' title="Record story · ' + esc(featured.title) + '"') : ''}
     </div>`;
 }

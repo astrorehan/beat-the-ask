@@ -63,6 +63,12 @@ test('two windows open one live SOL pressing, compete on the same chart and insp
   audit.finish();
   await modal(p).locator('.session-row').click();
   await modal(p).getByText('Signatures verified').waitFor();
+  const timing = modal(p).locator('.receipt-timing');
+  await timing.getByText('20 signed taps · MagicSVM').waitFor();
+  const text = await timing.innerText();
+  assert.match(text, /VM execution only/);
+  assert.doesNotMatch(text, /rollup confirmation/);
+  assert.equal(await timing.locator('.line dd').count(), 3);
 });
 
 test('instant duet opens from the store and switches solo to duet without buying', async (t) => {
@@ -80,6 +86,7 @@ test('instant duet opens from the store and switches solo to duet without buying
   await stage.getByText(/Guitar saved you/).waitFor({ timeout: 23000 });
   await stage.locator('[data-mix=buyer][aria-pressed=true]').waitFor();
   await stage.locator('[data-mix=run][aria-pressed=true]').waitFor();
+  assert.equal(await stage.locator('.turn-timing').count(), 0);
   assert.equal(shop.eventId, event);
 });
 
@@ -90,9 +97,27 @@ test('ordinary shop keeps the public room closed and offers unsigned play withou
   p.on('request', (r) => {
     if (r.method() === 'POST') writes.push(r.url());
   });
+  await p
+    .locator('.stage-link')
+    .getByText(/36\.93 ms median/)
+    .waitFor();
   await p.locator('.stage-link').click();
   await p.getByText(/No live room is open/).waitFor();
   assert.equal(await p.locator('#access, [data-do=join-stage]').count(), 0);
+  assert.deepEqual(await p.locator('.replay-stats dd').allTextContents(), [
+    '36.93 ms',
+    '99.16 ms',
+    '308.78 ms',
+  ]);
+  await p.getByText(/64 of 64 taps.*500 ms/).waitFor();
+  for (const width of [320, 390, 768, 1280]) {
+    await p.setViewportSize({ width, height: 720 });
+    assert.equal(await p.evaluate(() => document.documentElement.scrollWidth), width);
+  }
+  await p.getByRole('link', { name: 'Inspect the slowest tap' }).click();
+  await p.locator('#modal[open]').getByText('Helper · Beat 22 / 32').waitFor();
+  await p.goBack();
+  await p.locator('.replay-stats').waitFor();
   const audit = screenReview(p, t);
   await audit.check('closed devnet room');
   audit.finish();

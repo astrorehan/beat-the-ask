@@ -228,6 +228,30 @@
   font-size: 14px;
   line-height: 1.45;
 }
+.receipt-timing {
+  display: grid;
+  gap: 9px;
+  padding: 15px;
+  border: 1px solid #91e7c933;
+  border-radius: 13px;
+  background: #14201e;
+  font-variant-numeric: tabular-nums;
+}
+.receipt-timing .line dd {
+  color: #a7f1d3;
+}
+@media (min-width: 520px) {
+  .receipt-timing dl {
+    display: flex;
+    justify-content: space-between;
+  }
+  .receipt-timing .line {
+    flex-direction: column;
+    align-items: flex-start;
+    padding-block: 4px;
+    gap: 4px;
+  }
+}
 .replay-result {
   display: grid;
   gap: 9px;

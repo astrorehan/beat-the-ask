@@ -52,15 +52,19 @@ const { report: custody } = await followToken(
     operator: samples.devnet.operator,
   },
 );
-// Print the same slowest tap the verified player opens with #slowest.
-// The operator's confirmation interval is separate from the input offset.
-const { slowest, seller, helper, feesLamports } = saleAudit(publicSale, publicTake.links);
+// All headline timings refer to this one public sale. The two comparison
+// takes below use local validators and must not enter the devnet sample.
+const { slowest, seller, helper, feesLamports, timings, confirmedWithinBeat } = saleAudit(
+  publicSale,
+  publicTake.links,
+);
 const { beat, lane, offset, points, rpcMs } = slowest;
 assert.equal(slowest.turn, 'pass');
 assert.equal(custody.mint, publicSale.r.mint);
 assert.equal(feesLamports, 0);
 const tap = { beat, lane, offset, points, rpcMs, seller, helper };
-const data = { ...salesSummary(pair), editions, publicTake, custody, tap };
+const rollup = { timings, confirmedWithinBeat, feesLamports };
+const data = { ...salesSummary(pair), editions, publicTake, custody, tap, rollup };
 await mkdir(join(dir, 'fonts'), { recursive: true });
 const web = join(project, 'web');
 const components = await Promise.all(

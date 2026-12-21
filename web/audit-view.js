@@ -1,11 +1,9 @@
 import { BEAT, credits } from '../shared/rules.js';
 import { action, esc, icon } from './ui.js';
-import { saleAudit } from './sale-audit.js';
 
 // Every number is recomputed from this opened edition. Only the pinned
 // devnet sale links to this view. All 64 controls open the same tap proof.
-export function auditView(edition, checked) {
-  const audit = saleAudit(checked, edition.links);
+export function auditView(audit) {
   const { rows, timings, changes, slowest } = audit;
   const role = (turn) => (turn === 'pass' ? 'Helper' : 'Buyer');
   const strip = (turn) => {
@@ -34,7 +32,7 @@ export function auditView(edition, checked) {
   const field = (title, value) => `<span><small>${title}</small><b>${value}</b></span>`;
   return `<section class="sale-audit" aria-label="Devnet sale analysis">
     <div class="audit-latency">
-      <h3>64 taps on MagicBlock Asia</h3>
+      <h3>${timings.count} taps on MagicBlock Asia</h3>
       <div class="audit-facts">
         ${field('Median', timings.median.toFixed(2) + ' ms')}
         ${field('95th percentile', timings.p95.toFixed(2) + ' ms')}
@@ -54,7 +52,7 @@ export function auditView(edition, checked) {
         <tbody>${changes.map((row) => `<tr><th scope="row">${esc(row.role)}</th><td>${credits(row.before)}</td><td>${credits(row.after)}</td><td>${row.delta > 0 ? '+' : ''}${credits(row.delta)}</td></tr>`).join('')}</tbody>
         <tfoot><tr><th scope="row">Total</th><td>${credits(audit.deposited)}</td><td>${credits(audit.deposited)}</td><td>0</td></tr></tfoot>
       </table>
-      <p>First purchase · Test credits. The 64 tap transactions reported ${audit.feesLamports} lamports in network fees on MagicBlock. Solana base transactions have separate costs.</p>
+      <p>First purchase · Test credits. The ${timings.count} tap transactions reported ${audit.feesLamports} lamports in network fees on MagicBlock. Solana base transactions have separate costs.</p>
       <p>Reproduce offline with <code>npm run evidence</code>.</p>
     </div>
   </section>`;

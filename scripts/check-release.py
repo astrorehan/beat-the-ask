@@ -35,6 +35,8 @@ def check_archive(name, inputs, folder):
         checks = archive.read(prefix + "SHA256SUMS")
         hashes = manifest(checks)
         require(set(hashes) == set(expected), "Incomplete manifest for " + name)
+        order = sorted(expected, key=lambda path: Path(path).parts)
+        require(list(hashes) == order and b"\r" not in checks, "Non-portable manifest for " + name)
         if folder == "showcase":
             require(checks == (ROOT / folder / "SHA256SUMS").read_bytes(), "Stale demo manifest")
         for item, path in expected.items():

@@ -1,23 +1,57 @@
-// Durations come from the store's signed receipts. They describe the time
-// spent signing, sending and waiting for confirmation at the operator.
-// Chain slots, input offsets and transaction finality are independent.
-export function latencyStats(samples) {
+import { BEAT } from './rules.js';
+
+// The operator records RPC confirmation to 0.01 ms and local VM execution
+// to 0.001 ms. Keep the original precision through the median calculation.
+export function latencyStats(samples, scale = 100) {
   if (!Array.isArray(samples) || !samples.length) throw Error('Expected at least one timing sample.');
+  if (!Number.isSafeInteger(scale) || scale < 1) throw Error('Invalid timing scale.');
   const ordered = Array.from(samples, (time) => {
-    const value = Math.round(time * 100);
+    const value = Math.round(time * scale);
     if (!Number.isFinite(time) || time < 0 || !Number.isSafeInteger(value))
       throw Error('Invalid operator timing.');
     return value;
   }).sort((a, b) => a - b);
   const n = ordered.length;
-  // Input precision is hundredths of a millisecond. For an even sample
-  // count, average the two central values before rounding half up.
+  // Average the two central values before rounding half up.
   const middle = ordered[Math.floor((n - 1) / 2)] + ordered[Math.floor(n / 2)];
   return {
     count: n,
-    median: Math.round(middle / 2) / 100,
-    p95: ordered[Math.ceil(n * 0.95) - 1] / 100,
-    worst: ordered.at(-1) / 100,
+    median: Math.round(middle / 2) / scale,
+    p95: ordered[Math.ceil(n * 0.95) - 1] / scale,
+    worst: ordered.at(-1) / scale,
+  };
+}
+
+// A MagicSVM execution excludes signing and networking. It cannot stand
+// in for a missing MagicBlock RPC confirmation, or vice versa.
+export function tapDuration(cluster, tx) {
+  if (tx?.cluster !== cluster || tx?.label !== 'tap' || tx.target !== 'ephemeral') return null;
+  const ms =
+    cluster === 'local'
+      ? tx.runtimeMs
+      : cluster === 'local-rpc' || cluster === 'devnet'
+        ? tx.rpcMs
+        : null;
+  return Number.isFinite(ms) && ms >= 0 && Number.isSafeInteger(Math.round(ms * 1000)) ? ms : null;
+}
+
+// A late spectator or a resumed tab may have the score but only part of
+// the timing history. In that case wait for the full receipt.
+export function turnTimings(cluster, taps, signed) {
+  if (!signed || taps?.length !== signed) return null;
+  const seen = new Set();
+  const durations = [];
+  for (const tap of taps) {
+    const ms = tapDuration(cluster, tap);
+    if (ms === null || !tap.signature || seen.has(tap.signature)) return null;
+    seen.add(tap.signature);
+    durations.push(ms);
+  }
+  const vm = cluster === 'local';
+  return {
+    ...latencyStats(durations, vm ? 1000 : 100),
+    vm,
+    confirmedWithinBeat: vm ? null : durations.filter((ms) => ms < BEAT).length,
   };
 }
 

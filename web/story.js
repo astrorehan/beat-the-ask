@@ -132,7 +132,8 @@ export function replayTaps(lanes, beats, road) {
 // Walk the stored performance in beat order. Nothing here submits an
 // instruction or changes ownership, even inside a live shop.
 export class SaleReplay {
-  constructor({ story, r, verified }, links, root) {
+  constructor(checked, links, root) {
+    const { story, r, verified } = checked;
     this.story = story;
     this.root = root;
     this.road = { b: priceTrail(story) };
@@ -150,7 +151,7 @@ export class SaleReplay {
     }
     this.strip = root.querySelector('.replay-taps');
     if (root.querySelector('[data-proof-cue]'))
-      this.proof = new TapProof(root, { r, verified }, links, this.road);
+      this.proof = new TapProof(root, checked, links, this.road);
     this.tip = root.querySelector('[data-copy-tip]');
     this.buttons = Array.from(this.strip.querySelectorAll('.replay-key'));
     this.number = this.strip.querySelector('.replay-beat');

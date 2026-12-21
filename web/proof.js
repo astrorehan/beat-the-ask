@@ -1,4 +1,5 @@
-import { KEYS, credits, price, review } from '../shared/rules.js';
+import { BEAT, KEYS, credits, price, review } from '../shared/rules.js';
+import { turnTimings } from '../shared/metrics.js';
 import { tokenAddress } from '../shared/consent.js';
 import {
   esc,
@@ -123,18 +124,35 @@ function receiptReport(p, result) {
 }
 
 function txTime(tx) {
-  if (tx.rpcMs != null) return tx.rpcMs.toFixed(2) + ' ms via RPC';
-  if (tx.runtimeMs != null) return tx.runtimeMs.toFixed(2) + ' ms in VM';
+  if (tx.cluster === 'local')
+    return Number.isFinite(tx.runtimeMs) ? tx.runtimeMs.toFixed(3) + ' ms in VM' : '—';
+  if (Number.isFinite(tx.rpcMs)) return tx.rpcMs.toFixed(2) + ' ms via RPC';
   return '—';
 }
 function txRow(title, tx) {
   if (!tx) return '';
   const detail = tx.target
-    ? `${tx.target === 'ephemeral' ? 'MagicBlock ER' : 'Base layer'} · ${Number(tx.units).toLocaleString('en-US')} CU · ${txTime(tx)}`
+    ? `${tx.cluster === 'local' ? 'MagicSVM' : tx.target === 'ephemeral' ? 'MagicBlock ER' : 'Base layer'} · ${Number(tx.units).toLocaleString('en-US')} CU · ${txTime(tx)}`
     : `Slot ${tx.slot} · ${tx.version === 'legacy' ? 'Legacy' : 'Version ' + tx.version} · Validator signed`;
   return `<div class="tx-row"><div><b>${title}</b><small>${detail}</small></div>
       ${keyButton(tx.signature, 'transaction signature', 4)}</div>`;
 }
+
+function tapReport(p, signed) {
+  const times = turnTimings(p.cluster, p.taps, signed);
+  if (!times) return '';
+  const { count, median, p95, worst, vm, confirmedWithinBeat } = times;
+  const ms = (n) => n.toFixed(vm ? 3 : 2) + ' ms';
+  const detail = vm
+    ? 'Local MagicSVM execution only. Signing and network time are separate.'
+    : `From operator signing to rollup confirmation. ${confirmedWithinBeat} of ${count} took less than one ${BEAT} ms beat.`;
+  return `<section class="receipt-timing">
+    <h3>${count} signed ${count === 1 ? 'tap' : 'taps'} · ${vm ? 'MagicSVM' : 'MagicBlock ER'}</h3>
+    ${pair([line('Median', ms(median)), line('95th percentile', ms(p95)), line('Slowest', ms(worst))], 'plain')}
+    <p class="hint">${detail}</p>
+  </section>`;
+}
+
 export function receiptPanel(room, envelope, checks, result, back) {
   const { signature: id, payload: p } = envelope;
   const attrId = attr('receipt', id);
@@ -168,6 +186,7 @@ export function receiptPanel(room, envelope, checks, result, back) {
     <div class="signature-result"><span>${icon('secure', 28)}</span>
       <div><b>Signatures verified</b><small>${checksCopy}${checks.sale ? ' The price and each balance change also match.' : ''}</small></div>
     </div>
+    ${tapReport(p, checks.notes)}
     ${pair(stats)}
     ${
       checks.sale

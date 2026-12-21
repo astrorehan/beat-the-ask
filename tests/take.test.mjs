@@ -82,9 +82,27 @@ test('8-note rehearsal is independent of the live listing and cannot alter a rec
   for (let i = 0; i < 8; i++) take.localStrike(i, r.lanes[i], i * 500 - 30);
   assert.equal(take.status().perfect, 8);
   assert.equal(take.status().points, 16);
+  assert.deepEqual(take.tapTransactions, []);
   assert.equal(take.acceptsIndex(8 * BEAT), -1);
   assert.equal(r.run.attempted, 0);
   assert.equal(new Take(r, { watch: true }).acceptsIndex(20), -1);
+});
+test('a repeated tap event, stale reply or state refresh cannot add a timing sample', () => {
+  const r = record();
+  const take = new Take(r);
+  const first = note(r.run, 0, 0);
+  const both = note(first, 1, 91);
+  const tx = { signature: 'first', runtimeMs: 0.25 };
+  take.merge(first, tx);
+  take.merge(first, tx);
+  take.merge(r.run, { signature: 'stale' });
+  take.merge({ ...both, startsAt: 0 }, { signature: 'other turn' });
+  assert.deepEqual(take.tapTransactions, [tx]);
+  assert.equal(take.latestTap, tx);
+  take.merge(both);
+  assert.equal(take.status().signed, 2);
+  assert.equal(take.latestTap, undefined);
+  assert.deepEqual(take.tapTransactions, [tx]);
 });
 test('pass, private price and helper credit are distinct, including self-assist and short wallets', () => {
   const r = record();

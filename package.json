@@ -52,7 +52,8 @@
     "arcade": "node scripts/arcade.mjs",
     "test:arcade": "node --test tests/arcade.mjs",
     "test:showroom": "node --test tests/showroom.mjs",
-    "test:hosted": "node --test tests/hosted.mjs"
+    "test:hosted": "node --test tests/hosted.mjs",
+    "test:site": "node --test tests/site.mjs"
   },
   "dependencies": {
     "@magicblock-labs/ephemeral-rollups-sdk": "0.18.2",

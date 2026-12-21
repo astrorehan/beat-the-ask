@@ -22,11 +22,12 @@ One SPL unit sits in escrow. Its owner can withdraw it to a guest wallet, transf
 
 ## A one-minute walkthrough
 
-1. **0–10 seconds.** Open **/demo/** on the mounted shop or the extracted **index.html**. Click **Hear 96 → 86 cr**. Choose **Players only**. Let the first four seconds play. “The buyer played the piano. Hear the guitar? That player walked away. They just saved the buyer ten credits.”
-2. **10–23 seconds.** Switch between **If solo** and **Duet sale**. “Same buyer, same notes. They would pay 96 on their own. The actual sale was 86. The first player earned one and the seller got 85.” Select **Full song · 2:08** and jump to **1:36 Duet**.
-3. **23–40 seconds.** Close the full song and expand **158 signatures checked offline**. Choose **Inspect slowest**. “MagicBlock graded 64 signed attempts in this scripted devnet run. Even this 309 ms response arrived within a beat. The player's timing is the separate 15 ms number.” Close the inspector and show **Record delegation** and **Sale commit**.
-4. **40–55 seconds.** Go back to the demo's ownership section. Select **Withdraw**, **Send**, **Return** and **Resell**. “Follow this mint on Solana devnet. The buyer sent it to the guitarist, who put it back on sale. It sold for 120. Listen to the same two parts.”
-5. **55–60 seconds.** On the mounted demo, choose **Play for less**. “Would you buy or leave your part for the next player?” Hand over the keyboard. With only the ZIP, choose **Practice · 86 cr** and ask the judge to beat the buyer.
+1. **0–10 seconds.** Open the [public demo](https://beat-the-ask.vercel.app/?lang=en), the shop's **/demo/** page or the extracted **index.html**. Select **EN**. Click **Hear 96 → 86 cr**. Choose **Players only**. Let the first four seconds play. “The buyer played the piano. Hear the guitar? That player walked away. They just saved the buyer ten credits.”
+2. **10–20 seconds.** Switch between **If solo** and **Duet sale**. “Same buyer, same notes. They would pay 96 on their own. The actual sale was 86. The first player earned one and the seller got 85.”
+3. **20–34 seconds.** Press **Esc** and select **MagicBlock devnet** above the play button. Point to **One beat**. “Two scripted players signed 64 taps on devnet. For all 64, MagicBlock confirmation took less than one 500 millisecond beat. The operator measured a median of 36.93 milliseconds.”
+4. **34–46 seconds.** Choose **Inspect tap**, then **Play from here**. “This K was 15 milliseconds late and scored two points. Confirmation took almost 309 milliseconds, the longest in the run. Watch the offer drop.”
+5. **46–55 seconds.** Go back and choose **Follow the token** above the chart. Select **Withdraw**, **Send**, **Return**, **List** and **Resell**. “Follow this token on Solana devnet. The guitarist received it and sold it back for 120. Same duet.”
+6. **55–60 seconds.** On the public demo, choose **Multiplayer shop**, then **Play for less**. On the shop's **/demo/** page, choose **Play for less** directly. “Would you buy or leave your part for the next player?” Hand over the keyboard. With only the ZIP, choose **Practice · 86 cr** and ask the judge to beat the buyer.
 
 Use test credits throughout. If short on time, stop after the first switch and hand over the keyboard. [Measurements and limits](EVIDENCE.md) give the exact definitions and sample sizes.
 

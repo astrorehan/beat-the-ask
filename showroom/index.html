@@ -113,11 +113,16 @@
           </div>
           <h1 id="headline" data-i="Main untuk menawar.">Play the price down.</h1>
           <p
-            data-i="32 harga SOL jadi melodi 16 detik. Beli piringannya atau tinggalkan harga lebih rendah dan bagian gitar untuk pemain berikutnya."
+            data-i="32 harga SOL jadi melodi 16 detik. Beli piringannya atau beri pemain berikutnya diskon dan bagian gitarmu."
           >
             32 SOL prices make a 16-second melody. Buy the record or leave a lower price and your
             guitar part for the next player.
           </p>
+          <a class="rollup-link" href="#devnet">
+            <span>__MAGIC__ MagicBlock devnet</span>
+            <span id="rollup-median"></span>
+            <svg aria-hidden="true"><use href="#arrow" /></svg>
+          </a>
           <div class="actions">
             <button
               type="button"
@@ -266,7 +271,9 @@
               ><span data-i="Lagu lengkap · 2:08">Full song · 2:08</span></a
             >
           </div>
-          <a id="deal-proof" href="record/Afterglow-Devnet.html#proof"></a>
+          <a id="deal-proof" href="record/Afterglow-Devnet.html#proof">
+            <b id="deal-speed"></b><span id="deal-receipts"></span>
+          </a>
         </div>
       </dialog>
       <dialog id="one-note" aria-labelledby="note-title" aria-describedby="note-story">
@@ -461,16 +468,53 @@
             <h2 id="devnet-title" data-i="Dua penjualan di Solana devnet">
               Two sales on Solana devnet
             </h2>
-            <p
-              data-i="64 ketukan bertanda tangan dari dua pemain otomatis, tanpa biaya jaringan untuk ketukan di rollup. Solana mencatat penjualan awal 86 kredit uji dan penjualan kembali 120 kredit."
-            >
-              MagicBlock graded 64 signed taps from two scripted guests with no network fees on those
-              taps. Solana recorded both the 86-credit sale and the 120-credit resale.
+            <p>
+              <span
+                data-i="Dua pemain otomatis masing-masing menandatangani 32 ketukan. MagicBlock menilai setiap ketukan."
+                >Two scripted guests each signed 32 taps. MagicBlock graded each tap.</span
+              >
+              <a
+                id="follow-token"
+                href="#ownership"
+                data-i="Ikuti token · Terjual 86, dijual lagi 120 kredit uji ↓"
+                >Follow the token · Sold for 86, resold for 120 test credits ↓</a
+              >
             </p>
           </div>
           <a id="public-record" href="record/Afterglow-Devnet.html" class="btn">
             <span data-i="Putar ulang · 86 cr">Replay · 86 cr</span>
             <svg aria-hidden="true"><use href="#arrow" /></svg>
+          </a>
+          <a class="rollup-report" href="record/Afterglow-Devnet.html#proof">
+            <div class="rollup-result">
+              <span>MagicBlock Asia · Ephemeral Rollup</span>
+              <b id="rollup-count"></b>
+              <span id="rollup-fees"></span>
+            </div>
+            <dl class="rollup-chart">
+              <div data-time="median">
+                <dt>Median</dt>
+                <dd></dd>
+              </div>
+              <div data-time="p95">
+                <dt data-i="Persentil ke-95">95th percentile</dt>
+                <dd></dd>
+              </div>
+              <div data-time="worst">
+                <dt data-i="Terlama">Slowest</dt>
+                <dd></dd>
+              </div>
+              <div data-time="beat">
+                <dt data-i="Satu ketukan">One beat</dt>
+                <dd></dd>
+              </div>
+            </dl>
+            <small
+              data-i="Waktu dari tanda tangan operator hingga konfirmasi rollup. Waktu ini tidak mencakup koneksi pemain atau finalitas Solana. Biaya transaksi dasar Solana terpisah."
+              >Times run from operator signing to rollup confirmation. They exclude the player’s
+              connection and Solana finality. Solana charges separate base fees.</small
+            >
+            <strong data-i="Lihat semua ketukan ↗">View all taps ↗</strong>
           </a>
           <a id="tap-trail" href="record/Afterglow-Devnet.html#slowest">
             <span

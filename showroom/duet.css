@@ -366,7 +366,8 @@ body:has(#deal[open]) {
   font-size: 0.94rem;
 }
 #deal-proof {
-  display: block;
+  display: grid;
+  gap: 3px;
   width: fit-content;
   margin: 14px auto 0;
   padding: 5px 0;
@@ -374,7 +375,14 @@ body:has(#deal[open]) {
   font-size: 0.82rem;
   color: #a8d4ff;
 }
-#deal-proof:hover {
+#deal-speed {
+  color: #a7f1d3;
+  font-size: 1.06em;
+  font-weight: 620;
+  min-height: 1.45em;
+  text-wrap: balance;
+}
+#deal-proof:hover span {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
@@ -483,6 +491,7 @@ body:has(#deal[open]) {
   }
   #deal-proof {
     margin-top: 5px;
+    padding-block: 2px;
     font-size: 12px;
   }
 }

@@ -4,13 +4,29 @@
 
 ## Coba dalam satu menit
 
-1. Buka [demo bahasa Indonesia](https://beat-the-ask.vercel.app/?lang=id). Untuk bermain tanpa internet, ekstrak **Beat-the-Ask.zip**, buka **index.html**, lalu pilih **ID**. Tekan **Dengar 96 → 86 cr**. Dengarkan piano pembeli selama empat detik, lalu gitar pemain pertama. Pilih **Pemain saja** untuk mematikan musik pengiring. Ganti antara **Jika solo** dan **Harga duet** tanpa mengubah ketukannya.
-2. Tekan **Lagu lengkap · 2:08**. Di pemutar, lompat ke **1:36 Duet**. Matikan baris **Guitar** untuk mendengar pembeli bermain sendiri. Aktifkan lagi dan simpan dengan **Save WAV**. Harga solo 96 kredit adalah simulasi. Pembayaran sebenarnya 86 kredit.
-3. Di ZIP pilih **Latihan · 86 cr** untuk melawan pembeli. Di demo yang terhubung ke toko, pilih **Main di toko** untuk membuka tawaran yang tersedia lalu tekan **Start · 16 sec**. Tekan D, F, J, K atau ketuk bentuknya saat mencapai garis putih. Hasil latihan tidak mengubah transaksi.
+Untuk merekam demo, ikuti [urutan layar dan narasi satu menit](REKAM.md).
+
+Buka [demo bahasa Indonesia](https://beat-the-ask.vercel.app/?lang=id). Untuk bermain tanpa internet, ekstrak **Beat-the-Ask.zip**, buka **Beat-the-Ask/index.html**, lalu pilih **ID**.
+
+1. Pilih **Dengar 96 → 86 cr**. Dengarkan piano pembeli. Gitar pemain pertama masuk pada detik keempat.
+2. Pilih **Pemain saja** untuk mematikan musik pengiring. Ganti antara **Jika solo** dan **Harga duet**. Pembeli akan membayar 96 kredit jika bermain sendiri. Dalam rekaman devnet, pembeli membayar 86 kredit uji. Penjual menerima 85 kredit dan pemain pertama menerima 1 kredit.
+3. Pilih **Lagu lengkap · 2:08**, lalu **1:36 Duet**. Matikan **Guitar** untuk mendengar pembeli bermain sendiri. Aktifkan lagi, lalu pilih **Save WAV** untuk menyimpan lagu.
+
+### Mulai bermain
+
+Kembali ke halaman utama demo. Pilih salah satu jalur berikut.
+
+| Tujuan | Langkah |
+| --- | --- |
+| Berlatih di situs atau dari ZIP | Pilih **Latihan · 86 cr**. Coba dapatkan harga di bawah 86 kredit. Latihan tidak mengubah transaksi. |
+| Bermain di toko publik | Pilih **Toko multipemain** atau buka [toko publik](https://beat-the-ask.astro.ai.id/). Pilih piringan yang masih dijual, lalu pilih **Play for less**. |
+| Bermain dari demo yang dipasang di toko lokal | Pilih **Main di toko**. Demo membuka tawaran yang tersedia. |
+
+Di layar persiapan, pilih **Start · 16 sec**. Tekan **D**, **F**, **J**, atau **K** saat bentuk yang sesuai mencapai garis putih. Di ponsel, ketuk tombol dengan bentuk yang sama.
 
 Demo tersedia dalam bahasa Indonesia dan Inggris. Antarmuka permainan dan pemutar berbahasa Inggris. Berkas HTML dapat berjalan tanpa internet. Tautan ke Solana Explorer membutuhkan koneksi.
 
-### Pilih jalur sesuai kebutuhan
+### Fitur lain dan pengaturan lokal
 
 | Tujuan | Cara mencoba |
 | --- | --- |
@@ -18,14 +34,14 @@ Demo tersedia dalam bahasa Indonesia dan Inggris. Antarmuka permainan dan pemuta
 | Menyambung dari perangkat lain | Pilih **Share my part**. Salin tautan atau kode, lalu tempel di **My takes → Open code**. Bisa juga kirim berkas asli dari **Save playable PNG** lalu buka lewat **My takes → Open PNG → Add part**. |
 | Memeriksa penjualan publik | Buka **Beat-the-Ask-Devnet.html**. **Replay · 32 sec** mengikuti kedua pemain. **Inspect** memperlihatkan tombol, nilai, tanda tangan dan slot MagicBlock. Di demo, **Periksa ketukan** langsung membuka K pada ketukan 22. Keterlambatan 15 ms menentukan nilai 2/2. Waktu 308,78 ms mengukur konfirmasi rollup dari sisi operator. **Beat 86 cr** membuka balapan latihan. |
 | Mencoba satu ketukan | Pilih **Coba satu nada** di demo, lalu tekan K pada hitungan keempat atau geser tombol. Penghematan 0,25 kredit berasal dari dua sesi lokal. |
-| Memakai toko | Dalam folder **Beat-the-Ask-source**, jalankan `npm ci` dengan Node.js 22.18+ lalu `npm start`. Buka [toko](http://127.0.0.1:4173/). Setelah instalasi, `BTA_OFFLINE=1 npm start` cukup untuk rekaman arsip. |
-| Memasang demo di toko | Dengan kedua ZIP diekstrak berdampingan, jalankan `BTA_DEMO=../Beat-the-Ask npm start` dari folder kode. Buka [demo Indonesia](http://127.0.0.1:4173/demo/?lang=id). |
+| Menjalankan toko lokal | Gunakan Linux atau macOS. Di Windows, gunakan WSL2 dengan Linux atau kontainer Linux. Dalam folder **Beat-the-Ask-source**, jalankan `npm ci` dengan Node.js 22.18+ lalu `npm start`. Buka [toko](http://127.0.0.1:4173/). Setelah instalasi, `BTA_OFFLINE=1 npm start` cukup untuk rekaman arsip. |
+| Memasang demo di toko | Dengan kedua ZIP diekstrak berdampingan, jalankan `BTA_DEMO=../Beat-the-Ask npm start` dari folder kode. Buka [demo Indonesia](http://127.0.0.1:4173/demo/?lang=id), lalu pilih **Main di toko**. |
 | Saat toko kehabisan stok | **Practice solo** membuka latihan solo. **Play 16s duet** membuka bagian kedua Afterglow dari 108 kredit. Keduanya tetap bisa dimainkan tanpa memesan piringan. |
 
 ## Main di toko lokal
 
 - Pilih **Play 16s duet** untuk langsung mengisi bagian piano Afterglow. Setelah selesai, dengarkan kapan gitar pemain pertama masuk dan lihat selisih harga. Latihan ini tetap tersedia saat stok habis.
-- Di panel **SOL / USD**, tunggu 32 harga baru lalu tekan **Press & play**. Selama tiga menit, semua tamu di toko yang sama memainkan satu piringan. **Offers** menampilkan hingga tiga penawaran terbaik beserta bukti tiap giliran. Satu pembelian menutup penawaran awal. Jika aliran harga terputus, pembuatan sesi baru berhenti sampai harga kembali segar.
+- Di panel **SOL / USD**, tunggu 32 harga baru lalu tekan **Press & play**. Selama tiga menit, semua tamu di toko yang sama memainkan satu piringan. **Offers** menampilkan hingga tiga penawaran terbaik beserta bukti tiap giliran. Satu pembelian menutup penawaran awal. Jika aliran harga terputus, pembuatan sesi baru berhenti sampai toko menerima 32 harga baru. Jika penghitung tetap di nol, periksa koneksi dan sinkronkan jam komputer yang menjalankan toko.
 - Buka **Record story → Price history & contributors** untuk melihat harga transaksi dan membandingkan empat ketukan yang sama sebelum dan sesudah rekaman berubah. **Play settings** menampilkan perkiraan jeda input dan audio setelah bermain.
 - Untuk menguji MagicBlock di Linux x86-64, jalankan `npm run room -- --rehearse` dari kode sumber sesuai [panduan operator](RUNNING.md#one-edition-room). Buka [ruang latihan](http://127.0.0.1:4174/live.html), main dan teruskan diskon, lalu pindah ke Guest 2 dan beli. Dua validator berjalan lokal. Mode devnet publik perlu izin dan aktivasi terpisah dari terminal.
 
@@ -96,9 +112,11 @@ Jika aplikasi chat mengecilkan gambar, pilih **My takes → Open code → Read Q
 
 ## Bukti dan batas pengukuran
 
-Perintah `npm run evidence` memeriksa ulang enam duet dengan 384 ketukan yang berbeda, dua riwayat penjualan kembali, serta Daybreak. Pada duet devnet, median waktu dari tanda tangan operator ke konfirmasi rollup sebesar 36,93 ms, persentil ke-95 sebesar 99,16 ms dan waktu terlama 308,78 ms. Waktu ini belum mencakup koneksi pemain atau finalitas Solana. Pilih **Verifikasi di Solana → Inspect slowest** untuk membuka ketukan terlama.
+Perintah `npm run evidence` memeriksa ulang enam duet dengan 384 ketukan yang berbeda, dua riwayat penjualan kembali, serta Daybreak. Pilih **MagicBlock devnet** di halaman awal. Pada duet ini, 64 dari 64 konfirmasi memerlukan waktu kurang dari satu ketukan 500 ms. Median waktu dari tanda tangan operator ke konfirmasi rollup sebesar 36,93 ms. Persentil ke-95 sebesar 99,16 ms dan waktu terlama 308,78 ms. Angka ini tidak mencakup koneksi pemain atau finalitas Solana. Pilih **Periksa ketukan → Play from here** untuk mengikuti tombol, harga, dan waktu konfirmasi.
 
-Pada tiga uji lokal, balasan HTTP sengaja diputus setelah transaksi selesai. Toko memeriksa persetujuan yang sama dan hanya ada satu tagihan per pembelian. Jika bukti tidak cocok, pemain bisa memeriksa **My records** sebelum mencoba lagi. [Panduan bukti](EVIDENCE.md) mencatat pengukuran dan perintah uji. Tidak ada data dari pemain manusia dalam angka tersebut.
+Di toko biasa, **MagicSVM** mengukur waktu eksekusi lokal. Layar penawaran menampilkan median jika peramban menerima data lengkap selama giliran itu. Jika koneksi terputus, buka bukti transaksi setelah giliran selesai untuk melihat seluruh data.
+
+Pada empat uji lokal yang tercatat di [panduan bukti](EVIDENCE.md), penguji memutus balasan HTTP setelah transaksi selesai. Toko memeriksa persetujuan yang sama dan hanya ada satu tagihan per pembelian. Jika bukti tidak cocok, pemain bisa memeriksa **My records** sebelum mencoba lagi. Semua uji ini memakai pemain otomatis.
 
 ## Status untuk lomba
 

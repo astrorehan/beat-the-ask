@@ -10,6 +10,15 @@
 .stage-link:hover {
   text-decoration: underline;
 }
+.stage-link span {
+  color: #a7f1d3;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 990px) {
+  .stage-link span {
+    display: none;
+  }
+}
 .concert {
   max-width: 970px;
   padding-block: clamp(16px, 5vh, 65px);
@@ -65,6 +74,7 @@
 }
 .concert a.btn {
   color: white;
+  text-decoration: none;
 }
 .venue input {
   width: 100%;
@@ -81,12 +91,73 @@
 }
 .venue.standby {
   display: block;
-  max-width: 560px;
+  max-width: 625px;
   margin: auto;
+  padding: clamp(18px, 4dvh, 36px) clamp(14px, 4vw, 42px);
   text-align: center;
+  text-wrap: balance;
 }
 .standby :is(small, .life-actions) {
   justify-content: center;
+}
+.replay-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: space-around;
+  font-size: 14px;
+  color: #d6d1df;
+  padding-block: 16px;
+  border-block: 1px solid var(--rim);
+}
+.replay-stats dd {
+  margin-top: 5px;
+  color: #a7f1d3;
+  font-size: clamp(17px, 3.2vw, 23px);
+  font-weight: 680;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.replay-stats div:last-child dd {
+  color: #ffd498;
+}
+.standby [role='status'] {
+  padding-top: 16px;
+  border-top: 1px solid var(--rim);
+}
+@media (max-height: 800px) {
+  .concert:has(.standby) {
+    padding-block: 16px;
+  }
+  .venue.standby {
+    padding-block: 18px;
+  }
+  .standby h1 {
+    font-size: clamp(30px, 5vw, 44px);
+    margin-block: 12px;
+  }
+  .standby p {
+    margin-block: 10px;
+    font-size: 14px;
+  }
+  .standby .replay-stats {
+    padding-block: 12px;
+  }
+}
+@media (max-width: 420px) {
+  .replay-stats {
+    display: grid;
+    gap: 8px;
+    justify-content: stretch;
+  }
+  .replay-stats div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .replay-stats dd {
+    margin: 0;
+  }
 }
 .room-ledger {
   margin-top: 40px;

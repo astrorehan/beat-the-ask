@@ -9,7 +9,7 @@ import { setting } from './setting.js';
 import { celebrate, medal } from './celebrate.js';
 import { canCompare, canHearPass, partName, takeLabel } from './duet.js';
 
-export function playerPanel(room, r, watch = false, verdict = '', coaching = null) {
+export function playerPanel(room, r, watch = false, verdict = '', coaching = null, timing = null) {
   const results = review(r.run.notes),
     points = r.run.points;
   const heading = watch
@@ -51,12 +51,22 @@ export function playerPanel(room, r, watch = false, verdict = '', coaching = nul
       <div><b>${results.missed}</b><span>Miss</span></div>
       <div><b>${results.best}×</b><span><span class="best-word">Best </span>Combo</span></div>
     </div>
+    ${timing && !room.offline ? turnSummary(timing, room.state.cluster) : ''}
     <div class="auditions" role="group" aria-label="Preview each side">
       ${mixes.map((side) => one('audition', takeLabel(r, side, pass), 'play', 'outline', attr('mix', side))).join('')}
     </div>
     ${coachPanel(r, coaching)}
    </div>
  </div>`;
+}
+
+function turnSummary({ median, count, vm }, cluster) {
+  const engine = vm ? 'MagicSVM' : cluster === 'devnet' ? 'MagicBlock Asia' : 'Local MagicBlock ER';
+  const metric = vm ? 'VM execution' : 'rollup confirmation';
+  return `<div class="turn-timing">
+    <span>${engine} · ${count} ${count === 1 ? 'tap' : 'taps'}</span>
+    <span>Median ${metric} <b>${median.toFixed(vm ? 3 : 2)} ms</b></span>
+  </div>`;
 }
 
 function ticketRow(text, value, cls = '') {
@@ -150,13 +160,13 @@ function choices(room, r) {
      </div>
     </div>`;
 }
-function result(room, r, prefs, watch, coaching) {
+function result(room, r, prefs, watch, coaching, timing) {
   return `<div class="game-screen take-screen" style="${skin(r.artwork)}" data-state="${watch ? 'watch-offer' : 'offer'}">
     ${setting(r, 'stage-setting')}
     ${!watch && r.run.points >= 32 ? celebrate(r.run.points >= 58 ? 38 : 22) : ''}
     ${stageTop(room, r, prefs, watch ? 'watch' : 'offer')}
     <div class="result-layout" data-points="${r.run.points}">
-      ${playerPanel(room, r, watch, '', coaching)}
+      ${playerPanel(room, r, watch, '', coaching, timing)}
       <div class="ticket-column">
         ${timerRow(r, room.now())}
         ${receiptTicket(room, r, watch)}
@@ -172,8 +182,10 @@ function result(room, r, prefs, watch, coaching) {
     </div>
   </div>`;
 }
-export const offerView = (room, r, prefs, coaching) => result(room, r, prefs, false, coaching);
-export const watchView = (room, r, prefs) => result(room, r, prefs, true);
+export const offerView = (room, r, prefs, coaching, timing) =>
+  result(room, r, prefs, false, coaching, timing);
+export const watchView = (room, r, prefs, coaching, timing) =>
+  result(room, r, prefs, true, coaching, timing);
 
 export function handoffView(
   room,

@@ -66,7 +66,9 @@ def paths(globs):
             require(all(k not in file.name.lower() for k in ("keypair", ".env", ".sqlite", ".pem", ".log", "audition")),
                     "Unexpected filename " + str(rel))
             unique.add(rel)
-    return sorted(unique)
+    # WindowsPath sorts names without regard to case. Keep the same
+    # case-sensitive archive order on Windows and Linux.
+    return sorted(unique, key=lambda path: path.parts)
 
 
 def put(archive, name, blob):
@@ -102,7 +104,8 @@ def package(demo=False):
                         "Empty or private data in " + name)
                 manifest.append(sha256(raw) + "  " + name + "\n")
                 put(archive, folder + "/" + name, raw)
-            put(archive, folder + "/SHA256SUMS", "".join(manifest).encode())
+            checksums = "".join(manifest).encode("utf-8")
+            put(archive, folder + "/SHA256SUMS", checksums)
         with ZipFile(temp) as archive:
             require(archive.testzip() is None, "Damaged ZIP")
             require(len(archive.namelist()) == len(files) + 1, "Unexpected archive entries")
@@ -110,7 +113,8 @@ def package(demo=False):
         if demo:
             checks = ROOT / "showcase/SHA256SUMS"
             require(not checks.is_symlink(), "Unexpected manifest link")
-            checks.write_text("".join(manifest))
+            # Write the exact archived bytes, including LF on Windows.
+            checks.write_bytes(checksums)
     finally:
         temp.unlink(missing_ok=True)
     print(target.name, len(files), "files", target.stat().st_size, "bytes")

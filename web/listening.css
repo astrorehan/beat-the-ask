@@ -925,26 +925,78 @@
 }
 
 .proof-cue {
-  display: flex;
-  align-items: center;
-  justify-self: center;
-  gap: 8px;
-  margin-top: -13px;
-  border-radius: 10px;
-  font-size: 13.5px;
-  min-height: 36px;
+  display: grid;
+  gap: 6px;
+  margin-top: -7px;
+  padding: 10px 14px;
+  border-radius: 13px;
+  border: 1px solid #91e7c933;
+  background: linear-gradient(112deg, #14231f, #15161a);
+  font-size: 14px;
   color: #d8d4e2;
   font-weight: 530;
-  padding: 0 9px;
+  font-variant-numeric: tabular-nums;
 }
-.proof-cue span {
+.proof-caption,
+.proof-scale {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.proof-caption [data-proof-cue] {
+  margin-left: auto;
   color: #b9dbff;
   text-decoration: underline;
   text-underline-offset: 3px;
   text-decoration-color: #b9dbff77;
 }
 .proof-cue:hover {
-  background: #ffffff0e;
+  border-color: #91e7c98a;
+}
+.proof-scale {
+  gap: 12px;
+  color: #d0ddd9;
+  font-size: 13px;
+}
+.proof-scale b {
+  color: #a7f1d3;
+  font-size: 15px;
+  font-weight: 640;
+  min-width: 8.6em;
+  text-align: left;
+}
+.proof-scale i,
+.proof-budget i {
+  flex: 1;
+  display: block;
+  height: 7px;
+  border-radius: 2px;
+  background: linear-gradient(to right, #8deac4 var(--duration), #ffffff26 var(--duration));
+}
+.proof-budget {
+  display: grid;
+  gap: 5px;
+  margin-top: 10px;
+  color: #205741;
+  font-size: 13px;
+  font-weight: 610;
+  font-variant-numeric: tabular-nums;
+}
+.proof-budget i {
+  background: linear-gradient(to right, #227453 var(--duration), #21574129 var(--duration));
+}
+@container (max-width: 368px) {
+  .proof-cue {
+    font-size: 13px;
+    padding: 9px;
+  }
+  .proof-caption,
+  .proof-scale {
+    gap: 5px;
+  }
+  .proof-scale b {
+    font-size: 13.5px;
+  }
 }
 .tap-proof .panel-body {
   gap: 15px;
@@ -982,6 +1034,9 @@
   width: 100%;
   accent-color: var(--gold-light);
   min-height: 32px;
+}
+.proof-seek input:focus-visible {
+  outline-offset: -1px;
 }
 .proof-note {
   padding: 15px 17px;
@@ -1049,5 +1104,28 @@
   }
   .proof-note dl {
     font-size: 13px;
+  }
+}
+@media (max-height: 820px) {
+  .tap-proof .panel-head {
+    padding-block: 10px;
+    margin-bottom: 10px;
+    min-height: 0;
+  }
+  .tap-proof .panel-body {
+    gap: 10px;
+    padding-bottom: 14px;
+  }
+  .tap-proof .panel-body p {
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  .proof-note {
+    padding-block: 11px;
+  }
+  .proof-note dl {
+    gap: 5px;
+    padding-top: 7px;
+    margin-top: 7px;
   }
 }

@@ -23,6 +23,8 @@ test('tap latency uses both central observations, nearest-rank p95 and the true 
   assert.deepEqual(latencyStats([7]), { count: 1, median: 7, p95: 7, worst: 7 });
   for (const bad of [[], null, [null], [NaN], [-1], [Infinity], ['32'], [1, , 3]])
     assert.throws(() => latencyStats(bad));
+  for (const scale of [0, -1, 0.1, NaN, Infinity, '100'])
+    assert.throws(() => latencyStats([1], scale));
 });
 
 test('six signed duet sales reconcile across 432 replays, followed by a transfer and one direct resale', async () => {

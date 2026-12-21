@@ -1,11 +1,13 @@
-import { KEYS, credits } from '../shared/rules.js';
+import { BEAT, KEYS, credits } from '../shared/rules.js';
 import { action, esc, icon, magicIcon, pad, tool } from './ui.js';
 import { attr, one, panel } from './pieces.js';
 
 // Available only on the pinned devnet edition, after openEdition has checked
 // all three receipts. The base-layer commit is separate from each ER tap.
-export function tapProofView() {
-  return `${action('inspect-tap', magicIcon(19) + 'MagicBlock <span data-proof-cue>Inspect 64 taps</span>' + icon('right', 15), 'proof-cue', 'aria-haspopup="dialog" aria-controls="modal"')}
+export function tapProofView({ count, median }) {
+  const cue = `<span class="proof-caption">${magicIcon(19)}MagicBlock <span data-proof-cue>Inspect ${count} signed taps</span>${icon('right', 15)}</span>
+    <span class="proof-scale" data-median="${median}"><b></b><i aria-hidden="true"></i><span>${BEAT} ms beat</span></span>`;
+  return `${action('inspect-tap', cue, 'proof-cue', 'aria-haspopup="dialog" aria-controls="modal"')}
     <dialog id="modal" aria-labelledby="dialog-title">
       ${panel(
         'Signed tap',
@@ -20,7 +22,7 @@ export function tapProofView() {
           ${tool('tap-next', 'right', 'Next signed tap', 'round')}
         </div>
         <div class="proof-note" data-proof-note></div>
-        <p>MagicBlock Asia graded the tap using its adjusted timing. Operator time measures signing to rollup confirmation and excludes Solana finality.</p>
+        <p>MagicBlock Asia used the adjusted tap time for the score. Operator time runs from signing to rollup confirmation. It excludes the player’s connection and Solana finality.</p>
         <details class="tap-bytes">
           <summary>Transaction &amp; signatures</summary>
           <dl data-proof-ids></dl>
@@ -37,24 +39,31 @@ export function tapProofView() {
 export class TapProof {
   constructor(root, checked, links, roads) {
     this.cue = root.querySelector('[data-proof-cue]');
+    this.summary = this.cue.textContent;
+    this.scale = root.querySelector('.proof-scale');
     this.dialog = root.querySelector('#modal');
     this.range = this.dialog.querySelector('input');
     this.range.addEventListener('input', () => this.select(this.turn, this.range.valueAsNumber));
     this.lanes = checked.r.lanes;
-    this.sale = checked.r.sale;
     this.roads = roads;
     this.rows = {
       pass: checked.verified.get(links.backing),
       b: checked.verified.get(links.lead),
     };
+    // A later direct resale has no performance of its own. Keep the
+    // signed taps and payout on the purchase which recorded this duet.
+    this.sale = checked.story.sale;
   }
   follow(side, beat, idle) {
     this.cue.closest('button').hidden = side === 'jam' || side === 'friend';
     this.current = { side: side === 'pass' ? 'pass' : 'b', beat: idle ? 1 : beat || 1 };
-    this.cue.textContent =
-      !idle && beat && (side === 'pass' || side === 'b')
-        ? `Inspect ${side === 'pass' ? 'helper' : 'buyer'} tap ${pad(beat, 2)}`
-        : 'Inspect 64 signed taps';
+    const hit = !idle && beat && this.rows[side]?.check.beats[beat - 1];
+    this.cue.textContent = hit
+      ? `Inspect ${side === 'pass' ? 'helper' : 'buyer'} tap ${pad(beat, 2)}`
+      : this.summary;
+    const ms = hit ? hit.proof.rpcMs : Number(this.scale.dataset.median);
+    this.scale.querySelector('b').textContent = (hit ? 'Rollup ' : 'Median ') + ms.toFixed(2) + ' ms';
+    this.scale.style.setProperty('--duration', beatWidth(ms));
   }
   open(turn = this.current.side, beat = this.current.beat) {
     this.select(turn, beat);
@@ -91,7 +100,11 @@ export class TapProof {
       <dl>${measure('Target key', wanted)}${measure('Adjusted timing', timing)}
       ${measure('Offer', credits(previous) + ' → ' + credits(amount) + ' cr')}
       ${measure('Rollup slot', proof.slot)}
-      ${Number.isFinite(proof.rpcMs) ? measure('Operator time', proof.rpcMs + ' ms') : ''}</dl>
+      ${measure('Operator time', proof.rpcMs + ' ms')}</dl>
+      <div class="proof-budget" style="--duration:${beatWidth(proof.rpcMs)}">
+        <i aria-hidden="true"></i>
+        <span>${beatComparison(proof.rpcMs)}</span>
+      </div>
       <dl>${measure('Solana devnet · Whole sale', credits(this.sale.price) + ' cr')}
       ${measure('Seller + helper', credits(this.sale.price - this.sale.reward) + ' + ' + credits(this.sale.reward) + ' cr')}</dl>`;
     dialog.querySelector('[data-proof-ids]').innerHTML =
@@ -100,4 +113,11 @@ export class TapProof {
       measure('Guest signature on this tap', proof.guestSignature);
     dialog.querySelector('[data-do=receipt]').dataset.receipt = row.receipt.signature;
   }
+}
+
+const beatWidth = (ms) => Math.min(100, (ms / BEAT) * 100) + '%';
+function beatComparison(ms) {
+  const delta = Math.round(ms * 100) - BEAT * 100;
+  if (!delta) return `Exactly one ${BEAT} ms beat`;
+  return `${(Math.abs(delta) / 100).toFixed(2)} ms ${delta < 0 ? 'shorter' : 'longer'} than one ${BEAT} ms beat`;
 }

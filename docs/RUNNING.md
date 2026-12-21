@@ -8,7 +8,7 @@ Open the [demo](https://beat-the-ask.vercel.app/), [practice arcade](https://bea
 
 Vercel listens for pushes to `main` on [GitHub](https://github.com/astrorehan/beat-the-ask). Each push runs `npm ci --include=dev` and `npm run build:site`. The build regenerates the signed examples, audio files, demo and arcade. Vercel publishes only `dist/site`. Check the production deployment against the Git commit before sharing the site.
 
-To reproduce the site on Linux x86-64, run `npm ci`, `npx playwright install --with-deps chromium`, then `npm run build:site`. Serve `dist/site` at the root of the domain. The Vercel build uses bundled Chromium.
+To reproduce the site on Linux x86-64, run `npm ci`, `npx playwright install --with-deps chromium`, then `npm run build:site`. Run `npm run test:site` before other suites rebuild `dist`. Serve `dist/site` at the root of the domain. The Vercel build uses bundled Chromium.
 
 ## Production shop
 
@@ -40,7 +40,9 @@ Visit [the shop](http://127.0.0.1:4173/). Pressing a record or buying for the fi
 | `BTA_DEMO` | Unset | Optional path to an extracted demo folder. Serve the interactive comparison, arcade, signed examples and audio at `/demo/`. |
 | `BTA_ORIGIN` | Unset | An optional exact HTTPS website origin with no path. Keep it unset for localhost. |
 
-The local shop connects to the price stream only when a listener is present. Startup without an external connection works with dependencies installed. A warning about falling back to pure JavaScript bigint is expected if the optional native binding is absent. Some Node versions also warn that SQLite is experimental. A [SQLite exclusive transaction](https://www.sqlite.org/lang_transaction.html) protects the single journal writer, including across process crashes. No game data is written to the lock database.
+The local shop connects to the price stream only when a listener is present. Keep the shop open until it receives 32 synchronized price updates. If the counter stays at zero, check the network and synchronize the host clock. The [price reader](../server/feeds.mjs) rejects timestamps more than 350 ms ahead of the host clock or more than two seconds behind it.
+
+Startup without an external connection works with dependencies installed. A warning about falling back to pure JavaScript bigint is expected if the optional native binding is absent. Some Node versions also warn that SQLite is experimental. A [SQLite exclusive transaction](https://www.sqlite.org/lang_transaction.html) protects the single journal writer, including across process crashes. No game data is written to the lock database.
 
 The signing key in the browser belongs to its origin. Swapping between `localhost`, `127.0.0.1`, a different port or a different site may show another guest. To resume an existing room use its original browser origin and store directory. Back up the private volume as a unit after stopping the process. Never expose that directory or copy it into a release.
 
@@ -127,7 +129,7 @@ npm run test:validator
 npm run start:validator
 ```
 
-Use Linux x86-64 with curl and tar. The first run installs [Surfpool 1.11.0](https://github.com/solana-foundation/surfpool/releases/tag/v1.11.0) with a SHA-256 check and the [MagicBlock Ephemeral Validator](https://www.npmjs.com/package/@magicblock-labs/ephemeral-validator) 1.1.1 with a separate npm lockfile. These tools and their logs live under `.local/beat-the-ask/validator/`. Run one validator rehearsal at a time.
+Use Linux x86-64 with curl and tar. Ubuntu 24.04 passed the two-validator test. Debian 12 can run the shop, but its default glibc and libstdc++ are too old for MagicBlock Ephemeral Validator 1.1.1. The first run installs [Surfpool 1.11.0](https://github.com/solana-foundation/surfpool/releases/tag/v1.11.0) with a SHA-256 check and the [MagicBlock Ephemeral Validator](https://www.npmjs.com/package/@magicblock-labs/ephemeral-validator) 1.1.1 with a separate npm lockfile. These tools and their logs live under `.local/beat-the-ask/validator/`. Run one validator rehearsal at a time.
 
 This path starts disposable local processes, sets up the delegation program and SBF executable, and checks writes on both RPCs. It uses the archive with fresh guest and store identities. No previous store state is needed. `test:validator` takes about one minute on the reference machine and checks token and credit transfers as well as the duet. Press Ctrl+C to stop an interactive rehearsal.
 
@@ -141,7 +143,9 @@ For a lost response after settlement, run `npm run test:lost-sale`. To capture a
 
 ## One-edition room
 
-The default shop runs in MagicSVM. Its **Devnet room** link offers a recorded sale and unsigned practice when no room is open. The offline ZIP works without the shop and never activates a live ledger.
+The default shop runs in MagicSVM. Its **Devnet proof** link opens the recorded sale and unsigned practice when no room is open. The offline ZIP works without the shop and never activates a live ledger.
+
+During a signed turn, the game shows the latest tap time. The offer shows the median when the browser received the whole turn. After a reconnect, open the signed receipt for the complete sample. **MagicSVM** measures local execution. **MagicBlock ER** measures the operator's time from signing to rollup confirmation. A rehearsal uses local validators. The devnet replay always shows the original recorded times.
 
 Run `npm run room -- --rehearse` with the Linux prerequisites above. Visit [Instant Play](http://127.0.0.1:4174/) and [ER rehearsal](http://127.0.0.1:4174/live.html) on the same loopback origin. Instant Play persists in a separate directory, by default `.local/beat-the-ask/guest-room/`. The ER rehearsal uses a fresh pair of local validators, a new Afterglow mint and independent guest keys. Closing the process discards the rehearsal. The room allows two guest addresses, four starts and one purchase with a confirmed tap. Try passing a discount and switching guests. Open the transaction trail for the delegation, operator confirmation times, signed inputs and base commit. Local receipts have no public Explorer link. Run `npm run test:room` with Chromium for an automated two-player rehearsal.
 
@@ -190,6 +194,7 @@ Run them separately on an otherwise idle machine. Browser tests use throwaway st
 | `npm run pitch` | Generates the two single-page A4 pitch PDFs in `release/` with Playwright Chromium. Pass `-- path/to/folder` to save them elsewhere. |
 | `npm run test:showroom` | Opens the kit from disk. Tests both languages, keyboard and touch controls, all four mixes, verification, replay, import and challenge without network access. |
 | `npm run test:hosted` | Opens the same kit via the optional HTTP mount and follows the path into the shop. |
+| `npm run test:site` | Tests both languages in the static build at five screen sizes. Checks the paths to the sale, signed taps and practice without contacting the public shop. Set `BTA_SITE` to test another build directory. |
 | `npm run inspect -- <file> [operator]` | Reads a signed player, original signed PNG, edition or ownership JSON and replays the local or pinned devnet receipts. |
 | `npm run compare` | Verifies six receipts from two signed sales, checks all 64 key choices and finds the changed grade at beat 16. |
 | `npm run verify -- <receipt.json> [operator]` | Checks one local receipt or a pinned devnet receipt, including the SBF replay. |

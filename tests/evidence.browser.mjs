@@ -66,5 +66,10 @@ test('the devnet ledger links the longest confirmation and a keyboard-selected b
   await inspector.locator('[data-do=hear-tap]').click();
   await p.locator('[data-side=pass][aria-pressed=true]').waitFor();
   await p.waitForFunction(() => document.querySelector('#seek').valueAsNumber >= 10.5);
+  await p.locator('.copy-toggle:focus').waitFor();
+  for (const selector of ['.copy-toggle', '.replay-taps', '.proof-cue']) {
+    const box = await p.locator(selector).boundingBox();
+    assert.ok(box.y >= 0 && box.y + box.height <= p.viewportSize().height, selector);
+  }
   assert.equal(shop.state().eventId, initial);
 });

@@ -7,6 +7,7 @@ import { oneNote } from './beat.js';
 import { Deck } from '../audio/playback.js';
 import { hearDuet } from './duet.js';
 import { loadPackedArt } from '../web/packed-art.js';
+import { BEAT } from '../shared/rules.js';
 
 (() => {
   'use strict';
@@ -59,15 +60,39 @@ import { loadPackedArt } from '../web/packed-art.js';
       }) + ' cr'
     );
   }
-  function receipt() {
+  function devnetReport() {
+    const { timings, confirmedWithinBeat, feesLamports } = data.rollup;
+    const ms = (value) => value.toFixed(2).replace('.', en('.', ',')) + ' ms';
+    text(
+      '#rollup-median',
+      en(ms(timings.median) + ' median confirmation', 'Median konfirmasi ' + ms(timings.median)),
+    );
+    text(
+      '#rollup-count',
+      confirmedWithinBeat +
+        '/' +
+        timings.count +
+        en(' confirmations under ', ' konfirmasi di bawah ') +
+        BEAT +
+        ' ms',
+    );
+    text(
+      '#rollup-fees',
+      en('Total tap fees · ', 'Total biaya ketukan · ') + feesLamports + en(' lamports', ' lamport'),
+    );
+    for (const row of all('.rollup-chart [data-time]')) {
+      const beat = row.dataset.time === 'beat';
+      const value = beat ? BEAT : timings[row.dataset.time];
+      row.querySelector('dd').textContent = beat ? BEAT + ' ms' : ms(value);
+      row.style.setProperty('--duration', Math.min(100, (value / BEAT) * 100) + '%');
+    }
     const { beat, lane, offset, points, rpcMs, seller, helper } = data.tap;
     text('#tap-who', en('Helper · Beat ', 'Pemain pertama · Ketukan ') + beat + ' · ' + lane);
     text('#tap-grade', (offset > 0 ? '+' : '') + offset + ' ms · ' + points + '/2');
-    text(
-      '#tap-rollup',
-      rpcMs.toFixed(2).replace('.', en('.', ',')) + en(' ms · Slowest', ' ms · Terlama'),
-    );
+    text('#tap-rollup', ms(rpcMs) + en(' · Slowest', ' · Terlama'));
     text('#tap-split', price(seller) + ' + ' + price(helper));
+  }
+  function receipt() {
     mark('take', take);
     const row = data[take];
     const first = take === 'first';
@@ -116,12 +141,21 @@ import { loadPackedArt } from '../web/packed-art.js';
     for (const [el, english, ind] of labels) el.textContent = en(english, ind);
     for (const [el, english, ind] of attributes) say(el, en(english, ind));
     mark('lang', language);
+    devnetReport();
     receipt();
     room.translate();
     trace.refresh();
     token.refresh();
   }
-  for (const el of all('[data-lang]')) el.addEventListener('click', () => show(el.dataset.lang));
+  for (const el of all('[data-lang]'))
+    el.addEventListener('click', () => {
+      show(el.dataset.lang);
+      // Keep the chosen language on Back from a receipt, even if the
+      // browser discards the page. Keep the current section and other options.
+      const url = new URL(location.href);
+      url.searchParams.set('lang', language);
+      history.replaceState(history.state, '', url);
+    });
   const wanted = new URLSearchParams(location.search).get('lang');
   show(['en', 'id'].includes(wanted) ? wanted : navigator.language.split('-')[0]);
   note.followLink();

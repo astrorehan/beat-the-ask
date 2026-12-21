@@ -19,7 +19,8 @@ import {
   quote,
   action,
 } from './ui.js';
-import { credits } from '../shared/rules.js';
+import { BEAT, credits } from '../shared/rules.js';
+import { turnTimings } from '../shared/metrics.js';
 import { checkReceipt } from './check-receipt.js';
 import { toggleScreen } from './fullscreen.js';
 
@@ -70,10 +71,21 @@ $('#main').className = 'concert wrap';
 const back = `<a class="life-link" href="/">Instant Play</a><a class="life-link" href="/devnet.html?take=resale">Recorded devnet sale ↗</a>`;
 function unavailable(err) {
   const missing = err.code === 'Missing';
-  $('#main').innerHTML =
-    `<div class="venue standby"><small>${magicIcon(24)} MAGICBLOCK / SOLANA</small><h1>Live Devnet</h1>
- <p role="status">${missing ? 'No live room is open. A separate room operator must enable devnet before players can sign public taps.' : 'Unable to connect to a verified room. Check the host and try again.'}</p>
- <a class="btn primary" href="/arcade.html#duet">Play a 16-second duet</a><div class="life-actions">${back}</div></div>`;
+  const { timings, confirmedWithinBeat, feesLamports } = __DEVNET_REPORT__;
+  $('#main').innerHTML = `<section class="venue standby">
+ <small>${magicIcon(24)} MagicBlock Asia · Solana devnet</small>
+ <h1>${timings.count} signed taps</h1>
+ <p>Two scripted guests played Afterglow. For ${confirmedWithinBeat} of ${timings.count} taps, confirmation took less than one ${BEAT} ms beat.</p>
+ <dl class="replay-stats">
+   <div><dt>Median</dt><dd>${timings.median.toFixed(2)} ms</dd></div>
+   <div><dt>95th percentile</dt><dd>${timings.p95.toFixed(2)} ms</dd></div>
+   <div><dt>Slowest</dt><dd>${timings.worst.toFixed(2)} ms</dd></div>
+ </dl>
+ <p>From operator signing to rollup confirmation. This excludes the player’s connection and Solana finality. These taps cost ${feesLamports} lamports. Solana base fees are separate.</p>
+ <a class="btn primary" href="/devnet.html">${icon('play', 18)} Replay the devnet sale</a>
+ <div class="life-actions"><a class="life-link" href="/devnet.html#proof">Check all taps</a><a class="life-link" href="/devnet.html#slowest">Inspect the slowest tap</a></div>
+ <p role="status">${missing ? 'No live room is open. You can practice without signing.' : 'Unable to connect to a verified room. Check the host and try again.'}</p>
+ <a class="btn outline" href="/arcade.html#duet">Play a 16-second duet</a></section>`;
 }
 let listening;
 function stopReplay() {
@@ -128,8 +140,9 @@ async function evidence(id, container) {
     if (p.mint !== room.record(1).mint || !checked.baseCommits) throw Error();
     const base = p.settlement.observedBase.signature;
     const taps = checked.beats;
-    const ms = taps.map((b) => b.proof.rpcMs).filter(Number.isFinite);
-    container.innerHTML = `<div class="room-proof"><b>${checked.signatures} signatures checked</b> · ${taps.length} taps${ms.length ? ' · peak ' + Math.max(...ms) + ' ms' : ''}</div>
+    const times = turnTimings(p.cluster, p.taps, taps.length);
+    container.innerHTML = `<div class="room-proof"><b>${checked.signatures} signatures checked</b> · ${taps.length} taps</div>
+ ${times ? `<p class="room-timing">MagicBlock · Median ${times.median.toFixed(2)} ms · Slowest ${times.worst.toFixed(2)} ms · ${times.confirmedWithinBeat}/${times.count} under ${BEAT} ms</p>` : ''}
  ${checked.sale ? `<p>Seller ${credits(checked.sale.quote.seller)} cr · Helper ${credits(checked.sale.quote.helper)} cr</p><button class="btn outline" data-do="replay-sale" aria-pressed="false" data-receipt="${esc(id)}">Hear the record</button>` : ''}
  <div class="life-actions">${explorer('tx', p.recordDelegation.signature, 'Delegation')}${explorer('tx', base, 'Solana commit')}<a download href="/concert/api/receipts/${encodeURIComponent(id)}">Receipt JSON ↓</a></div>
  ${taps.length ? `<details><summary>Inspect confirmed taps</summary><ol>${taps.map((b) => `<li>#${b.beat} · ${b.lane} · ${b.points}/2 · ${Number.isFinite(b.proof.rpcMs) ? b.proof.rpcMs + ' ms' : 'No RPC timing'}<code>ER · ${esc(b.proof.transaction)}</code><code>Guest · ${esc(b.proof.guestSignature)}</code></li>`).join('')}</ol></details>` : ''}`;

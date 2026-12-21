@@ -1,5 +1,6 @@
 import { BeatComparison, reviewRound } from './coach.js';
 import { BEAT, HOLD, pointsOf, encodeStrike } from '../shared/rules.js';
+import { turnTimings } from '../shared/metrics.js';
 import { soundData } from '../audio/score.js';
 import { mixStart, takeLabel, takeMix } from './duet.js';
 import { position } from '../audio/playback.js';
@@ -333,7 +334,7 @@ export class Game {
     }
     this.accept({ serial: r.serial, revision: r.revision, run: r.run });
   }
-  accept({ serial, revision, run }) {
+  accept({ serial, revision, run, tx }) {
     const take = this.take;
     if (
       !take ||
@@ -343,7 +344,7 @@ export class Game {
       !running.has(this.phase)
     )
       return;
-    this.reflect(take.merge(run));
+    this.reflect(take.merge(run, tx));
   }
   reflect(updates) {
     const { take, board } = this;
@@ -598,7 +599,12 @@ export class Game {
           actor: this.room.actor,
           operator: this.room.state.operator,
         });
-    this.stage.innerHTML = render(this.room, r, this.prefs, this.coaching);
+    const timing = turnTimings(
+      this.room.state.cluster,
+      this.take.tapTransactions,
+      this.take.status().signed,
+    );
+    this.stage.innerHTML = render(this.room, r, this.prefs, this.coaching, timing);
     this.stage.scrollTop = 0;
     this.stage.focus({ preventScroll: true });
     if (r.run.points && !this.observing) this.deck.chime();

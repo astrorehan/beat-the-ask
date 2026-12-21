@@ -14,6 +14,8 @@ Built for [Solana Blitz v11](https://luma.com/9psgd8hp). **[Deployed on Solana d
 
 Open the [interactive demo](https://beat-the-ask.vercel.app/) in your browser. For offline play, extract **Beat-the-Ask.zip** and open **index.html** on desktop. The demo works offline in English and Indonesian. No account, installation or wallet is needed.
 
+[One-minute walkthrough](docs/PITCH.md#a-one-minute-walkthrough) · [Panduan rekaman satu menit](docs/REKAM.md)
+
 1. **Select Hear 96 → 86 cr.** The piano is the buyer's signed performance. Four seconds in, the first player's guitar joins. Choose **Players only** to cut the band. Switch between the two prices to hear the same piano with and without the guitar. The buyer would have paid **96** alone. The duet sold for **86**. The seller received **85** and the helper **1**.
 2. **Take the buyer's seat.** Choose **Practice · 86 cr**. Hit D, F, J and K when the matching shapes cross the white line, or tap the pads on a phone. A lower offer wins. This practice race leaves the purchase intact.
 3. **Keep the music.** Choose **Full song · 2:08**. Jump to **1:36 Duet**, switch each musician on or off, then save the mix as a stereo WAV. After your own round, **Hear my duet** jumps straight to your part.
@@ -25,7 +27,7 @@ Open the [interactive demo](https://beat-the-ask.vercel.app/) in your browser. F
 
 ## Two public sales on one mint
 
-Choose **Inspect tap** under **Two sales on Solana devnet** in the demo to go straight to the slowest confirmation.
+Select **MagicBlock devnet** in the demo. The chart compares the median, 95th percentile and slowest confirmation with one beat. Choose **Inspect tap** to see the slowest confirmation. Select **Play from here** to follow the key, offer and confirmation time together.
 
 **Beat-the-Ask-Devnet.html** replays the [actual scripted test sale](docs/DEVNET.md) on Solana devnet and MagicBlock Asia. Choose **Replay · 32 sec** to see both turns or **Inspect** to hear a selected tap and see the signatures. Under **158 signatures checked offline**, select the slowest bar. The helper's K on beat 22 still scored 2/2.
 
@@ -153,7 +155,7 @@ The default shop uses MagicSVM. For a separate local Solana RPC and MagicBlock E
 
 ## Tests and limits
 
-The source suite includes **123 Node tests**, **four Rust tests** and **45 Chromium tests** plus a separate [two-validator room rehearsal](tests/room.mjs). The [accessibility suite](tests/a11y.mjs) scans **42 views**. Automated checks cover part of the experience. Keyboard, contrast and assistive technology still need manual review.
+The source suite includes **126 Node tests**, **four Rust tests** and **45 Chromium tests** plus a separate [two-validator room rehearsal](tests/room.mjs). The [accessibility suite](tests/a11y.mjs) scans **42 views**. Automated checks cover part of the experience. Keyboard, contrast and assistive technology still need manual review.
 
 The [quote test](tests/quotes.test.mjs) checks 8,433,100 gap, score and eligibility combinations plus eight payouts in the compiled program. [Chart tests](tests/custom-cut.test.mjs) cover 1,200 generated series. [One More Beat](tests/coach.test.mjs) checks 4,225 score pairs. [The validator test](tests/validator.mjs) also follows the receipt links back from resale to the original press. [Browser tests](tests/) cover two guests, timing, exports, transfers, keyboard and touch. [Full test commands](docs/RUNNING.md#inspect-build-and-test).
 

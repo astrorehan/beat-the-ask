@@ -55,6 +55,7 @@ export class Take {
     this.pending = new Set();
     this.shown = new Set();
     this.failed = new Set();
+    this.tapTransactions = [];
     this.codes = Array(this.count).fill(null);
     // Local feedback is ephemeral. A missed strike is encoded as zero and
     // the signed recording cannot distinguish a wrong key from bad timing.
@@ -121,7 +122,7 @@ export class Take {
     }));
     return { practice: true, done, advice, checks };
   }
-  merge(run) {
+  merge(run, tx) {
     if (
       !run ||
       run.player !== this.run.player ||
@@ -141,6 +142,12 @@ export class Take {
       this.shown.add(index);
       this.codes[index] = code;
       updates.push({ index, code, delta: strikeDelta(code), grade: pointsOf(code) });
+    }
+    // A tap can arrive from both the event stream and its HTTP reply.
+    // Only a new accepted state can add an observation to this turn.
+    if (updates.length && !this.practice) {
+      this.latestTap = tx;
+      if (tx) this.tapTransactions.push(tx);
     }
     return updates;
   }

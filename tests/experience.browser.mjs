@@ -198,8 +198,30 @@ test('buyer-only comparison retains the playhead and the devnet inspector expose
   }
   assert.equal(await mix('buyer').locator('b').innerText(), '96 cr');
   assert.equal(await mix('b').locator('b').innerText(), '86 cr');
+  for (const [side, id] of [
+    ['pass', edition.links.backing],
+    ['b', edition.links.lead],
+  ]) {
+    await mix(side).click();
+    const displayed = await seek.evaluate((slider) =>
+      Array.from({ length: 32 }, (_, i) => {
+        slider.value = i * 0.5 + 0.1;
+        slider.dispatchEvent(new Event('input'));
+        const scale = document.querySelector('.proof-scale');
+        return [
+          scale.querySelector('b').textContent,
+          parseFloat(scale.style.getPropertyValue('--duration')),
+        ];
+      }),
+    );
+    for (const [i, { proof }] of checked.verified.get(id).check.beats.entries()) {
+      assert.equal(displayed[i][0], 'Rollup ' + proof.rpcMs.toFixed(2) + ' ms');
+      assert.ok(Math.abs(displayed[i][1] - proof.rpcMs / 5) < 0.001);
+    }
+  }
   await mix('buyer').click();
   await seek.fill('15.75');
+  assert.equal(await p.locator('.proof-scale b').innerText(), 'Median 36.93 ms');
   assert.match(await p.locator('[data-play-price]').innerText(), /What if solo/);
   assert.match(await p.locator('[data-play-price] strong').innerText(), /96 cr/);
   assert.match(await p.locator('.story-paid').innerText(), /86 cr/);

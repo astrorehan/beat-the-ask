@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import { setTimeout as delay } from 'node:timers/promises';
 import { openStore, click, modal, dialogClick, title, closeDialog } from './browser.mjs';
 import { price, BEAT, KEYS, GIFT, review, credits, strikeDelta } from '../shared/rules.js';
+import { turnTimings } from '../shared/metrics.js';
 import { verifyReceipt } from '../server/verify.mjs';
 import { readFile, writeFile } from 'node:fs/promises';
 import { openEdition } from '../web/edition.js';
@@ -74,6 +75,16 @@ test('two browser guests play, observe, share the first take and buy a duet', as
   await state(b, 'watch-offer');
   const first = current().run;
   logHits('Keys', current(), 20);
+  const timing = turnTimings(shop.state().cluster, shop.entry(1).taps, current().tapCount);
+  assert.ok(timing);
+  for (const page of [a, b]) {
+    const readout = stage(page).locator('.turn-timing');
+    assert.match(await readout.innerText(), validators ? /Local MagicBlock ER/ : /MagicSVM/);
+    assert.equal(
+      await readout.locator('b').innerText(),
+      timing.median.toFixed(validators ? 2 : 3) + ' ms',
+    );
+  }
   assert.ok(first.points >= 36 && first.points <= 40);
   assert.equal(first.points, review(first.notes).points);
   assert.equal(
@@ -166,6 +177,7 @@ test('two browser guests play, observe, share the first take and buy a duet', as
   await b.reload();
   await click(b, 'return');
   await state(b, 'offer');
+  assert.equal(await stage(b).locator('.turn-timing').count(), 0, 'no partial median on resume');
   assert.deepEqual(current().run, last);
   // Optional fault drill on the loopback validators, after both real-time
   // takes. Lose the successful HTTP reply after the base commit.
@@ -277,6 +289,7 @@ test('two browser guests play, observe, share the first take and buy a duet', as
   assert.deepEqual(original.r.backing.notes, first.notes);
   await click(row, 'receipt');
   await modal(a).getByText('Signatures verified').waitFor();
+  await modal(a).locator('.receipt-timing').getByText('95th percentile').waitFor();
   await closeDialog(a);
   await click(a, 'store');
   assert.equal(await a.locator('.assist-news').count(), 0);

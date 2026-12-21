@@ -281,6 +281,7 @@ test('the first listen derives its amounts and instrument entries from the publi
   );
   assert.equal(mix.piano.filter(Boolean).length, 16);
   assert.equal(mix.guitar.filter(Boolean).length, 20);
+  assert.equal(mix.confirmedWithinBeat, 64);
   await assert.rejects(readDuet({ ...signed, source: { ...signed.source, cluster: 'local-rpc' } }));
   const changed = structuredClone(signed);
   changed.receipts[1].payload.taps[0].signature = 'x'.repeat(87);

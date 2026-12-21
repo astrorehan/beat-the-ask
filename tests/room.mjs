@@ -36,6 +36,7 @@ test('the dedicated room and Instant Play use separate accounts, two ER performa
   const original = instant.eventId;
   const rec = () => shop.state().records[0];
   const audit = screenReview(p, t);
+  await p.locator('.stage-link').getByText('ER rehearsal').waitFor();
   await p.locator('.stage-link').click();
   await p.locator('.room-proof').waitFor();
   assert.equal(p.url(), url + '/live.html');
@@ -97,6 +98,10 @@ test('the dedicated room and Instant Play use separate accounts, two ER performa
       'Last key offset ' + offsets.at(-1) + ' ms, latest ' + Math.max(...offsets) + ' ms.',
     );
     await stage.locator('[data-state=offer]').waitFor();
+    await stage
+      .locator('.turn-timing')
+      .getByText(/Median rollup confirmation/)
+      .waitFor();
     assert.ok(rec().run.points > 0);
     assert.equal(
       rec().tapCount,
@@ -121,6 +126,12 @@ test('the dedicated room and Instant Play use separate accounts, two ER performa
   await click(stage, 'buy-take');
   await p.getByText(/One edition sold/).waitFor({ timeout: 45000 });
   await p.locator('.room-ledger article').first().locator('.room-proof').waitFor();
+  await p
+    .locator('.room-ledger article')
+    .first()
+    .locator('.room-timing')
+    .getByText(/MagicBlock.*Median.*\/32 under 500 ms/)
+    .waitFor();
   assert.equal(rec().sale.price, expected.total);
   assert.equal(shop.read(shop.entry(1), BASE).owner, rec().sale.buyer);
   assert.equal(instant.eventId, original);

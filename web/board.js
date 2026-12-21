@@ -1,5 +1,6 @@
 import { FrameBudget, recordTiming } from './performance.js';
 import { BEAT, KEYS, credits, pointsOf } from '../shared/rules.js';
+import { tapDuration } from '../shared/metrics.js';
 import { esc, icon, pad, dollars } from './ui.js';
 import { followGroove } from './arm.js';
 import { KEYSKIN, shape } from './market.js';
@@ -210,16 +211,6 @@ export class Board {
       if (dot.dataset.grade !== value) dot.dataset.grade = value;
     }
     this.confirmation(st.signed);
-    if (st.signed && !take.practice && !this.room.offline) {
-      text(
-        this.statusHint,
-        room.state.cluster === 'devnet'
-          ? 'Devnet · MagicBlock Asia'
-          : room.state.cluster === 'local-rpc'
-            ? 'Local · MagicBlock ER'
-            : 'Local · MagicSVM',
-      );
-    }
   }
 
   // The attempted mask comes from the store's accepted account state. A
@@ -235,19 +226,25 @@ export class Board {
         : 'Local MagicSVM';
     const pending = take.pending.size;
     const status = unsigned ? 'offline' : pending ? 'pending' : count ? 'confirmed' : 'ready';
-    const ms = room.concert && room.lastMs != null ? Math.round(room.lastMs) + ' ms' : '';
+    const vm = room.state.cluster === 'local';
+    const duration = unsigned ? null : tapDuration(room.state.cluster, take.latestTap);
+    const ms = duration === null ? '' : duration.toFixed(vm ? 3 : 2) + ' ms';
+    if (count && !unsigned) {
+      const engine = devnet ? 'MagicBlock Asia' : vm ? 'MagicSVM' : 'Local MagicBlock ER';
+      text(this.statusHint, ms ? engine + ' · ' + (vm ? 'Execution ' : 'RPC ') + ms : local);
+    }
     const label = unsigned
       ? take.practice
         ? 'Practice · Unsigned'
         : room.challenge
           ? 'Practice race'
           : 'Practice'
-      : ms
-        ? `ER · ${count} signed · ${ms}`
+      : ms && !vm
+        ? `ER · ${count} signed · ${Math.round(duration)} ms`
         : `${devnet ? 'Devnet' : 'Local'} · ${count} signed`;
     const detail = unsigned
       ? 'Unsigned practice. No inputs submitted.'
-      : `${local} · ${count} signed taps confirmed${pending ? ' · ' + pending + ' pending' : ''}${ms ? ' · Latest operator RPC confirmation ' + ms : ''}`;
+      : `${local} · ${count} signed taps confirmed${pending ? ' · ' + pending + ' pending' : ''}${ms ? (vm ? ' · Latest VM execution ' : ' · Latest operator RPC confirmation ') + ms : ''}`;
     for (const node of [this.signed, this.compactSigned]) {
       if (node.dataset.status === status && node.title === detail) continue;
       text(node, label);

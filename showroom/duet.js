@@ -1,8 +1,9 @@
 import { position } from '../audio/playback.js';
 import { soundData, soloPart } from '../audio/score.js';
 import { isDevnetSale, samples } from '../shared/samples.js';
+import { BEAT } from '../shared/rules.js';
 import { openEdition } from '../web/edition.js';
-import { soloOffers } from '../web/duet.js';
+import { saleAudit } from '../web/sale-audit.js';
 import { responseAt, responsePart } from '../web/harmony.js';
 import { icon, pad } from '../web/ui.js';
 
@@ -11,13 +12,19 @@ import { icon, pad } from '../web/ui.js';
 // mind in the middle of a note. The two prices describe the whole take.
 export async function readDuet(edition) {
   if (!isDevnetSale(edition)) throw Error('Expected the recorded devnet sale.');
-  const { r, story, inputs } = await openEdition(edition, samples.devnet.operator);
-  if (!story?.first || inputs !== 64) throw Error('Incomplete duet.');
-  const { total, seller, helper } = story.quote;
-  const solo = soloOffers(story).at(-1).amount;
+  const checked = await openEdition(edition, samples.devnet.operator);
+  const { r, inputs } = checked;
+  const {
+    paid: total,
+    solo,
+    seller,
+    helper,
+    confirmedWithinBeat,
+  } = saleAudit(checked, edition.links);
   return {
     score: soundData(r, 'b'),
     inputs,
+    confirmedWithinBeat,
     total,
     solo,
     seller,
@@ -42,7 +49,8 @@ export function hearDuet({ $, deck, en, room, price, edition }) {
     isolate = $('#deal-isolate'),
     mute = $('#deal-sound');
   const status = $('#deal-status'),
-    proof = $('#deal-proof');
+    speed = $('#deal-speed'),
+    proof = $('#deal-receipts');
   const buyer = $('#deal-buyer'),
     helper = $('#deal-helper');
   let prepared,
@@ -196,6 +204,7 @@ export function hearDuet({ $, deck, en, room, price, edition }) {
     panel.showModal();
     panel.scrollTop = 0;
     sound();
+    speed.textContent = '';
     proof.textContent = en('Open devnet receipts', 'Lihat bukti devnet');
     status.textContent = en('Checking the signed duet…', 'Memeriksa tanda tangan duet…');
     try {
@@ -214,10 +223,18 @@ export function hearDuet({ $, deck, en, room, price, edition }) {
       duet.querySelector('b').textContent = price(sale.total);
       buyerBars = strip(buyer, sale.piano, 'Piano');
       helperBars = strip(helper, sale.guitar, en('Guitar', 'Gitar'));
-      proof.textContent =
-        en('Two scripted guests · ', 'Dua pemain otomatis · ') +
+      speed.textContent =
+        'MagicBlock · ' +
+        sale.confirmedWithinBeat +
+        '/' +
         sale.inputs +
-        en(' signed taps ↗', ' ketukan bertanda tangan ↗');
+        en(' confirmations under ', ' konfirmasi di bawah ') +
+        BEAT +
+        ' ms';
+      proof.textContent = en(
+        'Two scripted guests · Inspect signed taps ↗',
+        'Dua pemain otomatis · Periksa tanda tangan ↗',
+      );
       automatic = true;
       ready(true);
       start(0);

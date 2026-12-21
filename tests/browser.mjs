@@ -2,8 +2,6 @@ import assert from 'node:assert/strict';
 import { once } from 'node:events';
 import { chromium, firefox, webkit } from 'playwright';
 import { packageWeb } from '../scripts/build.mjs';
-import { Shop } from '../server/shop.mjs';
-import { storefront } from '../server/http.mjs';
 import { COUNT_IN } from '../shared/rules.js';
 
 // Observe the actual count-in inside the browser. A Playwright action may
@@ -30,6 +28,9 @@ export async function startOfflineRound(frame, start, phase = 'live') {
 // Even the browser tests use the actual SBF program, transaction codec,
 // key store, SSE stream and consent checks. Each test gets a clean ledger.
 export async function openStore(t, options = {}) {
+  // Offline kit tests use the input helpers on machines without the native VM.
+  const { Shop } = await import('../server/shop.mjs');
+  const { storefront } = await import('../server/http.mjs');
   const root = await packageWeb();
   const shop = options.shop ?? new Shop();
   const service = storefront({

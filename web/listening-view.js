@@ -1,4 +1,5 @@
 import { auditView } from './audit-view.js';
+import { saleAudit } from './sale-audit.js';
 import { soundStyle } from '../audio/catalog.js';
 import { ASSETS, PROGRAM_ID, credits as amount, KEYS } from '../shared/rules.js';
 import { samples, isDaybreak } from '../shared/samples.js';
@@ -70,7 +71,7 @@ function receiptList(data, checked) {
   }
   return output.join('');
 }
-function evidence(edition, checked, credits) {
+function evidence(edition, checked, credits, audit) {
   const { source } = edition;
   const devnet = source.cluster === 'devnet';
   const sale = checked.verified.get(devnet ? edition.links.lead : edition.links.latest).p;
@@ -78,7 +79,7 @@ function evidence(edition, checked, credits) {
   return `<details id="evidence" class="copy-details">
     <summary><span>${icon('secure', 20)} ${checked.signatures} signatures checked offline</span> ${icon('down', 19)}</summary>
     <div class="copy-detail-body">
-      ${devnet ? auditView(edition, checked) : ''}
+      ${audit ? auditView(audit) : ''}
       ${
         devnet
           ? `<p>Two scripted guests played 32 notes each. The game graded their signed inputs on MagicBlock’s Ephemeral Rollup. The final commit saved the price, balances and buyer’s claim to one escrowed SPL token on Solana devnet.</p>
@@ -209,6 +210,7 @@ function tools(story) {
 export function recordFace(data, checked, silent) {
   const { r, story } = checked;
   const devnet = data.edition.source.cluster === 'devnet';
+  const audit = devnet ? saleAudit(checked, data.edition.links) : null;
   const cut = ASSETS[r.asset] + '/USD';
   const tag = devnet
     ? 'Devnet duet'
@@ -243,7 +245,7 @@ export function recordFace(data, checked, silent) {
             ${transport()}
             ${story ? saleActions(story) : `<div class="copy-start">${jamButton()}</div>`}
             <p class="copy-caption"><span data-copy-tip>${story ? 'Hit the notes to beat the price.' : 'Play a new take.'}</span>${story ? replayKeys() : ''}</p>
-            ${devnet && story?.first ? tapProofView() : ''}
+            ${audit ? tapProofView(audit.timings) : ''}
           </div>
         </div>
         <div data-race-result hidden></div>
@@ -253,7 +255,7 @@ export function recordFace(data, checked, silent) {
         ${inside(r, cut)}
         ${tools(story)}
       </div>
-      ${evidence(data.edition, checked, data.credits)}
+      ${evidence(data.edition, checked, data.credits, audit)}
       <footer class="copy-footer">${icon('record', 17)} Listening copy · No wallet or connection needed</footer>
     </div>
    </div>`;

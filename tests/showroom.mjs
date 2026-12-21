@@ -65,6 +65,20 @@ for (const name of engines)
         assert.equal(relative(root, path).startsWith('..'), false);
         assert.ok((await stat(path)).isFile());
       }
+      await p.locator('[data-lang=id]').click();
+      await p.locator('.rollup-link').click();
+      assert.equal(p.url(), src + '?lang=id#devnet');
+      await p.locator('#tap-trail').click();
+      await p.locator('#modal[open] [data-proof-note]').waitFor();
+      await p.goBack();
+      await p
+        .locator('html[lang=id] #rollup-median')
+        .getByText(/36,93 ms/)
+        .waitFor();
+      await p.locator('[data-lang=en]').click();
+      assert.equal(p.url(), src + '?lang=en#devnet');
+      await p.locator('#follow-token').click();
+      assert.equal(p.url(), src + '?lang=en#ownership');
       await p.setViewportSize({ width: 320, height: 680 });
       const trail = p.locator('#ownership');
       await trail.locator('.own-proof summary').click();
@@ -102,6 +116,11 @@ for (const name of engines)
         .getByText(/Duet 86 cr · Resold for 120 cr/)
         .waitFor();
       assert.equal(await p.locator('.copy-entry').count(), 4);
+      await p.locator('[data-do=inspect-tap]').click();
+      const original = p.locator('#modal[open] [data-proof-note]');
+      await original.getByText('86 cr', { exact: true }).waitFor();
+      await original.getByText('85 + 1 cr', { exact: true }).waitFor();
+      await p.keyboard.press('Escape');
       await p.locator('[data-do=full-record]').click();
       await p.getByText(/Original duet · Paid 86 cr/).waitFor();
       await p.locator('[data-lp=toggle] .icon-pause').waitFor();
@@ -144,6 +163,11 @@ for (const name of engines)
       await p.locator('.ready-card').getByText('Finish the duet').waitFor();
       assert.match(await p.locator('[data-amount]').innerText(), /108 cr/);
       assert.equal(await p.locator('[data-do=buy]').count(), 0);
+      await p.goto(src);
+      await p.locator('.rollup-link').click();
+      assert.equal(new URL(p.url()).hash, '#devnet');
+      await p.locator('.rollup-report').click();
+      await p.locator('#evidence[open] .sale-audit').waitFor();
       await p.goto(src);
       await p.locator('#verify-sale').click();
       await p.locator('#evidence[open] .devnet-links').waitFor();
@@ -225,6 +249,20 @@ for (const name of engines)
         await p.setViewportSize({ width: lang === 'en' ? 1280 : 390, height: 848 });
         await scan();
         const expected = lang === 'id';
+        const values = ['36.93 ms', '99.16 ms', '308.78 ms', '500 ms'];
+        assert.deepEqual(
+          await p.locator('.rollup-chart dd').allTextContents(),
+          values.map((value) => (expected ? value.replace('.', ',') : value)),
+        );
+        assert.match(
+          await p.locator('#rollup-median').innerText(),
+          expected ? /36,93 ms/ : /36\.93 ms/,
+        );
+        assert.match(await p.locator('#rollup-count').innerText(), /64\/64.*500 ms/);
+        assert.match(
+          await p.locator('#rollup-fees').innerText(),
+          expected ? /0 lamport$/ : /0 lamports$/,
+        );
         assert.equal(await p.locator('#tap-grade').innerText(), '+15 ms · 2/2');
         assert.match(
           await p.locator('#tap-rollup').innerText(),
@@ -234,7 +272,7 @@ for (const name of engines)
         const deal = p.locator('#deal[open]');
         await p.locator('#hear-deal').click();
         await deal.locator('#deal-play:enabled').waitFor();
-        assert.match(await deal.locator('#deal-proof').textContent(), /64/);
+        assert.match(await deal.locator('#deal-speed').textContent(), /MagicBlock.*64\/64.*500 ms/);
         assert.equal(await deal.locator('#deal-buyer i[style]').count(), 16);
         assert.equal(await deal.locator('#deal-helper i[style]').count(), 20);
         assert.equal(await deal.locator('#deal-solo b').textContent(), '96 cr');
@@ -479,6 +517,7 @@ for (const name of engines)
       await p.goto(src);
       await p.locator('#tap-trail').click();
       await p.locator('#modal[open]').getByText('Helper · Beat 22 / 32').waitFor();
+      await p.locator('.proof-budget').getByText('191.22 ms shorter than one 500 ms beat').waitFor();
       await p.getByText('15 ms late', { exact: true }).waitFor();
       await p.getByText('85 + 1 cr', { exact: true }).waitFor();
       await p.goto(src);
@@ -487,6 +526,7 @@ for (const name of engines)
       const sale = proof.recording.sale.payload;
       assert.equal(await p.locator('[data-side=buyer] b').innerText(), '96 cr');
       assert.equal(await p.locator('[data-side=b] b').innerText(), '86 cr');
+      assert.equal(await p.locator('.proof-scale b').innerText(), 'Median 36.93 ms');
       const published = await p
         .locator('.copy-edition .devnet-links a')
         .evaluateAll((nodes) => nodes.map((a) => [a.href, a.target, a.rel]));
@@ -519,12 +559,12 @@ for (const name of engines)
       assert.equal(await tap.locator('.replay-grade').innerText(), 'Perfect · −1.38 cr');
       for (const width of [320, 360, 390, 740, 768, 1440]) {
         await p.setViewportSize({ width, height: 810 });
-        assert.ok(
-          await p.locator('.copy-caption').evaluate((el) => el.scrollWidth <= el.clientWidth),
-        );
+        for (const selector of ['.copy-caption', '.proof-cue', '.proof-scale'])
+          assert.ok(await p.locator(selector).evaluate((el) => el.scrollWidth <= el.clientWidth));
       }
       await p.locator('[data-side=a]').click();
       assert.ok(await tap.isHidden());
+      assert.equal(await p.locator('.proof-scale b').innerText(), 'Median 36.93 ms');
       await p.locator('[data-do=see-proof]').click();
       await p.locator('#evidence[open]').getByText('158 signatures checked offline').waitFor();
       assert.equal(
@@ -553,6 +593,7 @@ for (const name of engines)
           .waitFor();
         await p.getByText('158 signatures checked offline').waitFor();
         assert.equal(await p.locator('.devnet-links').count(), 0);
+        assert.equal(await p.locator('.proof-scale').count(), 0);
         await p.locator('.sale-story .story-paid').getByText(/86/).waitFor();
       }
       await p.locator('.friend-invite').getByRole('button', { name: 'Beat 75 cr' }).click();
