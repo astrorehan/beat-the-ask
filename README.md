@@ -1,6 +1,6 @@
 # Beat the Ask
 
-**[Play the demo](https://beat-the-ask.vercel.app/)** · [Play all eight records](https://beat-the-ask.vercel.app/arcade.html) · [Replay the devnet sale](https://beat-the-ask.vercel.app/devnet.html) · [Bahasa Indonesia](https://beat-the-ask.vercel.app/?lang=id)
+**[Multiplayer shop](https://beat-the-ask.astro.ai.id/)** · **[Play the demo](https://beat-the-ask.vercel.app/)** · [Play all eight records](https://beat-the-ask.vercel.app/arcade.html) · [Replay the devnet sale](https://beat-the-ask.vercel.app/devnet.html) · [Bahasa Indonesia](https://beat-the-ask.vercel.app/?lang=id)
 
 **Walk away from the shop and you can still end up on the record.**
 
@@ -8,7 +8,7 @@ Beat the Ask turns 32 market prices into a 16-second rhythm game. Hit the notes 
 
 ![Beat the Ask. Afterglow starts at 128 credits and sells for 86.](showcase/cover.webp)
 
-Built for [Solana Blitz v11](https://luma.com/9psgd8hp). **[Deployed on Solana devnet](https://explorer.solana.com/address/5Smyi5zdYYnWKL6aP8NH49vu4jgrKkHSjCVP1gdQMrfP?cluster=devnet)** with a [MagicBlock delegation](https://explorer.solana.com/tx/g3WhM2Q6ivFeaxDkwj7XZWogMig3r4KVqgm2eEidZjGWgGaTj4FByo2gu9cddAYTUznKSeRPDHC3bparxadVLNY?cluster=devnet) and [finalized sale](https://explorer.solana.com/tx/XyaboTqzVv4CkaE45B2o1YrZhMBvHEHRQfTeP5j3Zn7nXgn1kquaxhzqSSF1yJhxdaSBWhqMkc1DuiHzyMqpx5J?cluster=devnet). The store runs locally. You can play, listen and check the receipts without connecting a wallet or spending money.
+Built for [Solana Blitz v11](https://luma.com/9psgd8hp). **[Deployed on Solana devnet](https://explorer.solana.com/address/5Smyi5zdYYnWKL6aP8NH49vu4jgrKkHSjCVP1gdQMrfP?cluster=devnet)** with a [MagicBlock delegation](https://explorer.solana.com/tx/g3WhM2Q6ivFeaxDkwj7XZWogMig3r4KVqgm2eEidZjGWgGaTj4FByo2gu9cddAYTUznKSeRPDHC3bparxadVLNY?cluster=devnet) and [finalized sale](https://explorer.solana.com/tx/XyaboTqzVv4CkaE45B2o1YrZhMBvHEHRQfTeP5j3Zn7nXgn1kquaxhzqSSF1yJhxdaSBWhqMkc1DuiHzyMqpx5J?cluster=devnet). The multiplayer shop uses a shared MagicSVM instance on a VPS and test credits. You can play, listen and check the receipts without connecting a wallet or spending money.
 
 ## Hear what ten credits sound like
 
@@ -33,7 +33,7 @@ Choose **Inspect tap** under **Two sales on Solana devnet** in the demo to go st
 | ---: | ---: | ---: | ---: | ---: |
 | 64 | 36.93 ms | 99.16 ms | 308.78 ms | 64/64 |
 
-These are operator measurements from signing to the confirmed rollup response. They exclude player network delay and Solana finality. The two guests were scripted. The operator supplies tap times. The [delegation and settlement](docs/DEVNET.md#what-landed-on-solana) are public. The public arcade runs in your browser. The multiplayer shop runs on a separate local server.
+These are operator measurements from signing to the confirmed rollup response. They exclude player network delay and Solana finality. The two guests were scripted. The operator supplies tap times. The [delegation and settlement](docs/DEVNET.md#what-landed-on-solana) are public. The public arcade runs in your browser. New shop purchases stay in the shared test market. They do not send transactions to devnet.
 
 With Node.js 22.18+ and npm in the extracted source directory, run
 
@@ -45,6 +45,8 @@ npm run evidence
 This offline check replays **six duets** with distinct mints, one on devnet and five on local validators. That gives **384 distinct signed inputs, 948 signature checks and 432 program replays**. It also checks two continuations through wallet transfer and direct resale, one public and one local, plus a separate live-price pressing. For a read-only comparison against current public history and custody, run `npm run devnet:verify`. See [all six runs, failure drills and measurement limits](docs/EVIDENCE.md).
 
 ## Play with someone else
+
+Open the [multiplayer shop](https://beat-the-ask.astro.ai.id/) in two browsers. Select the same available record. Start a round in the first browser and choose **Watch** in the second. Play a few notes, then pass the discount. The second player can finish the duet and buy the record with test credits. To try both roles on one device, use [Guest 2](https://beat-the-ask.astro.ai.id/?guest=2).
 
 - **Scan a playable record.** Open the demo's **record/Afterglow-Devnet-Card.png** in the player to check the two signed sales. To race a copy that has been resized by a chat app, choose **My takes → Open code → Read QR image** in the arcade. Both racers start at 108 credits. Try to beat 86.
 - **Find one more beat.** Select **Compare** after a round. Hear four beats as played, then the same phrase with one note on time. The price preview applies the same integer rounding. Your offer stays unchanged. Best and previous results compare the same terms on this device.

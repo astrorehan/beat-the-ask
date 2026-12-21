@@ -14,24 +14,25 @@ import { loadPackedArt } from '../web/packed-art.js';
   const all = (q) => [...document.querySelectorAll(q)];
   loadPackedArt($('style'));
   const data = JSON.parse($('#info').textContent);
-  if (document.documentElement.hasAttribute('data-shop')) {
+  const site = document.documentElement.hasAttribute('data-site');
+  if (site || document.documentElement.hasAttribute('data-shop')) {
     const visit = $('#open-store');
-    // Only the mounted demo can open a real shop offer. The ZIP keeps
-    // its self-contained challenge in the same slot instead.
+    // The public demo opens the shared VPS shop. The offline edition
+    // keeps its self-contained challenge and never opens a network room.
     const deal = $('#deal-action');
-    visit.href = deal.href = '/#play-for-less';
+    if (site) {
+      visit.textContent = 'Multiplayer shop';
+      visit.dataset.i = 'Toko multipemain';
+      $('#open-arcade').href = '/arcade.html';
+    }
+    visit.href = deal.href = site ? 'https://beat-the-ask.astro.ai.id/' : '/#play-for-less';
     deal.textContent = visit.textContent;
     deal.dataset.i = visit.dataset.i;
     visit.hidden = false;
     const race = $('#race');
     race.classList.remove('btn');
-    $('#open-arcade').hidden = true;
+    $('#open-arcade').hidden = !site;
     $('#open-arcade').after(race);
-  }
-  if (document.documentElement.hasAttribute('data-site')) {
-    $('#open-arcade').href = '/arcade.html';
-  }
-  if (document.documentElement.matches('[data-shop], [data-site]')) {
     // The hosted routes load only the requested recording. Explicit
     // downloads and the unmodified ZIP keep their self-contained files.
     $('#finish-duet').href = '/arcade.html#duet';

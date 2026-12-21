@@ -1,0 +1,10 @@
+[Unit]
+Description=Check for a new Beat the Ask shop build
+
+[Timer]
+OnBootSec=2min
+OnUnitInactiveSec=5min
+AccuracySec=10s
+
+[Install]
+WantedBy=timers.target

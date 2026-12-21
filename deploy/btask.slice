@@ -1,0 +1,7 @@
+[Unit]
+Description=Beat the Ask shop and updater budget
+
+[Slice]
+CPUQuota=50%
+MemoryMax=300000000
+MemorySwapMax=0

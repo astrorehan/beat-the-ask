@@ -1,0 +1,37 @@
+name: beat-the-ask
+services:
+  shop:
+    image: beat-the-ask:${BTA_REVISION:?Set the tested shop revision}
+    pull_policy: never
+    restart: unless-stopped
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    cgroup_parent: btask.slice
+    cpus: 0.5
+    mem_limit: 300000000
+    memswap_limit: 300000000
+    pids_limit: 96
+    tmpfs:
+      - /tmp:size=8m,nosuid,noexec,nodev
+    environment:
+      BTA_ORIGIN: https://beat-the-ask.astro.ai.id
+      MALLOC_ARENA_MAX: "2"
+      NODE_OPTIONS: "--max-old-space-size=96 --max-semi-space-size=4"
+    networks:
+      web:
+        aliases: [bta-shop]
+    volumes:
+      - records:/data
+    logging:
+      driver: local
+      options:
+        max-size: "10m"
+        max-file: "3"
+volumes:
+  records: {}
+networks:
+  web:
+    external: true

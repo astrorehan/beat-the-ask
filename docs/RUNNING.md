@@ -4,11 +4,21 @@ The main game, the public-price reader and the optional validator rehearsal have
 
 ## Public demo on Vercel
 
-Open the [demo](https://beat-the-ask.vercel.app/), [practice arcade](https://beat-the-ask.vercel.app/arcade.html) or [devnet replay](https://beat-the-ask.vercel.app/devnet.html). The public site serves static files. Practice rounds do not submit transactions. The multiplayer shop needs a persistent server and a private data directory.
+Open the [demo](https://beat-the-ask.vercel.app/), [practice arcade](https://beat-the-ask.vercel.app/arcade.html) or [devnet replay](https://beat-the-ask.vercel.app/devnet.html). The public site serves static files. Practice rounds do not submit transactions. The [multiplayer shop](https://beat-the-ask.astro.ai.id/) runs separately on a VPS with a persistent Docker volume.
 
 Vercel listens for pushes to `main` on [GitHub](https://github.com/astrorehan/beat-the-ask). Each push runs `npm ci --include=dev` and `npm run build:site`. The build regenerates the signed examples, audio files, demo and arcade. Vercel publishes only `dist/site`. Check the production deployment against the Git commit before sharing the site.
 
 To reproduce the site on Linux x86-64, run `npm ci`, `npx playwright install --with-deps chromium`, then `npm run build:site`. Serve `dist/site` at the root of the domain. The Vercel build uses bundled Chromium.
+
+## Production shop
+
+The [GitHub Actions workflow](../.github/workflows/shop.yml) builds the Linux amd64 image on pushes to `main` that affect the shop. It runs the HTTP tests and starts the container under the production limits. The rolling `shop-vps` prerelease carries the tested image. The asset label holds the source commit.
+
+The [updater](../deploy/update.sh) checks GitHub every five minutes. It verifies the asset digest and image revision, waits for the health check and restores the previous image if startup fails. A new shop image briefly interrupts active rounds. The updater leaves the named volume in place. It keeps one previous image after a successful update.
+
+The [Compose file](../deploy/docker-compose.yml) and [systemd slice](../deploy/btask.slice) cap the shared shop and updater at 0.5 vCPU and 300,000,000 bytes of memory with no swap. The host runs Docker and Caddy separately. Caddy forwards HTTPS and event streams on the private Docker network. The shop streams files from disk. The Docker build prepares compressed copies. The public shop limits concurrent event streams to 32 and applies a request limit per client IP.
+
+Check `systemctl list-timers btask-update.timer`, `journalctl -u btask-update.service` and [shop health](https://beat-the-ask.astro.ai.id/api/health). Configuration changes under `deploy/` require a separate installation on the server. The VPS never downloads a script to execute from a release. Keep the private data volume out of Git. Stop the writer before backing up the entire volume.
 
 ## Standard shop
 

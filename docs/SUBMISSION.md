@@ -34,7 +34,7 @@ The [official form](https://build.magicblock.app/?stage=blitz#submit) asks for p
 
 | Field | Material | Public status |
 | --- | --- | --- |
-| Project website | Bilingual interactive demo with a practice challenge and eight records. The multiplayer shop runs locally. | [Website](https://beat-the-ask.vercel.app/) · [Arcade](https://beat-the-ask.vercel.app/arcade.html) |
+| Project website | Bilingual interactive demo with a practice challenge and eight records. The [multiplayer shop](https://beat-the-ask.astro.ai.id/) runs a shared MagicSVM test market on a VPS. It uses test credits. The devnet replay is separate. | [Website](https://beat-the-ask.vercel.app/) · [Arcade](https://beat-the-ask.vercel.app/arcade.html) |
 | GitHub project repository | Program, application, tests, documentation and signed examples. | [Public repository](https://github.com/astrorehan/beat-the-ask) |
 | Pitch and demo | Interactive demo and recorded sale. The one-page pitch is available locally in English and Indonesian. | [Interactive demo](https://beat-the-ask.vercel.app/) · [Devnet replay](https://beat-the-ask.vercel.app/devnet.html) |
 | Explorer integration proof | [All transactions and verification commands](DEVNET.md) | **[Use this record delegation](https://explorer.solana.com/tx/g3WhM2Q6ivFeaxDkwj7XZWogMig3r4KVqgm2eEidZjGWgGaTj4FByo2gu9cddAYTUznKSeRPDHC3bparxadVLNY?cluster=devnet)**. The [sale commit](https://explorer.solana.com/tx/XyaboTqzVv4CkaE45B2o1YrZhMBvHEHRQfTeP5j3Zn7nXgn1kquaxhzqSSF1yJhxdaSBWhqMkc1DuiHzyMqpx5J?cluster=devnet) shows the subsequent settlement. |

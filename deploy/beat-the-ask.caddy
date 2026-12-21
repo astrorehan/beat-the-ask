@@ -1,0 +1,6 @@
+beat-the-ask.astro.ai.id {
+	header Strict-Transport-Security "max-age=86400"
+	reverse_proxy bta-shop:4173 {
+		header_up X-Real-IP {remote_host}
+	}
+}
