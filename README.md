@@ -161,6 +161,15 @@ The [quote test](tests/quotes.test.mjs) checks 8,433,100 gap, score and eligibil
 
 These sessions are scripted. Use the [first-time player protocol](docs/PLAYTEST.md) to measure unprompted play and replay separately. A guest can automate perfect taps. The operator can delay or suppress an input. A signed recording describes a historical action. Ownership today requires a current account check. Sharing a song does not transfer the token or grant copyright. The local single-writer store has no real-value settlement, public wallet recovery or Sybil protection. [Trust boundaries and alternatives](docs/EVIDENCE.md#why-this-split).
 
+## Development timeline
+
+We built locally and published the repository on 21 December 2026, so the first commit contains most of the project. Dated records cover the earlier work:
+
+- **18 December.** [Research and choice of idea](docs/RISET.md), in Indonesian.
+- **19 December.** [Program deployment, both delegations and the first sale](docs/DEVNET.md) on Solana devnet, with explorer links.
+- **20 December.** [Failure drills](docs/EVIDENCE.md#failure-drills-on-20-december-2026) and the continued devnet history.
+- **21 December.** Public repository, hosted demo and multiplayer shop.
+
 ## Reproduce the work
 
 ```sh

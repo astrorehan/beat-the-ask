@@ -1,6 +1,6 @@
 # Beat the Ask · submission draft
 
-Prepared for [Solana Blitz v11](https://luma.com/9psgd8hp) and the [MagicBlock submission form](https://build.magicblock.app/?stage=blitz#submit). The devnet proof, demo, arcade and source code are public. No entry has been submitted.
+Prepared for [Solana Blitz v11](https://luma.com/9psgd8hp) and the [MagicBlock submission form](https://build.magicblock.app/?stage=blitz#submit). The devnet proof, demo, arcade and source code are public. The entry has been submitted.
 
 ## Project name
 
