@@ -12,7 +12,7 @@ from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile, ZipInfo
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "release"
 SOURCE = [
-    "README.md", ".gitignore", ".dockerignore", ".prettierignore", ".prettierrc.json",
+    "README.md", "JUDGE.md", ".gitignore", ".dockerignore", ".prettierignore", ".prettierrc.json",
     "Dockerfile", "compose.yaml", "compose.demo.yaml", "package.json", "package-lock.json", "vercel.json",
     "assets/devnet-ownership.json", "assets/ownership.json", "assets/daybreak.json", "assets/confirmed-sale.json", "assets/duet-verifikasi.json", "assets/afterglow.json", "assets/late-note.json", "assets/recordings.json", "assets/demo-files.json", "assets/devnet-proof.json",
     "audio/*.js", "audio/instruments.json", "audio/CREDITS.txt", "audio/records/*.mp3", "audio/records/instruments.bin", "shared/*.js", "web/*.js", "web/*.css", "web/*.html",

@@ -1,3 +1,6 @@
+> **Judging Beat the Ask?** Start with [JUDGE.md](JUDGE.md), a three-minute read: the two-minute path, the transactions
+> you can open, why it needs MagicBlock and what the program refuses.
+
 # Beat the Ask
 
 **[Multiplayer shop](https://beat-the-ask.astro.ai.id/)** · **[Play the demo](https://beat-the-ask.vercel.app/)** · [Play all eight records](https://beat-the-ask.vercel.app/arcade.html) · [Replay the devnet sale](https://beat-the-ask.vercel.app/devnet.html) · [Bahasa Indonesia](https://beat-the-ask.vercel.app/?lang=id)
