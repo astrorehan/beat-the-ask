@@ -3,7 +3,7 @@
 
 # Beat the Ask
 
-**[Multiplayer shop](https://beat-the-ask.astro.ai.id/)** · **[Play the demo](https://beat-the-ask.vercel.app/)** · [Play all eight records](https://beat-the-ask.vercel.app/arcade.html) · [Replay the devnet sale](https://beat-the-ask.vercel.app/devnet.html) · [Bahasa Indonesia](https://beat-the-ask.vercel.app/?lang=id)
+**[Watch the pitch and demo (2:45)](https://youtu.be/Sw0BFq5U26k)** · **[Multiplayer shop](https://beat-the-ask.astro.ai.id/)** · **[Play the demo](https://beat-the-ask.vercel.app/)** · [Play all eight records](https://beat-the-ask.vercel.app/arcade.html) · [Replay the devnet sale](https://beat-the-ask.vercel.app/devnet.html) · [Bahasa Indonesia](https://beat-the-ask.vercel.app/?lang=id)
 
 **Walk away from the shop and you can still end up on the record.**
 

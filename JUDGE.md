@@ -10,6 +10,7 @@ Start with one of these. None needs a wallet, an account or real money.
 
 | | |
 | --- | --- |
+| **Pitch and demo video** (2:45) | https://youtu.be/Sw0BFq5U26k |
 | **Demo** | https://beat-the-ask.vercel.app |
 | **Multiplayer shop** | https://beat-the-ask.astro.ai.id |
 | **All eight records** | https://beat-the-ask.vercel.app/arcade.html |
